@@ -1,1 +1,0 @@
-Design an inexpensive to manufacture underwater ROV that has a reasonable battery life that can go fairly far down and is light enough for one person to carry, along with being able to quickly manufacture and assemble. The design should also have an environmentally friendly failsafe with a reasonable chassis lifespan.
