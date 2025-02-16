@@ -1,0 +1,35 @@
+\documentclass[12pt]{extarticle}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{geometry}
+\usepackage{setspace}
+\geometry{portrait, margin=0.9in}
+\setstretch{1.5}
+\title{Design Objectives}
+\date{}
+
+\begin{document}
+\maketitle
+%\section{Introduction}
+Design an inexpensive to manufacture underwater ROV that has a reasonable battery life that can go fairly far down and is light enough for one person to carry, along with being able to quickly manufacture and assemble. The design should also have an environmentally friendly failsafe with a reasonable chassis lifespan.
+
+\section*{Design Objectives Table}
+\bgroup
+\def\arraystretch{1.5}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|l|l|}
+    \hline
+    Design Objective              & Units                & Target Range      \\
+    Inexpensive to manufacture    & dollars              & \textless{}\$250  \\ \hline
+    Manufacturing time (-3DPrint) & Hours                & \textless{}5      \\ 
+    \hline
+    Reasonable Battery life       & Minutes              & 60 - 90           \\ \hline
+    Operational depth             & Meters               & \textgreater{}=25 \\ \hline
+    Easily Assembleable           & minutes              & 10                \\ \hline
+    Small Unit Size               & m\textasciicircum{}3 & \textless{}1  \\ \hline
+    Weight                        & kilos                & \textless{}20     \\ \hline
+    Chassis Lifespan              & Years                &\textgreater{}1 \\ \hline
+    \end{tabular}
+\end{table}
+\egroup
+\end{document}
