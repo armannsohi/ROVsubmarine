@@ -1,0 +1,132 @@
+\documentclass[10pt]{extarticle}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{caption}
+\geometry{landscape, margin=0.5in}
+\setstretch{1.5}
+\title{Morphological Chart}
+\date{}
+
+%Please add the following packages if necessary:
+\usepackage{booktabs, multirow} % for borders and merged ranges
+\usepackage{soul}% for underlines
+\usepackage{xcolor,colortbl} % for cell colors
+\usepackage{changepage,threeparttable} % for wide tables
+%If the table is too wide, replace \begin{table}[!htp]...\end{table} with
+%\begin{adjustwidth}{-2.5 cm}{-2.5 cm}\centering\begin{threeparttable}[!htb]...\end{threeparttable}\end{adjustwidth}
+
+\begin{document}
+\maketitle
+
+% General Morphological Chart
+\begin{adjustwidth}{-2.5 cm}{-2.5 cm}
+\centering
+\begin{threeparttable}[!htb]
+\caption*{General Morphological Chart Table}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+
+\hline 
+&\multicolumn{9}{|c|}{\cellcolor[HTML]{00ffff}\textbf{Physical Solutions}} \\ \hline
+
+
+\cellcolor[HTML]{00ff00}\textbf{ROV Components} &\cellcolor[HTML]{00ffff}\textbf{1} &\cellcolor[HTML]{00ffff}\textbf{2} &\cellcolor[HTML]{00ffff}\textbf{3} &\cellcolor[HTML]{00ffff}\textbf{4} &\cellcolor[HTML]{00ffff}\textbf{5} &\cellcolor[HTML]{00ffff}\textbf{6} &\cellcolor[HTML]{00ffff}\textbf{7} &\cellcolor[HTML]{00ffff}\textbf{8} &\cellcolor[HTML]{00ffff}\textbf{9} \\
+\cellcolor[HTML]{00ff00}\textbf{Propulsion} &\cellcolor[HTML]{d0e0e3}Propeller &\cellcolor[HTML]{d0e0e3}Water jet &\cellcolor[HTML]{d0e0e3}Wire pulling it &\cellcolor[HTML]{d0e0e3}undulatory fins &\cellcolor[HTML]{d0e0e3}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis} &\cellcolor[HTML]{d0e0e3}Cube &\cellcolor[HTML]{d0e0e3}Pill shaped &\cellcolor[HTML]{d0e0e3}Frame with components &\cellcolor[HTML]{d0e0e3}Spherical & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis Material} &\cellcolor[HTML]{d0e0e3}Wood &\cellcolor[HTML]{d0e0e3}Glass &\cellcolor[HTML]{d0e0e3}PVC &\cellcolor[HTML]{d0e0e3}Caulk &\cellcolor[HTML]{d0e0e3}Plastic &\cellcolor[HTML]{d0e0e3}Spray foam &\cellcolor[HTML]{d0e0e3}Metal & & \\
+\cellcolor[HTML]{00ff00}\textbf{Position tracking} &\cellcolor[HTML]{d0e0e3}Simultaneous localization and mapping &\cellcolor[HTML]{d0e0e3}floating antenee bouey &\cellcolor[HTML]{d0e0e3}Light viewed from above &\cellcolor[HTML]{d0e0e3}Doppler velocity & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Operator Controller} &\cellcolor[HTML]{d0e0e3}rotation controlls (wii remote) &\cellcolor[HTML]{d0e0e3}2 joysick with butttons &\cellcolor[HTML]{d0e0e3}Joystick &\cellcolor[HTML]{d0e0e3}WASD/mouse &\cellcolor[HTML]{d0e0e3}Touch Controls &\cellcolor[HTML]{d0e0e3}AI & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Control surfaces} &\cellcolor[HTML]{d0e0e3}Water jet &\cellcolor[HTML]{d0e0e3}Propellor &\cellcolor[HTML]{d0e0e3}Fins &\cellcolor[HTML]{d0e0e3}wings & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Sensors} &\cellcolor[HTML]{d0e0e3}IMU (Inertial Movement Unit &\cellcolor[HTML]{d0e0e3}Ultrasonic Sensor &\cellcolor[HTML]{d0e0e3}Barometer &\cellcolor[HTML]{d0e0e3}Light sensor &\cellcolor[HTML]{d0e0e3}LiDar &\cellcolor[HTML]{d0e0e3}salitnity sensor &\cellcolor[HTML]{d0e0e3}pH &\cellcolor[HTML]{d0e0e3}O2 &\cellcolor[HTML]{d0e0e3}Temp \\
+\cellcolor[HTML]{00ff00}\textbf{Comms system} &\cellcolor[HTML]{d0e0e3}Electromagnetic antenna &\cellcolor[HTML]{d0e0e3}Transducer antenna &\cellcolor[HTML]{d0e0e3}Wired connection &\cellcolor[HTML]{d0e0e3} & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Microcontroller} &\cellcolor[HTML]{d0e0e3}ESP &\cellcolor[HTML]{d0e0e3}arduino &\cellcolor[HTML]{d0e0e3}STM &\cellcolor[HTML]{d0e0e3}Rasberry Pi &\cellcolor[HTML]{d0e0e3}FPGA &\cellcolor[HTML]{d0e0e3}Wire & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Ballast} &\cellcolor[HTML]{d0e0e3}Rocks &\cellcolor[HTML]{d0e0e3}Water Tank &\cellcolor[HTML]{d0e0e3}counter propulsion &\cellcolor[HTML]{d0e0e3}wire &\cellcolor[HTML]{d0e0e3}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Power} &\cellcolor[HTML]{d0e0e3}Lead Acid Battery &\cellcolor[HTML]{d0e0e3}Lithium Ion Battery &\cellcolor[HTML]{d0e0e3}Solar panel/cells &\cellcolor[HTML]{d0e0e3}Tethered cable & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Lights} &\cellcolor[HTML]{d0e0e3}LED &\cellcolor[HTML]{d0e0e3}Incandesent &\cellcolor[HTML]{d0e0e3}Inert gas &\cellcolor[HTML]{d0e0e3}halogen & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Manipulator} &\cellcolor[HTML]{d0e0e3}Arm &\cellcolor[HTML]{d0e0e3}Scooper &\cellcolor[HTML]{d0e0e3} &\cellcolor[HTML]{d0e0e3} & & & & & \\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{adjustwidth}
+
+
+
+% Design 1 Table
+\vspace{2.5em}
+\begin{adjustwidth}{-2.5 cm}{-2.5 cm}\centering\begin{threeparttable}[!htb]
+\caption*{Design 1 Table}\label{tab: }
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|} \hline
+\cellcolor[HTML]{00ff00}\textbf{Design 1} &\cellcolor[HTML]{00ffff}\textbf{1} &\cellcolor[HTML]{00ffff}\textbf{2} &\cellcolor[HTML]{00ffff}\textbf{3} &\cellcolor[HTML]{00ffff}\textbf{4} &\cellcolor[HTML]{00ffff}\textbf{5} &\cellcolor[HTML]{00ffff}\textbf{6} &\cellcolor[HTML]{00ffff}\textbf{7} &\cellcolor[HTML]{00ffff}\textbf{8} &\cellcolor[HTML]{00ffff}\textbf{9} \\ \hline
+\cellcolor[HTML]{00ff00}\textbf{Propulsion} &\cellcolor[HTML]{ff0000}Propeller &\cellcolor[HTML]{cccccc}Water jet &\cellcolor[HTML]{d0e0e3}Wire pulling it &\cellcolor[HTML]{d0e0e3}undulatory fins &\cellcolor[HTML]{d0e0e3}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis} &\cellcolor[HTML]{d0e0e3}Cube &\cellcolor[HTML]{ff0000}Pill shaped &\cellcolor[HTML]{d0e0e3}Frame with components &\cellcolor[HTML]{d0e0e3}Spherical & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis Material} &\cellcolor[HTML]{d0e0e3}Wood &\cellcolor[HTML]{d0e0e3}Glass &\cellcolor[HTML]{ff0000}PVC &\cellcolor[HTML]{d0e0e3}Caulk &\cellcolor[HTML]{d0e0e3}Plastic &\cellcolor[HTML]{d0e0e3}Spray foam & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Position tracking} &\cellcolor[HTML]{d0e0e3}Simultaneous localization and mapping &\cellcolor[HTML]{d0e0e3}floating antenee bouey &\cellcolor[HTML]{d0e0e3}Light viewed from above &\cellcolor[HTML]{d0e0e3}Doppler velocity & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Operator Controller} &\cellcolor[HTML]{ff0000}rotation controlls (wii remote) &\cellcolor[HTML]{d0e0e3}2 joysick with butttons &\cellcolor[HTML]{d0e0e3}Joystick &\cellcolor[HTML]{d0e0e3}WASD/mouse &\cellcolor[HTML]{d0e0e3}Touch Controls &\cellcolor[HTML]{d0e0e3}AI & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Control surfaces} &\cellcolor[HTML]{d0e0e3}Water jet &\cellcolor[HTML]{d0e0e3}Propellor &\cellcolor[HTML]{ff0000}Fins &\cellcolor[HTML]{d0e0e3}wings & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Sensors} &\cellcolor[HTML]{ff0000}IMU (Inertial Movement Unit &\cellcolor[HTML]{ff0000}Ultrasonic Sensor &\cellcolor[HTML]{ff0000}Barometer &\cellcolor[HTML]{ff0000}Light sensor &\cellcolor[HTML]{d0e0e3}LiDar &\cellcolor[HTML]{d0e0e3}salitnity sensor &\cellcolor[HTML]{d0e0e3}pH &\cellcolor[HTML]{d0e0e3}O2 &\cellcolor[HTML]{ff0000}Temp \\
+\cellcolor[HTML]{00ff00}\textbf{Comms system} &\cellcolor[HTML]{d0e0e3}Electromagnetic antenna &\cellcolor[HTML]{ff0000}Transducer antenna &\cellcolor[HTML]{d0e0e3}Wired connection &\cellcolor[HTML]{d0e0e3} & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Microcontroller} &\cellcolor[HTML]{ff0000}ESP &\cellcolor[HTML]{d0e0e3}arduino &\cellcolor[HTML]{d0e0e3}STM &\cellcolor[HTML]{d0e0e3}Rasberry Pi &\cellcolor[HTML]{d0e0e3}FPGA &\cellcolor[HTML]{d0e0e3}Wire & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Ballast} &\cellcolor[HTML]{d0e0e3}Rocks &\cellcolor[HTML]{d0e0e3}Water Tank &\cellcolor[HTML]{d0e0e3}counter propulsion &\cellcolor[HTML]{d0e0e3}wire &\cellcolor[HTML]{ff0000}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Power} &\cellcolor[HTML]{d0e0e3}Lead Acid Battery &\cellcolor[HTML]{ff0000}Lithium Ion Battery &\cellcolor[HTML]{d0e0e3}Solar panel/cells &\cellcolor[HTML]{d0e0e3}Tethered cable & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Lights} &\cellcolor[HTML]{ff0000}LED &\cellcolor[HTML]{d0e0e3}Incandesent &\cellcolor[HTML]{d0e0e3}Inert gas &\cellcolor[HTML]{d0e0e3}halogen & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Manipulator} &\cellcolor[HTML]{d0e0e3}Arm &\cellcolor[HTML]{d0e0e3}Scooper &\cellcolor[HTML]{d0e0e3} &\cellcolor[HTML]{d0e0e3} & & & & & \\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{adjustwidth}
+
+
+% Design 2 Table
+\vspace{2.5em}
+\begin{adjustwidth}{-2.5 cm}{-2.5 cm}\centering\begin{threeparttable}[!htb]
+\caption*{Design 2 Table}
+\scriptsize
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|r|} \hline
+\cellcolor[HTML]{00ff00}\textbf{Design 2} &\textbf{1} &\textbf{2} &\textbf{3} &\textbf{4} &\textbf{5} &\textbf{6} &\textbf{7} &\cellcolor[HTML]{00ffff}\textbf{8} &\cellcolor[HTML]{00ffff}\textbf{9} \\ \hline
+\cellcolor[HTML]{00ff00}\textbf{Propulsion} &Propeller &Water jet &Wire pulling it &undulatory fins &\cellcolor[HTML]{f1c232}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis} &\cellcolor[HTML]{f1c232}Cube &Pill shaped &Frame with components &Spherical & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis Material} &Wood &Glass &PVC &Caulk &\cellcolor[HTML]{ffff00}Plastic &Spray foam & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Position tracking} &\cellcolor[HTML]{bf9000}Simultaneous localization and mapping &floating antenee bouey &Light viewed from above &Doppler velocity & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Operator Controller} &rotation controlls (wii remote) &\cellcolor[HTML]{ffd966}2 joysick with butttons &Joystick &WASD/mouse &Touch Controls &AI & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Control surfaces} &Water jet &Propellor &Fins &\cellcolor[HTML]{f1c232}wings & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Sensors} &\cellcolor[HTML]{ffd966}IMU (Inertial Movement Unit &Ultrasonic Sensor &\cellcolor[HTML]{ffd966}Barometer &\cellcolor[HTML]{ffd966}Light sensor &\cellcolor[HTML]{ffd966}LiDar &salitnity sensor &pH &\cellcolor[HTML]{d0e0e3}O2 &\cellcolor[HTML]{00ff00}Temp \\
+\cellcolor[HTML]{00ff00}\textbf{Comms system} &Electromagnetic antenna &Transducer antenna &\cellcolor[HTML]{f1c232}Wired connection & & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Microcontroller} &ESP &\cellcolor[HTML]{f1c232}arduino &STM &Rasberry Pi &FPGA &Wire & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Ballast} &\cellcolor[HTML]{f1c232}Rocks &Water Tank &counter propulsion &wire &compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Power} &Lead Acid Battery &Lithium Ion Battery &Solar panel/cells &\cellcolor[HTML]{ffd966}Tethered cable & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Lights} &LED &Incandesent &Inert gas &\cellcolor[HTML]{f1c232}halogen & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Manipulator} &\cellcolor[HTML]{d0e0e3}Arm &\cellcolor[HTML]{d0e0e3}Scooper &\cellcolor[HTML]{d0e0e3} &\cellcolor[HTML]{d0e0e3} & & & & & \\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{adjustwidth}
+
+
+% Design 3 Table
+\vspace{2.5em}
+\begin{adjustwidth}{-2.5 cm}{-2.5 cm}\centering\begin{threeparttable}[!htb]
+\caption*{Design 3 Table}
+\scriptsize
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|r|} \hline
+\cellcolor[HTML]{00ff00}\textbf{Design 3} &\textbf{1} &\textbf{2} &\textbf{3} &\textbf{4} &\textbf{5} &\textbf{6} &\textbf{7} &\cellcolor[HTML]{00ffff}\textbf{8} &\cellcolor[HTML]{00ffff}\textbf{9} \\ \hline
+\cellcolor[HTML]{00ff00}\textbf{Propulsion} &Propeller &\cellcolor[HTML]{6fa8dc}Water jet &Wire pulling it &undulatory fins &compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis} &Cube &Pill shaped &\cellcolor[HTML]{a4c2f4}Frame with components &Spherical & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Chasis Material} &Wood &Glass &PVC &Caulk &\cellcolor[HTML]{6d9eeb}Plastic &Spray foam &\cellcolor[HTML]{6d9eeb}Metal & & \\
+\cellcolor[HTML]{00ff00}\textbf{Position tracking} &Simultaneous localization and mapping &floating antenee bouey &Light viewed from above &Doppler velocity & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Operator Controller} &rotation controlls (wii remote) &2 joysick with butttons &\cellcolor[HTML]{6d9eeb}Joystick &WASD/mouse &Touch Controls &AI & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Control surfaces} &\cellcolor[HTML]{6d9eeb}Water jet &Propellor &Fins &wings & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Sensors} &\cellcolor[HTML]{6d9eeb}IMU (Inertial Movement Unit &\cellcolor[HTML]{6d9eeb}Ultrasonic Sensor &\cellcolor[HTML]{6d9eeb}Barometer &\cellcolor[HTML]{6d9eeb}Light sensor &LiDar &\cellcolor[HTML]{a4c2f4}salitnity sensor &\cellcolor[HTML]{a4c2f4}pH &\cellcolor[HTML]{a4c2f4}O2 &\cellcolor[HTML]{a4c2f4}Temp \\
+\cellcolor[HTML]{00ff00}\textbf{Comms system} &Electromagnetic antenna &\cellcolor[HTML]{3d85c6}Transducer antenna &Wired connection & & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Microcontroller} &ESP &arduino &\cellcolor[HTML]{6fa8dc}STM &Rasberry Pi &FPGA &Wire & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Ballast} &Rocks &Water Tank &counter propulsion &wire &\cellcolor[HTML]{3c78d8}compressed air & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Power} &Lead Acid Battery &\cellcolor[HTML]{6d9eeb}Lithium Ion Battery &Solar panel/cells &Tethered cable & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Lights} &\cellcolor[HTML]{6d9eeb}LED &Incandesent &Inert gas &halogen & & & & & \\
+\cellcolor[HTML]{00ff00}\textbf{Manipulator} &Arm &Scooper & & & & & & & \\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{adjustwidth}
+
+\end{document}
