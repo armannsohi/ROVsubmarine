@@ -1,6 +1,15 @@
 \documentclass[]{article}
 \usepackage{svg}
-
+\usepackage{graphicx} % Required for inserting images
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{booktabs, multirow} % for borders and merged ranges
+\usepackage{soul}% for underlines
+\usepackage{xcolor,colortbl} % for cell colors
+\usepackage{changepage,threeparttable} % for wide tables
+\geometry{landscape, margin=0.5in}
+\setstretch{1.5}
 %opening
 \title{Submission 2}
 \author{M. Mosher, A. Sohi, D. Huey, J. Tarango, J. Chop}
@@ -10,24 +19,24 @@
 	\maketitle
 	\section{Conceptualizations}
 	
-	\subsubsection{Brainstorming}
+	\subsection{Brainstorming}
 	For our brainstorming, we created a mindmap as a group for all the components of our ROV and the different options for each component.
-	\subsubsection{5-3-5 Method}
-	\input{../brainstorming/main.tex}%
+	\subsection{6-3-5 Method}
+	\input{../brainstorming/6-3-5/main.tex}%
 	
 	
 	\subsection{Morphological Charts}
-	\input{../brainstorming/Morphological_Chart.text}%
+	\input{../brainstorming/Morphological_Chart.tex}%
 	
 	\subsection{Mind Maps}
-	\includesvg{../brainstorm/Mindmap1.svg}
+
 	
 	\subsection{Decision Tables}
-	\input{../design-objectives/design-objectives.txt}%
+
 	
 	\section{Basic Planning}
 	\subsection{Gantt Chart}
-	\input{../personas/personas.txt}%
+
 	
 	
 	
