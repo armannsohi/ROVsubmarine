@@ -1,22 +1,25 @@
 \documentclass{article}
 
-\usepackage{subfiles}
-\usepackage{graphicx}
+\usepackage{subfiles} % Required package for importing standalone .tex files without having to manually remove \documentclass and redundant packages from the imported .tex file
+
+\usepackage{soul,xcolor} % Used to highlight text respective to the top level file and the sub file. 
 
 \begin{document}
 
-\section{Section in Top Level}
-This is text written in the top-level-example.tex file. Note: This is the first section of top-level-example.tex. 
+\sethlcolor{green}
 
-\subsection{Subsection in Top Level 1}
-This is the text of the first subsection in top-level-example.tex. It is written just before the inclusion of subfile-example-1.tex. \\
+\section{Section in Top Level \hl{ }}
+\hl{This is text written in the top-level-example.tex file. Note: This is the first section of top-level-example.tex.}
+
+\subsection{Subsection in Top Level 1 \hl{ }}
+\hl{This is the text of the first subsection in top-level-example.tex. It is written just before the inclusion of subfile-example-1.tex.} \\
 
 
 \subfile{subfile-examples/subfile-example-1}
 
-\subsection{Subsection in Top Level 2}
-This is the text of the first subsection in top-level-example.tex. It is written just after the inclusion of subfile-example-1.tex. \\
+\subsection{Subsection in Top Level 2 \hl{ }}
+\hl{This is the text of the first subsection in top-level-example.tex. It is written just after the inclusion of subfile-example-1.tex.} \\
 
-\noindent After reading and inspecting both the top and sub .tex files, observe how the order of sections and subsections within the document environments of both files stack in the order they are declared from top to bottom. 
+\noindent \hl{After reading and inspecting both the top and sub .tex files, observe how the order of sections and subsections within the document environments of both files stack in the order they are declared from top to bottom.}
 
 \end{document}
