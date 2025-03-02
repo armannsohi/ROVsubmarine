@@ -2,4 +2,16 @@
 
 \section{Ultrasonic Sensor Testing}
 
-\subsection{}
+This test will be for the Ultrasonic Sensor, to get it set up and then 
+
+\subsection{Setup}
+This part is very easy. Setting up the sensor is just plugging in the Trigger pin to a GPIO pin for sending a pulse to find the time of flight (TOF. 
+The Echo pin needs to also be setup to a GPIO so we can listen for a response from the sensor.
+
+\subsection{Calibration}
+Using a bucket of water, and the Ultrasonic Sensor, I will calibrate the sensor, taking TOF data from the sensor, I can map the outputs to cemtimeters
+Once this is done, I will use Matlab to implement a linear regresion so we can see the output in cemtimeters.
+
+\subsection{Accuracy}{
+    I will then use the sensor underwater to see how accuratly the sensor works. Taking measurements every 2 cm for half a meter.
+}
