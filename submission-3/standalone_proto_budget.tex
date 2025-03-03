@@ -1,0 +1,78 @@
+\documentclass[submission-3.tex]{subfiles} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+\renewcommand{\arraystretch}{1.5}
+%Please add the following packages if necessary:
+%\usepackage{booktabs, multirow} % for borders and merged ranges
+%\usepackage{soul}% for underlines
+%\usepackage{xcolor,colortbl} % for cell colors
+%\usepackage{changepage,threeparttable} % for wide tables
+%If the table is too wide, replace \begin{table}[!htp]...\end{table} with
+%\begin{adjustwidth}{-2.5 cm}{-2.5 cm}\centering\begin{threeparttable}[!htb]...\end{threeparttable}\end{adjustwidth}
+\begin{table}[!htp]\centering
+\caption*{Prototype Budget}
+\scriptsize
+\begin{tabular}{|c|>{\centering\arraybackslash}p{2cm}|c|c|c|c|} \hline
+\rowcolor{cyan!20}Item &spp name &link &Price &Amount &Total price \\
+\rowcolor{gray!10} Microcontroller & & &\$0 &2 &\$0 \\
+Filament & & &\$0 &1 &\$0 \\
+\rowcolor{gray!10}
+Op Control &xbox? & &\$0 &1 &\$0 \\
+Control Surface &3d & &\$0 &4 &\$0 \\
+\rowcolor{gray!10}
+Actuators &Servo & &\$15 &2 &\$30 \\
+Motor &APISQUEEN UG500 Mini brushless thruster/motor, small size and light weight, perfect for small size ROVs & 
+
+\href{https://www.underwaterthruster.com/products/apisqueen-uq500-mini-brushless-thruster-motor-small-size-and-light-weight-perfect-for-small-size-rovs}{\texttt{Motor URL}} &\$24 &1 &\$24 \\
+\rowcolor{gray!10}
+Motor Controller &NEED RESEARCH & \href{https://www.robotshop.com/products/cytron-13a-5-30v-single-dc-motor-controller?qd=02cc056d136d074d8ff7bd20fbf58e0c}{\texttt{Motor Controller URL}} &\$15 &1 &\$15 \\
+Sonar &ult. sonic & &\$10 &1 &\$10 \\
+\rowcolor{gray!10}
+Barometer & & &\$10 &1 &\$10 \\
+IMU &BNO055 & &\$0 &1 &\$0 \\
+\rowcolor{gray!10}
+Salinity &KEYESTUDIO TDS & \href{https://www.amazon.com/KEYESTUDIO-Quality-Monitoring-XH2-54-3Pin-Connector/dp/B08DGLY3J2?source=ps-sl-shoppingads-lpcontext&ref\_=fplfs&psc=1&smid=A26TCVWBQE4D9T&gQT=1}{\texttt{Salinity Sensor URL}} &\$12 &1 &\$12 \\
+
+Temp &BNO055 & &\$0 &1 &\$0 \\
+
+\rowcolor{gray!10}
+Comms &Radio? Wifi+UART? & &\$0 &1 &\$0 \\
+
+Orings &1/4 id oring & &\$5 &1 &\$5 \\
+
+\rowcolor{gray!10}
+Screws &bels & &\$0 &1 &\$0 \\
+12V Bat &Ask the man?li pb &  \href{https://www.amazon.com/Mspalocell-Rechargeable-Battery-Compatible-Electronic/dp/B0D5QQ6719}{\texttt{Battery URL}} &\$33 &1 &\$33 \\
+\rowcolor{gray!10}
+Lighting &Cree XLamp XP-G2 High Power LED Star &\href{https://www.ledsupply.com/leds/cree-xlamp-xpg2-high-power-led}{\texttt{Lighting URL}} &\$6 &1 &\$6 \\
+1.5-40V Buck converter &LM2596 & \href{https://www.amazon.com/LM2596-Converter-3-0-40V-1-5-35V Supply/dp/B08NV3JCBC/ref=asc\_df\_B08NV3JCBC?mcid=36ee804eff763f358a25394028dcd932&hvocijid=7266559034622696436-B08NV3JCBC-&hvexpln=73&tag=hyprod-20&linkCode=df0&hvadid=730352155585&hvpos=&hvnetw=g&hvrand=7266559034622696436&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9032155&hvtargid=pla-2281435177818&th=1}{\texttt{Buck Converter URL}} &\$7 &5 &\$7 \\
+\rowcolor{gray!10}
+Testing tub & & \href{https://www.target.com/p/large-latching-clear-storage-box-brightroom-8482/-/A-83279843\#lnk=sametab}{\texttt{Testing Tub URL}} &\$9 &1 &\$9 \\
+ADC board & & \href{https://www.adafruit.com/product/1083?gQT=1}{\texttt{ADC Board URL}} &\$10 &1 &\$10 \\
+\rowcolor{gray!10}
+Pool time & & &\$50 &1 &\$50 \\
+
+\rowcolor{blue!20}
+TOTAL & & & & &220.98 \\
+
+\rowcolor{blue!20}
+& & & &Add taxes &243.08 \\
+\hline
+\end{tabular}
+\end{table}
+\end{document}
