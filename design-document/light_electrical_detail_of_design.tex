@@ -1,0 +1,56 @@
+\documentclass{article}
+
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+\subsection*{Detailed Design of Light (Electrical)} 
+One of the design objectives of the ROV is that it must be suitable for underwater exploration. The output stream from the image sensor is the primary way for the consumer to input controls and survey the ROV. However, wavelengths outside the blue light band do not penetrate water well. Therefore, a bright light must be paired with the camera for optimal vision. \\
+
+\subsubsection*{Suitable Luminous Intensity}
+The light must be bright enough to illuminate the front proximity of the ROV, but not too bright such that the intensity of the light obscures the image sensor stream frames. As a point of reference, 600-700 lumens is comparable to the brightness of a desk lamp. 1k lumens is comparable to a fluorescent light bulb's intensity, and 2k lumens has a perceived brightness near that of powerful flashlights or floodlights.
+
+\subsubsection*{Suitable Power Consumption}
+Besides a suitable luminous intensity, a reasonable level of power consumption was set as a requirement. Ideally, even low power consumption. The selected light model is intended to be able to stay on constantly at the consumer's choice for an entire session of exploration (approx. 1-2h). \\
+
+\subsubsection*{Chosen Light Part Model}
+The chosen part for a light is the \textbf{Cree XLamp XHP35 High Density LED Star}. It has a typical forward voltage of 11.3V, and a minimum current draw of 350mA. Thus, a wattage of $11.\:V * 0.35\:A\:\approx 3.96\:W $ From the datasheet, the expected luminous flux is 717 lm at 85 C. The battery selected for the prototype is a 5600mAh 12V battery, To calculate the expected lifetime of the light given the battery as a power source:
+\begin{center}
+\begin{math}
+\hat{T}_{runtime}  = \frac{Battery Life}{I_{drawn}}
+\end{math}
+\end{center}
+
+\begin{center}
+\begin{math}
+\hat{T}_{runtime}  = \frac{5.6\:Ah}{0.35\:A} \approx 16\:hrs
+\end{math}
+\end{center}
+\subsubsection*{Control Circuitry for Brightness Tuning}
+Although the expected run time of the light constantly switched on is predicted to be long, it should be noted that the battery alone supplies power to all the other subsystems. \\
+
+If the brightness is desired to be set above the minimum, a Zener diode can be used to clamp 
+
+
+\section{TODO}
+Detailed Design of Light (Mechanical) \\
+Detailed Design of Light (Software)
+
+
+
+\end{document}
