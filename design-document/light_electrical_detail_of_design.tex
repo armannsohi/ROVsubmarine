@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[../sub3.tex]{subfiles} 
 
 % Useful packages 
 \usepackage{setspace}
@@ -41,10 +41,13 @@ The chosen part for a light is the \textbf{Cree XLamp XHP35 High Density LED Sta
 \hat{T}_{runtime}  = \frac{5.6\:Ah}{0.35\:A} \approx 16\:hrs
 \end{math}
 \end{center}
-\subsubsection*{Control Circuitry for Brightness Tuning}
+\subsubsection*{Control Circuitry for Brightness Tuning and Power Conservation}
 Although the expected run time of the light constantly switched on is predicted to be long, it should be noted that the battery alone supplies power to all the other subsystems. \\
 
-If the brightness is desired to be set above the minimum, a Zener diode can be used to clamp 
+To save power, extra resistors can be cascaded with each LED in the LED star to act as buffers to limit the current and prevent circuit loading. Another measure to take for saving power, while maintaining perceived brightness is the use of Pulse-Width Modulation (PWM). Significant power can be saved if an appropriate duty cycle and period are chosen. Ideally, this is to be done by using a GPIO pin to the LED star. However, the voltage and current requirement of the LED star is far higher than that of GPIO pins. Therefore, a MOSFET is required in between to perform both the switching and protective buffering since the MOSFET can handle relatively high current loads and voltages. An added bonus is that MOSFETs are extremely power efficient when switching in general. \\
+
+For a controlled brightness, a digital potentiometer can be controlled from a microcontroller to modify the forward voltage. To implement the on and off "button" for the light, another MOSFET can be cascaded between the light, initial MOSFET, and GPIO pin. A C program can be used to set the logical state of the new MOSFET to HIGH or LOW through the GPIO pin based on controller input from the operator/consumer. Effectively, a GUI button can be mapped to this functionality for a digitally controlled switch.  
+
 
 
 \section{TODO}
