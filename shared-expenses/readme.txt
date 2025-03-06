@@ -1,0 +1,1 @@
+Please add any expenses personally paid for to the spreadsheet, add any recipts to this directory
