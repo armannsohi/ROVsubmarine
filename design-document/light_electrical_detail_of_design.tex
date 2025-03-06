@@ -1,0 +1,51 @@
+\documentclass[../sub3.tex]{subfiles} 
+
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+\subsection*{Detailed Design of Light (Electrical)} 
+One of the design objectives of the ROV is that it must be suitable for underwater exploration. The output stream from the image sensor is the primary way for the consumer to input controls and survey the ROV. However, wavelengths outside the blue light band do not penetrate water well. Therefore, a bright light must be paired with the camera for optimal vision. \\
+
+\subsubsection*{Suitable Luminous Intensity}
+The light must be bright enough to illuminate the front proximity of the ROV, but not too bright such that the intensity of the light obscures the image sensor stream frames. As a point of reference, 600-700 lumens is comparable to the brightness of a desk lamp. 1k lumens is comparable to a fluorescent light bulb's intensity, and 2k lumens has a perceived brightness near that of powerful flashlights or floodlights.
+
+\subsubsection*{Suitable Power Consumption}
+Besides a suitable luminous intensity, a reasonable level of power consumption was set as a requirement. Ideally, even low power consumption. The selected light model is intended to be able to stay on constantly at the consumer's choice for an entire session of exploration (approx. 1-2h). \\
+
+\subsubsection*{Chosen Light Part Model}
+The chosen part for a light is the \textbf{Cree XLamp XHP35 High Density LED Star}. It has a typical forward voltage of 11.3V, and a minimum current draw of 350mA. Thus, a wattage of $11.3\:V * 0.35\:A\:\approx 3.96\:W $ From the datasheet, the expected luminous flux is 717 lm at 85 C. The battery selected for the prototype is a 5600mAh 12V battery, To calculate the expected lifetime of the light given the battery as a power source:
+\begin{center}
+\begin{math}
+\hat{T}_{runtime}  = \frac{Battery Life}{I_{drawn}}
+\end{math}
+\end{center}
+
+\begin{center}
+\begin{math}
+\hat{T}_{runtime}  = \frac{5.6\:Ah}{0.35\:A} \approx 16\:hrs
+\end{math}
+\end{center}
+\subsubsection*{Control Circuitry for Brightness Tuning and Power Conservation}
+Although the expected run time of the light constantly switched on is predicted to be long, it should be noted that the battery alone supplies power to all the other subsystems. \\
+
+To save power, extra resistors can be cascaded with each LED in the LED star to act as buffers to limit the current and prevent circuit loading. Another measure to take for saving power, while maintaining perceived brightness is the use of Pulse-Width Modulation (PWM). Significant power can be saved if an appropriate duty cycle and period are chosen. Ideally, this is to be done by using a GPIO pin to the LED star. However, the voltage and current requirement of the LED star is far higher than that of GPIO pins. Therefore, a MOSFET is required in between to perform both the switching and protective buffering since the MOSFET can handle relatively high current loads and voltages. An added bonus is that MOSFETs are extremely power efficient when switching in general. \\
+
+For a controlled brightness, a digital potentiometer can be controlled from a microcontroller to modify the forward voltage. To implement the on and off "button" for the light, another MOSFET can be cascaded between the light, initial MOSFET, and GPIO pin. A C program can be used to set the logical state of the new MOSFET to HIGH or LOW through the GPIO pin based on controller input from the operator/consumer. Effectively, a GUI button can be mapped to this functionality for a digitally controlled switch.  \\
+
+Another point worth noting is that the part model of the light only comes in the white color. However, the blue colored bodies of water must be blue because they reject wavelengths of light outside the blue light frequency band on the electromagnetic spectrum. Thus, mounting a blue optical filter over the LED star(s) will allow higher luminous flux underwater.
