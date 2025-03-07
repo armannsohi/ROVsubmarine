@@ -1,0 +1,1 @@
+A test rig with multiple sizes of nuts and mulitple sizes of holes was modeled and then printed. These holes ranged from .1 too small to .1 too big in comparison the nuts. The 6/32 nut was a press fit in the .135 in hole and was easily able to fit while also being constrained in the .140 in hole. In the future .140 holes should be used for 6-32 nuts in 3d prints. 
