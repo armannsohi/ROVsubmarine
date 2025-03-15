@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.17)  14 MAR 2025 18:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.4)  14 MAR 2025 18:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -519,46 +519,33 @@ local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}])
 (../goal-statement/../goal-statement/goal-statement.tex)
 (../design-objectives/../design-objectives/design-objectives.tex
 LaTeX Font Info:    Trying to load font information for OML+ptm on input line 2
-3.
+4.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/omlptm.fd
 File: omlptm.fd 
 )
 LaTeX Font Info:    Font shape `OML/ptm/m/n' in size <10> not available
-(Font)              Font shape `OML/cmm/m/it' tried instead on input line 23.
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 24.
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
-3.
+4.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (../brainstorming/../brainstorming/Morphological_Chart.tex [2] [3])
+(../decision-table/../decision-table/decision-table.tex)
+(../submission-3/../submission-3/standalone_proto_budget.tex
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
+1.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ))
-(../brainstorming/../brainstorming/Morphological_Chart.tex
-Overfull \hbox (40.74097pt too wide) in paragraph at lines 11--37
- [] 
- []
-
-[2]
-Overfull \hbox (32.96425pt too wide) in paragraph at lines 43--64
- [] 
- []
-
-
-Overfull \hbox (32.96425pt too wide) in paragraph at lines 69--90
- [] 
- []
-
-[3]
-Overfull \hbox (40.74097pt too wide) in paragraph at lines 95--116
- [] 
- []
-
-) (../decision-table/../decision-table/decision-table.tex
-Overfull \hbox (173.8901pt too wide) in paragraph at lines 1--22
- [] 
- []
-
-) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex [4]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=205, 834.86906pt x 548.0475pt>
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [4] [5]
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=224, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
@@ -569,17 +556,8 @@ Overfull \hbox (414.86241pt too wide) in paragraph at lines 36--37
 [][] 
  []
 
-[5] [6 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-! Undefined control sequence.
-l.45 \subsectionEasily
-                       accessible screw heads:
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=216, 537.50812pt x 465.23813pt>
+[6] [7 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=236, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
@@ -590,8 +568,8 @@ Overfull \hbox (117.50218pt too wide) in paragraph at lines 48--49
 [][] 
  []
 
-[7] [8 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=227, 945.5325pt x 350.30875pt>
+[8] [9 <../dfm-dfa/../dfm-dfa/screw.PNG>]
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=246, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -602,7 +580,7 @@ Overfull \hbox (525.52557pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=228, 477.28313pt x 327.47343pt>
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=247, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -613,33 +591,34 @@ Overfull \hbox (57.27733pt too wide) in paragraph at lines 61--62
 [][] 
  []
 
-[9 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+[10 <../dfm-dfa/../dfm-dfa/layout.PNG>])
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[10 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) [11] (./design_doc.aux)
+[11 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) [12] (./design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: C665EC6132E90871382CA0BD79A2AB55;4790.
+(rerunfilecheck)             Checksum: 80C73708D3A95110F7912AC6821D9E94;5007.
  ) 
 Here is how much of TeX's memory you used:
- 11159 strings out of 474116
- 180802 string characters out of 5743682
- 1994187 words of memory out of 5000000
- 33277 multiletter control sequences out of 15000+600000
- 591954 words of font info for 90 fonts, out of 8000000 for 9000
+ 11211 strings out of 474116
+ 181790 string characters out of 5743683
+ 1983187 words of memory out of 5000000
+ 33317 multiletter control sequences out of 15000+600000
+ 592783 words of font info for 93 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,10n,79p,598b,567s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,713b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><
-/usr/local/texlive/2024/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local
-/texlive/2024/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2
-024/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (11 pages, 682991 bytes).
+/usr/local/texlive/2024/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/loc
+al/texlive/2024/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive
+/2024/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2024/texm
+f-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on design_doc.pdf (12 pages, 700986 bytes).
 PDF statistics:
- 284 PDF objects out of 1000 (max. 8388607)
- 250 compressed objects within 3 object streams
- 55 named destinations out of 1000 (max. 500000)
- 293 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 307 PDF objects out of 1000 (max. 8388607)
+ 270 compressed objects within 3 object streams
+ 57 named destinations out of 1000 (max. 500000)
+ 301 words of extra memory for PDF output out of 10000 (max. 10000000)
 
