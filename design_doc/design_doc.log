@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 20:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -529,24 +529,24 @@ Package hyperref Info: Link coloring OFF on input line 389.
 (executive-summary.tex)
 (../ethics-statement/../ethics-statement/ethics-statement.tex
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 4.
+(Font)              <7> on input line 3.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 4.
+(Font)              <5> on input line 3.
 
-Overfull \hbox (14.75945pt too wide) in paragraph at lines 16--17
+Overfull \hbox (14.75945pt too wide) in paragraph at lines 15--16
 []\OT1/ptm/m/n/10 [1] Code of ethics for en-gi-neers, []$https : / / www . nspe
  . org / sites / default / ^^Lles / resources / pdfs / Ethics / CodeofEthics /
  []
 
 ) (design_doc.toc [1{C:/Users/Armann/AppData/Local/MiKTeX/fonts/map/pdftex/pdft
 ex.map}{C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.e
-nc}] [2])
+nc}])
 \tf@toc=\write4
 \openout4 = `design_doc.toc'.
 
- (../personas/../personas/personas.tex [3] [4])
+ [2] (../personas/../personas/personas.tex [3])
 (../need-statement/../need-statement/need-statement.tex)
-(../goal-statement/../goal-statement/goal-statement.tex)
+(../goal-statement/../goal-statement/goal-statement.tex) [4]
 (../design-objectives/../design-objectives/design-objectives.tex
 LaTeX Font Info:    Trying to load font information for OML+ptm on input line 2
 4.
@@ -562,67 +562,45 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ))
-(../decision-table/../decision-table/decision-table.tex [5])
-(../submission-3/../submission-3/standalone_proto_budget.tex
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
-1.
-
-(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
-File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-))
-(../dfm-dfa/../dfm-dfa/DFM-DFA.tex
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=260, 834.86906pt x 548.0475pt>
+(../decision-table/../decision-table/decision-table.tex)
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [5]
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=242, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
  36.
-(pdftex.def)             Requested size: 834.86703pt x 548.04616pt.
-
-Overfull \hbox (414.86241pt too wide) in paragraph at lines 36--37
-[][] 
- []
-
-[6] [7] [8 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=279, 537.50812pt x 465.23813pt>
+(pdftex.def)             Requested size: 417.43352pt x 274.02307pt.
+ [6 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=249, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
 .
-(pdftex.def)             Requested size: 537.5068pt x 465.23698pt.
-
-Overfull \hbox (117.50218pt too wide) in paragraph at lines 48--49
-[][] 
- []
-
-[9] [10 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=289, 945.5325pt x 350.30875pt>
+(pdftex.def)             Requested size: 268.7534pt x 232.61848pt.
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=250, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
 6.
-(pdftex.def)             Requested size: 945.5302pt x 350.30789pt.
+(pdftex.def)             Requested size: 472.76509pt x 175.15395pt.
 
-Overfull \hbox (525.52557pt too wide) in paragraph at lines 56--57
+Overfull \hbox (52.76047pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=290, 477.28313pt x 327.47343pt>
+[7 <../dfm-dfa/../dfm-dfa/screw.PNG>]
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=257, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
 e 61.
-(pdftex.def)             Requested size: 477.28195pt x 327.47264pt.
-
-Overfull \hbox (57.27733pt too wide) in paragraph at lines 61--62
-[][] 
- []
-
-[11 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+(pdftex.def)             Requested size: 238.64098pt x 163.73631pt.
+)
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[12 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
-(../brainstorming/../brainstorming/Morphological_Chart.tex [13])
+[8 <../dfm-dfa/../dfm-dfa/layout.PNG> <../dfm-dfa/../dfm-dfa/alignment.PNG>])
+(../brainstorming/../brainstorming/Morphological_Chart.tex [9])
 (../testing-plan/../testing-plan/test_plan_main.tex
-(../testing-plan/../testing-plan/salinity_test.tex [14])
+(../testing-plan/../testing-plan/salinity_test.tex [10])
 (../testing-plan/../testing-plan/UltrasonicTest.tex)
 (../testing-plan/../testing-plan/servo_water_test.tex)
 (../testing-plan/../testing-plan/cam_com_light_test.tex
@@ -645,7 +623,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 38--39
 
  []
 
-[15]
+[11]
 Underfull \hbox (badness 10000) in paragraph at lines 40--41
 
  []
@@ -660,35 +638,34 @@ Underfull \hbox (badness 10000) in paragraph at lines 50--51
 
  []
 
-)) [16] (design_doc.aux)
+)) [12] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 9C32DF31C98E2850F89F7E2CD516B589;6388.
+(rerunfilecheck)             Checksum: 6556AE04AF2FE8AEFC6DFD1382B07A1E;6260.
  ) 
 Here is how much of TeX's memory you used:
- 11358 strings out of 474486
- 188531 string characters out of 5743283
- 1990542 words of memory out of 5000000
- 33325 multiletter control sequences out of 15000+600000
- 592783 words of font info for 93 fonts, out of 8000000 for 9000
+ 11298 strings out of 474486
+ 187551 string characters out of 5743283
+ 1991542 words of memory out of 5000000
+ 33283 multiletter control sequences out of 15000+600000
+ 591954 words of font info for 90 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,11n,79p,1064b,585s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,1064b,585s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
 msfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
 /public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fon
 ts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppData/Local/Programs/
 MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/
-Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Armann/AppData/Loc
-al/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (16 pages, 778284 bytes).
+Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Local
+/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on design_doc.pdf (12 pages, 753999 bytes).
 PDF statistics:
- 390 PDF objects out of 1000 (max. 8388607)
- 78 named destinations out of 1000 (max. 500000)
- 365 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 346 PDF objects out of 1000 (max. 8388607)
+ 71 named destinations out of 1000 (max. 500000)
+ 349 words of extra memory for PDF output out of 10000 (max. 10000000)
 

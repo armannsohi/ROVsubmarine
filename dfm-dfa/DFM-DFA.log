@@ -1,15 +1,15 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.4)  14 MAR 2025 18:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**DFM-DFA.tex
-(./DFM-DFA.tex
+**./DFM-DFA.tex
+(DFM-DFA.tex
 LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-02-20>
-(/usr/local/texlive/2024/texmf-dist/tex/latex/subfiles/subfiles.cls
+L3 programming layer <2024-01-04>
+(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/subfiles\subfiles.cls
 Document Class: subfiles 2020/11/14 v2.2 Multi-file projects (class)
 Preamble taken from file `submission-3.tex'
-(/usr/local/texlive/2024/texmf-dist/tex/latex/import/import.sty
+(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/import\import.sty
 Package: import 2020/04/01  v 6.2
 )
 
@@ -28,11 +28,11 @@ l.45 \input{\preamble@file}
 
  
 Here is how much of TeX's memory you used:
- 76 strings out of 474116
- 1716 string characters out of 5743683
- 1925187 words of memory out of 5000000
- 22526 multiletter control sequences out of 15000+600000
+ 78 strings out of 474486
+ 1821 string characters out of 5743283
+ 1924542 words of memory out of 5000000
+ 22454 multiletter control sequences out of 15000+600000
  558069 words of font info for 36 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 42i,0n,55p,145b,18s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 42i,0n,55p,147b,18s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!
