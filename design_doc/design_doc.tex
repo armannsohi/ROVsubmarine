@@ -351,34 +351,37 @@
 	\hyphenation{op-tical net-works semi-conduc-tor}
 	
 	
+			%
+	% paper title
+	% Titles are generally capitalized except for words such as a, an, and, as,
+	% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
+	% not capitalized unless they are the first or last word of the title.
+	% Linebreaks \\ can be used within to get better formatting as desired.
+	% Do not put math or special symbols in the title.
+	\title{Bare Demo of IEEEtran.cls\\ for IEEE Journals}
+	%
+	%
+	% author names and IEEE memberships
+	% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
+	% a structure at a ~ so this keeps an author's name from being broken across
+	% two lines.
+	% use \thanks{} to gain access to the first footnote area
+	% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
+	% was not built to handle multiple paragraphs
+	%
+	
+	\author{Jacob~Tarango,~Armann~Sohi,~Dev~Huey,~Julian~Chopp,~Matthew~Mosher}
+	
+	
 	\begin{document}
-		%
-		% paper title
-		% Titles are generally capitalized except for words such as a, an, and, as,
-		% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
-		% not capitalized unless they are the first or last word of the title.
-		% Linebreaks \\ can be used within to get better formatting as desired.
-		% Do not put math or special symbols in the title.
-		\title{Bare Demo of IEEEtran.cls\\ for IEEE Journals}
-		%
-		%
-		% author names and IEEE memberships
-		% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
-		% a structure at a ~ so this keeps an author's name from being broken across
-		% two lines.
-		% use \thanks{} to gain access to the first footnote area
-		% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
-		% was not built to handle multiple paragraphs
-		%
-		
-		\author{Jacob~Tarango,~Armann~Sohi,~Dev~Huey,~Julian~Chopp,~Matthew~Mosher}
+		\maketitle
 	
 
 		\section*{Executive Summary}
 		
 		\section*{Ethics Statement}
 		
-		\section*{Table of Contents}
+		\tableofcontents
 		
 		\section{Background}
 
@@ -391,7 +394,7 @@
 \section{Detail of Design}
 \section{Economic Analysis}
 		
-\section*{Appendix}
+\section{Appendix}
 \subsection{Models and Simulations}
 \subsection{Decision Table Inputs}
 \subsection{Test Plan}
