@@ -1,6 +1,7 @@
 \documentclass{article}
 \usepackage{booktabs}
 \usepackage{graphicx} % Required for inserting images
+\usepackage{float}
 
 \begin{document}
 \section*{Detailed Design of Motor (Mechanical)}
@@ -60,9 +61,9 @@ Our decision to go with this model stems from 3 factors:
 \subsection*{Propellor Shape and Rotation}
 For the propeller, we are going with the one already provided with the motor. It has three fins and rotates in the clockwise position. The total diameter of the propeller is 38mm (seen in figure 1). 
 
-\begin{figure}
+\begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{motor3.jpeg}x
+    \includegraphics[width=0.5\linewidth]{motor3.jpeg}
     \caption{Caption}
     \label{fig:enter-label}
 \end{figure}
@@ -71,16 +72,16 @@ When a thruster spins, the torque it generates can lead to unintentional rotatio
 
 \subsection*{Motor Dimensions}
 Figures 1 and 2 display the dimensions of the motor.
-\begin{figure}
+\begin{figure}[!h]
     \centering
-    \includegraphics[width=0.75\textwidth]{motor.jpeg}
+    \includegraphics[width=0.5\textwidth]{motor.jpeg}
     \caption{Motor Dimensions: Frontside Angle}
     \label{fig:enter-label}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.75\textwidth]{motor1.jpeg}
+    \includegraphics[width=0.5\textwidth]{motor1.jpeg}
     \caption{Motor Dimensions: Sideview Angle}
     \label{fig:enter-label}
 \end{figure}
