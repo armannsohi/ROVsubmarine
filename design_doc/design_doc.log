@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -540,11 +540,11 @@ Overfull \hbox (14.75945pt too wide) in paragraph at lines 16--17
 
 ) (design_doc.toc [1{C:/Users/Armann/AppData/Local/MiKTeX/fonts/map/pdftex/pdft
 ex.map}{C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.e
-nc}])
+nc}] [2])
 \tf@toc=\write4
 \openout4 = `design_doc.toc'.
 
- (../personas/../personas/personas.tex [2] [3])
+ (../personas/../personas/personas.tex [3] [4])
 (../need-statement/../need-statement/need-statement.tex)
 (../goal-statement/../goal-statement/goal-statement.tex)
 (../design-objectives/../design-objectives/design-objectives.tex
@@ -562,8 +562,7 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ))
-(../brainstorming/../brainstorming/Morphological_Chart.tex [4] [5])
-(../decision-table/../decision-table/decision-table.tex)
+(../decision-table/../decision-table/decision-table.tex [5])
 (../submission-3/../submission-3/standalone_proto_budget.tex
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
 1.
@@ -571,8 +570,8 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ))
-(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [6] [7]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=88, 834.86906pt x 548.0475pt>
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=300, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
@@ -583,8 +582,8 @@ Overfull \hbox (414.86241pt too wide) in paragraph at lines 36--37
 [][] 
  []
 
-[8] [9 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=101, 537.50812pt x 465.23813pt>
+[6] [7] [8 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=319, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
@@ -595,8 +594,8 @@ Overfull \hbox (117.50218pt too wide) in paragraph at lines 48--49
 [][] 
  []
 
-[10] [11 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=116, 945.5325pt x 350.30875pt>
+[9] [10 <../dfm-dfa/../dfm-dfa/screw.PNG>]
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=329, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -607,7 +606,7 @@ Overfull \hbox (525.52557pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=117, 477.28313pt x 327.47343pt>
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=330, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -618,41 +617,78 @@ Overfull \hbox (57.27733pt too wide) in paragraph at lines 61--62
 [][] 
  []
 
-[12 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+[11 <../dfm-dfa/../dfm-dfa/layout.PNG>])
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[13 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) [14] (design_doc.aux)
+[12 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
+(../brainstorming/../brainstorming/Morphological_Chart.tex [13])
+(../testing-plan/../testing-plan/test_plan_main.tex
+(../testing-plan/../testing-plan/salinity_test.tex [14])
+(../testing-plan/../testing-plan/UltrasonicTest.tex)
+(../testing-plan/../testing-plan/servo_water_test.tex)
+(../testing-plan/../testing-plan/cam_com_light_test.tex
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 28--30
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+
+ []
+
+[15]
+Underfull \hbox (badness 10000) in paragraph at lines 38--39
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 40--41
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 47--48
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 50--51
+
+ []
+
+)) [16] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-
-
-Package rerunfilecheck Warning: File `design_doc.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `design_doc.out':
-(rerunfilecheck)             Before: 233DA0D45C3D2F9396EBD34A262CD65D;219
-(rerunfilecheck)             After:  F1F7FDBECE85DCFD18D6DFBB463222E1;5149.
+Package rerunfilecheck Info: File `design_doc.out' has not changed.
+(rerunfilecheck)             Checksum: 09590247257754644D25FD382996649A;7153.
  ) 
 Here is how much of TeX's memory you used:
- 11273 strings out of 474486
- 186224 string characters out of 5743283
- 2004542 words of memory out of 5000000
- 33267 multiletter control sequences out of 15000+600000
+ 11366 strings out of 474486
+ 188654 string characters out of 5743283
+ 1991542 words of memory out of 5000000
+ 33333 multiletter control sequences out of 15000+600000
  592783 words of font info for 93 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,11n,79p,1064b,573s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1064b,586s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
-msfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
-/urw/courier/ucrr8a.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/
-type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (14 pages, 718181 bytes).
+msfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/
+Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Armann/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on design_doc.pdf (16 pages, 781791 bytes).
 PDF statistics:
- 193 PDF objects out of 1000 (max. 8388607)
- 68 named destinations out of 1000 (max. 500000)
- 37 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 422 PDF objects out of 1000 (max. 8388607)
+ 78 named destinations out of 1000 (max. 500000)
+ 429 words of extra memory for PDF output out of 10000 (max. 10000000)
 
