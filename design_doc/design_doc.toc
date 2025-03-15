@@ -34,18 +34,17 @@
 \contentsline {subsection}{\numberline {\mbox {XI-A}}Models and Simulations}{13}{subsection.11.1}%
 \contentsline {subsection}{\numberline {\mbox {XI-B}}Decision Table Inputs}{13}{subsection.11.2}%
 \contentsline {subsection}{\numberline {\mbox {XI-C}}Test Plan}{14}{subsection.11.3}%
-\contentsline {section}{\numberline {XII}Introduction}{14}{section.12}%
-\contentsline {subsection}{\numberline {\mbox {XII-A}}Salinity Testing}{14}{subsection.12.1}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-A}1}Setup}{15}{subsubsection.12.1.1}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-A}2}Tests}{15}{subsubsection.12.1.2}%
-\contentsline {subsection}{\numberline {\mbox {XII-B}}Ultrasonic Sensor Testing}{15}{subsection.12.2}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-B}1}Setup}{15}{subsubsection.12.2.1}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-B}2}Calibration}{15}{subsubsection.12.2.2}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-B}3}Accuracy}{15}{subsubsection.12.2.3}%
-\contentsline {subsection}{\numberline {\mbox {XII-C}}Servos Water Proofing Test Plan}{15}{subsection.12.3}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-C}1}Setup}{15}{subsubsection.12.3.1}%
-\contentsline {subsubsection}{\numberline {\mbox {XII-C}2}Testing}{15}{subsubsection.12.3.2}%
-\contentsline {subsection}{\numberline {\mbox {XII-D}}Lighting System Testing}{15}{subsection.12.4}%
-\contentsline {subsection}{\numberline {\mbox {XII-E}}Camera Testing}{16}{subsection.12.5}%
-\contentsline {subsection}{\numberline {\mbox {XII-F}}Communication System Testing}{16}{subsection.12.6}%
-\contentsline {subsection}{\numberline {\mbox {XII-G}}Test Results}{16}{subsection.12.7}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}1}Salinity Testing}{14}{subsubsection.11.3.1}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}1a}Setup}{15}{paragraph.11.3.1.1}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}1b}Tests}{15}{paragraph.11.3.1.2}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}2}Ultrasonic Sensor Testing}{15}{subsubsection.11.3.2}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}2a}Setup}{15}{paragraph.11.3.2.1}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}2b}Calibration}{15}{paragraph.11.3.2.2}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}2c}Accuracy}{15}{paragraph.11.3.2.3}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}3}Servos Water Proofing Test Plan}{15}{subsubsection.11.3.3}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}3a}Setup}{15}{paragraph.11.3.3.1}%
+\contentsline {paragraph}{\numberline {\mbox {XI-C}3b}Testing}{15}{paragraph.11.3.3.2}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}4}Lighting System Testing}{15}{subsubsection.11.3.4}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}5}Camera Testing}{16}{subsubsection.11.3.5}%
+\contentsline {subsubsection}{\numberline {\mbox {XI-C}6}Communication System Testing}{16}{subsubsection.11.3.6}%
+\contentsline {subsection}{\numberline {\mbox {XI-D}}Test Results}{16}{subsection.11.4}%

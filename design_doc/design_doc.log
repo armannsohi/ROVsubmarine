@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -571,7 +571,7 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ))
 (../dfm-dfa/../dfm-dfa/DFM-DFA.tex
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=300, 834.86906pt x 548.0475pt>
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=260, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
@@ -583,7 +583,7 @@ Overfull \hbox (414.86241pt too wide) in paragraph at lines 36--37
  []
 
 [6] [7] [8 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=319, 537.50812pt x 465.23813pt>
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=279, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
@@ -595,7 +595,7 @@ Overfull \hbox (117.50218pt too wide) in paragraph at lines 48--49
  []
 
 [9] [10 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=329, 945.5325pt x 350.30875pt>
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=289, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -606,7 +606,7 @@ Overfull \hbox (525.52557pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=330, 477.28313pt x 327.47343pt>
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=290, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -640,12 +640,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 31--32
 
  []
 
-[15]
+
 Underfull \hbox (badness 10000) in paragraph at lines 38--39
 
  []
 
-
+[15]
 Underfull \hbox (badness 10000) in paragraph at lines 40--41
 
  []
@@ -666,16 +666,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 09590247257754644D25FD382996649A;7153.
+(rerunfilecheck)             Checksum: 9C32DF31C98E2850F89F7E2CD516B589;6388.
  ) 
 Here is how much of TeX's memory you used:
- 11366 strings out of 474486
- 188654 string characters out of 5743283
- 1991542 words of memory out of 5000000
- 33333 multiletter control sequences out of 15000+600000
+ 11358 strings out of 474486
+ 188531 string characters out of 5743283
+ 1990542 words of memory out of 5000000
+ 33325 multiletter control sequences out of 15000+600000
  592783 words of font info for 93 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,11n,79p,1064b,586s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1064b,585s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
 msfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
@@ -686,9 +686,9 @@ Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Armann/AppData/Loc
 al/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Lo
 cal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (16 pages, 781791 bytes).
+Output written on design_doc.pdf (16 pages, 778284 bytes).
 PDF statistics:
- 422 PDF objects out of 1000 (max. 8388607)
+ 390 PDF objects out of 1000 (max. 8388607)
  78 named destinations out of 1000 (max. 500000)
- 429 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 365 words of extra memory for PDF output out of 10000 (max. 10000000)
 
