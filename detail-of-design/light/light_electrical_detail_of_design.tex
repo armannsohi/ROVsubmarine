@@ -1,26 +1,6 @@
-\documentclass[../sub3.tex]{subfiles} 
 
-% Useful packages 
-\usepackage{setspace}
-\usepackage{changepage,threeparttable} 
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{geometry}
-\usepackage{breakurl}
-\usepackage{booktabs, multirow}
-\usepackage{array}
-\usepackage{colortbl, xcolor}
-\usepackage{caption}
-\usepackage{soul}
 
-\graphicspath{./images/}
 
-\hypersetup{
-colorlinks=true,
-urlcolor=teal
-}
-
-\begin{document}
 \subsection*{Detailed Design of Light (Electrical)} 
 One of the design objectives of the ROV is that it must be suitable for underwater exploration. The output stream from the image sensor is the primary way for the consumer to input controls and survey the ROV. However, wavelengths outside the blue light band do not penetrate water well. Therefore, a bright light must be paired with the camera for optimal vision. \\
 
@@ -36,8 +16,8 @@ The chosen part for a light is the \textbf{Cree XLamp XHP35 High Density LED Sta
 \begin{table}[h!]
     \centering
     \begin{tabular}{c|c}
-         \includegraphics[width=0.3\textwidth]{embedded-tex-document-template/images/Cree_LED_Image_1.jpg} & \includegraphics[width=0.3\textwidth] {embedded-tex-document-template/images/Cree_LED_Image_2.jpg} \\
-         \includegraphics[width=0.3\textwidth] {embedded-tex-document-template/images/Cree_LED_Image_3.jpg} & \includegraphics[width=0.3\textwidth] {embedded-tex-document-template/images/Cree_LED_Image_4.jpg}
+         \includegraphics[width=0.3\textwidth]{/light_part_images/Cree_LED_Image_1.jpg} & \includegraphics[width=0.3\textwidth] {light_part_images/Cree_LED_Image_2.jpg} \\
+         \includegraphics[width=0.3\textwidth] {light_part_images/Cree_LED_Image_3.jpg} & \includegraphics[width=0.3\textwidth] {light_part_images/Cree_LED_Image_4.jpg}
     \end{tabular}
     \caption{Caption}
     \label{tab:my_label}
@@ -79,5 +59,3 @@ Another point worth noting is that the part model of the light only comes in the
 
 \section{TODO}
 Detailed Design of Light (Mechanical) \\
-
-\end{document}

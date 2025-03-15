@@ -77,6 +77,18 @@
 \usepackage{changepage,threeparttable}
 \usepackage{caption}
 \captionsetup{justification=centerlast}  % Center the caption
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{breakurl}
+\usepackage{colortbl, xcolor}
+
+\graphicspath{./images/}
+
+\hypersetup{
+	colorlinks=true,
+	urlcolor=teal
+}
 
 \usepackage{subfiles} % Required package for importing standalone .tex files without having to manually remove \documentclass and redundant packages from the imported .tex file
 
@@ -415,14 +427,14 @@
 		\subfile{../design-objectives/design-objectives.tex}
 		
 		\section{Concepts Considered}
-		\begin{figure}[!h]
+		\begin{figure}[!ht]
 			\centering
 			\includegraphics[width = 0.5\textwidth]{..//meeting-notes/0204meeting/mindmap.jpeg}
 			\caption{Brain stormed Mind Map on White Board}
 		\end{figure}
-		\begin{figure}[!h]
+		\begin{figure}[!ht]
 			\centering
-			\includegraphics[width = 0.6\textwidth]{..//mindmap/Mindmap1.png}
+			\includegraphics[width = 0.4\textwidth]{..//mindmap/Mindmap1.png}
 			\caption{Converted Mind Map}
 		\end{figure}
 
