@@ -1,14 +1,34 @@
-\contentsline {section}{\numberline {I}Background}{1}{section.1}%
-\contentsline {section}{\numberline {II}Problem Definition}{1}{section.2}%
-\contentsline {subsection}{\numberline {\mbox {II-A}}Need Statement}{1}{subsection.2.1}%
-\contentsline {subsection}{\numberline {\mbox {II-B}}Goal Statement}{1}{subsection.2.2}%
-\contentsline {subsection}{\numberline {\mbox {II-C}}Design Objectives}{1}{subsection.2.3}%
-\contentsline {section}{\numberline {III}Concepts Considered}{2}{section.3}%
-\contentsline {section}{\numberline {IV}Concept Selection}{3}{section.4}%
+\contentsline {section}{\numberline {I}Background}{2}{section.1}%
+\contentsline {section}{\numberline {II}Problem Definition}{2}{section.2}%
+\contentsline {subsection}{\numberline {\mbox {II-A}}Need Statement}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {\mbox {II-B}}Goal Statement}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {\mbox {II-C}}Design Objectives}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {III}Concepts Considered}{3}{section.3}%
+\contentsline {section}{\numberline {IV}Concept Selection}{4}{section.4}%
 \contentsline {section}{\numberline {V}Detail of Design}{4}{section.5}%
 \contentsline {section}{\numberline {VI}Economic Analysis}{4}{section.6}%
-\contentsline {section}{\numberline {VII}Appendix}{4}{section.7}%
-\contentsline {subsection}{\numberline {\mbox {VII-A}}Models and Simulations}{4}{subsection.7.1}%
-\contentsline {subsection}{\numberline {\mbox {VII-B}}Decision Table Inputs}{4}{subsection.7.2}%
-\contentsline {subsection}{\numberline {\mbox {VII-C}}Test Plan}{4}{subsection.7.3}%
-\contentsline {subsection}{\numberline {\mbox {VII-D}}Test Results}{4}{subsection.7.4}%
+\contentsline {subsection}{\numberline {\mbox {VI-A}}Design for Manufacture \& Assembly}{4}{subsection.6.1}%
+\contentsline {section}{\numberline {VII}Design for Manufacture}{4}{section.7}%
+\contentsline {subsection}{\numberline {\mbox {VII-A}}Easily printable}{4}{subsection.7.1}%
+\contentsline {subsection}{\numberline {\mbox {VII-B}}Off the shelf parts}{5}{subsection.7.2}%
+\contentsline {subsection}{\numberline {\mbox {VII-C}}Low-cost components and tools}{5}{subsection.7.3}%
+\contentsline {section}{\numberline {VIII}Design for Assembly}{7}{section.8}%
+\contentsline {subsection}{\numberline {\mbox {VIII-A}}Low diversity in screws and nuts}{7}{subsection.8.1}%
+\contentsline {subsection}{\numberline {\mbox {VIII-B}}Beginner level soldering:}{7}{subsection.8.2}%
+\contentsline {subsection}{\numberline {\mbox {VIII-C}}Nut Cavity}{8}{subsection.8.3}%
+\contentsline {subsection}{\numberline {\mbox {VIII-D}}Self aligning parts}{9}{subsection.8.4}%
+\contentsline {subsection}{\numberline {\mbox {VIII-E}}Safety Conscious}{10}{subsection.8.5}%
+\contentsline {subsection}{\numberline {\mbox {VIII-F}}Life Cycle Assessment}{10}{subsection.8.6}%
+\contentsline {section}{\numberline {IX}Life Cycle Assessment}{10}{section.9}%
+\contentsline {subsection}{\numberline {\mbox {IX-A}}Manufacutring}{10}{subsection.9.1}%
+\contentsline {subsection}{\numberline {\mbox {IX-B}}Assembly}{11}{subsection.9.2}%
+\contentsline {subsection}{\numberline {\mbox {IX-C}}Operation}{11}{subsection.9.3}%
+\contentsline {subsection}{\numberline {\mbox {IX-D}}Longevity}{11}{subsection.9.4}%
+\contentsline {subsection}{\numberline {\mbox {IX-E}}Recyclability}{11}{subsection.9.5}%
+\contentsline {subsection}{\numberline {\mbox {IX-F}}Safety}{11}{subsection.9.6}%
+\contentsline {subsection}{\numberline {\mbox {IX-G}}Pollutants}{11}{subsection.9.7}%
+\contentsline {section}{\numberline {X}Appendix}{11}{section.10}%
+\contentsline {subsection}{\numberline {\mbox {X-A}}Models and Simulations}{11}{subsection.10.1}%
+\contentsline {subsection}{\numberline {\mbox {X-B}}Decision Table Inputs}{11}{subsection.10.2}%
+\contentsline {subsection}{\numberline {\mbox {X-C}}Test Plan}{11}{subsection.10.3}%
+\contentsline {subsection}{\numberline {\mbox {X-D}}Test Results}{11}{subsection.10.4}%

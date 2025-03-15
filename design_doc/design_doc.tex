@@ -66,11 +66,9 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{geometry}
-\usepackage{breakurl}
 \usepackage{booktabs,multirow}
 \usepackage{array}
 \usepackage{colortbl}
-\usepackage{caption}
 \usepackage{xcolor}
 
 \usepackage{setspace}
@@ -425,14 +423,19 @@
 		% decision table, make tables smaller
 		\subfile{../decision-table/decision-table.tex}
 				
-\section{Detail of Design}
-\section{Economic Analysis}
+		\section{Detail of Design}
+		\section{Economic Analysis}
+		\subsection{Design for Manufacture \& Assembly}
+		\subfile{../dfm-dfa/DFM-DFA.tex}
+		\subsection{Life Cycle Assessment}
+		\subfile{../life-cycle-assessment/life-cycle-assessment.tex}
 		
-\section{Appendix}
-\subsection{Models and Simulations}
-\subsection{Decision Table Inputs}
-\subsection{Test Plan}
-\subsection{Test Results}
+				
+		\section{Appendix}
+		\subsection{Models and Simulations}
+		\subsection{Decision Table Inputs}
+		\subsection{Test Plan}
+		\subsection{Test Results}
 		
 	% The paper headers
 	\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2015}%
