@@ -63,7 +63,22 @@
 
 % Some very useful LaTeX packages include:
 % (uncomment the ones you want to load)
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs,multirow}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{xcolor}
 
+\usepackage{setspace}
+\usepackage{soul}% for underlines
+\usepackage{xcolor,colortbl} % for cell colors
+\usepackage{changepage,threeparttable}
+
+\usepackage{subfiles} % Required package for importing standalone .tex files without having to manually remove \documentclass and redundant packages from the imported .tex file
 
 % *** MISC UTILITY PACKAGES ***
 %
@@ -384,12 +399,31 @@
 		\tableofcontents
 		
 		\section{Background}
-
+		% fix personas tex file
+		%\subfile{../personas/personas.tex}
+		
 		\section{Problem Definition}
 		
+		\subsection{Need Statement}
+		\subfile{../need-statement/need-statement.tex}
+		\subsection{Goal Statement}
+		\subfile{../goal-statement/goal-statement.tex}
+		
+		\subsection{Design Objectives}
+		\subfile{../design-objectives/design-objectives.tex}
+		
 		\section{Concepts Considered}
-					
+		% add mindmap
+		
+		% fix morph chart, make tables smaller
+		\subfile{../brainstorming/Morphological_Chart.tex}
+		
+		
+		
+		
 		\section{Concept Selection}
+		% decision table, make tables smaller
+		\subfile{../decision-table/decision-table.tex}
 				
 \section{Detail of Design}
 \section{Economic Analysis}
