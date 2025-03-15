@@ -1,0 +1,33 @@
+M1 N007 NC_01 N006 N006 NMOS
+M2 N009 NC_02 N007 N007 NMOS
+Q1 N009 N012 N013 0 NPN
+XU1 N005 N011 N010 N014 N012 LT1001
+R1 N013 0 R
+D1 N004 N006 D
+R2 N003 N004 R
+R3 N013 N011 R
+R4 N011 0 R
+D2 N003 0 D
+V2 N001 0 V
+R5 N001 N005 R
+R6 N005 0 R
+L1 N001 N003 L
+V1 0 P001 V
+V3 N008 0 V
+C1 N008 N010 C
+C2 N014 P001 C
+D4 0 N015 D
+D5 N015 N002 D
+R7 N001 N002 R
+R8 N002 0 R
+.model D D
+.lib C:\Users\devhu\AppData\Local\LTspice\lib\cmp\standard.dio
+.model NPN NPN
+.model PNP PNP
+.lib C:\Users\devhu\AppData\Local\LTspice\lib\cmp\standard.bjt
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\Users\devhu\AppData\Local\LTspice\lib\cmp\standard.mos
+.lib LTC.lib
+.backanno
+.end

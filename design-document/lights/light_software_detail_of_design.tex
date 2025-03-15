@@ -1,0 +1,34 @@
+\documentclass[../sub3.tex]{subfiles} 
+
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+
+\graphicspath{./images/}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+\section{Detailed Design of Light (Software)}
+
+The software systems needed to drive the circuit design involve: \\
+
+1. An algorithm to implement PWM and have the GPIO pins set accordingly in real time with the chosen frequency and duty cycle. \\ 
+
+2. A basic C program that implements to boolean operation $P = \:!P$ can be used to set the GPIO pin to high or low to set the LED's on/off MOSFET logical value. The interface to the physical controller can be the Linux built in joystick.h header that reads input from an Xbox controller button as the $P$ boolean value. \\
+
+3. A C program can be used to control a digital potentiometer wired to the Rasperry Pi pins such that it functions as one of the non-inverting op-amp resistors that can be variable. This will give the operator/consumer the ability to manually control the BJT base voltage within voltage clamp bounds to output a set current. \\
+
+\end{document}
