@@ -20,7 +20,7 @@ urlcolor=teal
 
 \begin{document}
 
-\subsection{Lighting System Testing}
+\subsubsection{Lighting System Testing}
 
 The lighting system will be implemented by LED stars,which are small hexagonal shaped panels containing three LEDs per panel. Each LED on the star has its own respective power supply pins. \\
 
@@ -33,7 +33,7 @@ It is also known that the ocean is blue and must therefore allow blue light to p
 The filtered light can then be measured using a photodiode connected to an MCU from a variable distance. In addition to visually inspecting the light intensity, the photodiode current can be measured in the form of a distance vs. current graph so that an estimation of the attenuation distance can be found. 
 
 
-\subsection{Camera Testing}
+\subsubsection{Camera Testing}
 
 The camera system will be implemented using a CSI interfaced camera connected to a Raspberry Pi. This allows for strong processing, since the camera would be directly wired to the GPU, bypassing the CPU. \\
 
@@ -42,12 +42,12 @@ For the prototype, the camera will transmit data directly from the ROV to the co
 Therefore, to simulate these conditions, the ROV or an encased camera will be placed into a water tub with the brightness obscured by a colored blanket. A recording of the camera will be taken in the darkness. From there, the stream quality will be visually inspected. 
 
 
-\subsection{Communication System Testing}
+\subsubsection{Communication System Testing}
 
 The nominal prototype communication system will be done over a wired ethernet connection directly from the ROV in the water to the surface controller. The primary focus for the communication system is the quality of the image stream received by the controller over the tether along with verifying that the cat5 cable is not corroded by salt water over a prolonged time frame. \\
 
 
 To test the resolution of the stream, a sample(s) of frames from the image stream will be counted programmatically. The pixel count across the length and width of the frame can be referenced with the image sensor datasheet's resolution configurations. If the pixel counts differ, then there is an issue with the camera. \\
 
-To test the integrity of the cat5 cable, the covered part of the cable will be submerged in a tub of salt water. From there, the cable will be left inside the tub on a scale of hours. If the cable is corroded or damaged, then a non-corrosive solution is needed because it is expected that the cat5 cable will not break over a long time(>= ~1yr). 
+To test the integrity of the cat5 cable, the covered part of the cable will be submerged in a tub of salt water. From there, the cable will be left inside the tub on a scale of hours. If the cable is corroded or damaged, then a non-corrosive solution is needed because it is expected that the cat5 cable will not break over a long time(\textgreater= ~1yr). 
 \end{document}

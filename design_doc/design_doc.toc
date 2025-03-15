@@ -1,35 +1,49 @@
-\contentsline {section}{\numberline {I}Background}{2}{section.1}%
-\contentsline {section}{\numberline {II}Problem Definition}{2}{section.2}%
-\contentsline {subsection}{\numberline {\mbox {II-A}}Need Statement}{2}{subsection.2.1}%
-\contentsline {subsection}{\numberline {\mbox {II-B}}Goal Statement}{2}{subsection.2.2}%
-\contentsline {subsection}{\numberline {\mbox {II-C}}Design Objectives}{2}{subsection.2.3}%
-\contentsline {section}{\numberline {III}Concepts Considered}{2}{section.3}%
-\contentsline {section}{\numberline {IV}Concept Selection}{4}{section.4}%
-\contentsline {section}{\numberline {V}Detail of Design}{4}{section.5}%
-\contentsline {section}{\numberline {VI}Economic Analysis}{4}{section.6}%
-\contentsline {subsection}{\numberline {\mbox {VI-A}}Design for Manufacture \& Assembly}{4}{subsection.6.1}%
-\contentsline {section}{\numberline {VII}Design for Manufacture}{4}{section.7}%
-\contentsline {subsection}{\numberline {\mbox {VII-A}}Easily printable}{4}{subsection.7.1}%
-\contentsline {subsection}{\numberline {\mbox {VII-B}}Off the shelf parts}{6}{subsection.7.2}%
-\contentsline {subsection}{\numberline {\mbox {VII-C}}Low-cost components and tools}{6}{subsection.7.3}%
-\contentsline {section}{\numberline {VIII}Design for Assembly}{8}{section.8}%
-\contentsline {subsection}{\numberline {\mbox {VIII-A}}Low diversity in screws and nuts}{8}{subsection.8.1}%
-\contentsline {subsection}{\numberline {\mbox {VIII-B}}Beginner level soldering:}{8}{subsection.8.2}%
-\contentsline {subsection}{\numberline {\mbox {VIII-C}}Easily accessible screw heads:}{8}{subsection.8.3}%
-\contentsline {subsection}{\numberline {\mbox {VIII-D}}Nut Cavity}{9}{subsection.8.4}%
-\contentsline {subsection}{\numberline {\mbox {VIII-E}}Self aligning parts}{10}{subsection.8.5}%
-\contentsline {subsection}{\numberline {\mbox {VIII-F}}Safety Conscious}{11}{subsection.8.6}%
-\contentsline {subsection}{\numberline {\mbox {VIII-G}}Life Cycle Assessment}{11}{subsection.8.7}%
-\contentsline {section}{\numberline {IX}Life Cycle Assessment}{11}{section.9}%
-\contentsline {subsection}{\numberline {\mbox {IX-A}}Manufacutring}{11}{subsection.9.1}%
-\contentsline {subsection}{\numberline {\mbox {IX-B}}Assembly}{12}{subsection.9.2}%
-\contentsline {subsection}{\numberline {\mbox {IX-C}}Operation}{12}{subsection.9.3}%
-\contentsline {subsection}{\numberline {\mbox {IX-D}}Longevity}{12}{subsection.9.4}%
-\contentsline {subsection}{\numberline {\mbox {IX-E}}Recyclability}{12}{subsection.9.5}%
-\contentsline {subsection}{\numberline {\mbox {IX-F}}Safety}{12}{subsection.9.6}%
-\contentsline {subsection}{\numberline {\mbox {IX-G}}Pollutants}{12}{subsection.9.7}%
-\contentsline {section}{\numberline {X}Appendix}{12}{section.10}%
-\contentsline {subsection}{\numberline {\mbox {X-A}}Models and Simulations}{12}{subsection.10.1}%
-\contentsline {subsection}{\numberline {\mbox {X-B}}Decision Table Inputs}{12}{subsection.10.2}%
-\contentsline {subsection}{\numberline {\mbox {X-C}}Test Plan}{12}{subsection.10.3}%
-\contentsline {subsection}{\numberline {\mbox {X-D}}Test Results}{12}{subsection.10.4}%
+\contentsline {section}{\numberline {I}Background}{3}{section.1}%
+\contentsline {subsection}{\numberline {\mbox {I-A}}Personas}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {II}Problem Definition}{5}{section.2}%
+\contentsline {subsection}{\numberline {\mbox {II-A}}Need Statement}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {\mbox {II-B}}Goal Statement}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {\mbox {II-C}}Design Objectives}{5}{subsection.2.3}%
+\contentsline {section}{\numberline {III}Concepts Considered}{5}{section.3}%
+\contentsline {section}{\numberline {IV}Concept Selection}{5}{section.4}%
+\contentsline {section}{\numberline {V}Detail of Design}{7}{section.5}%
+\contentsline {section}{\numberline {VI}Detailed Design of Light (Software)}{7}{section.6}%
+\contentsline {section}{\numberline {VII}Economic Analysis}{10}{section.7}%
+\contentsline {subsection}{\numberline {\mbox {VII-A}}Design for Manufacture}{10}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-A}1}Easily printable}{11}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-A}2}Off the shelf parts}{11}{subsubsection.7.1.2}%
+\contentsline {subsection}{\numberline {\mbox {VII-B}}Low-cost components and tools}{11}{subsection.7.2}%
+\contentsline {subsection}{\numberline {\mbox {VII-C}}Design for Assembly}{13}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}1}Low diversity in screws and nuts}{13}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}2}Beginner level soldering:}{13}{subsubsection.7.3.2}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}3}Easily accessible screw heads:}{13}{subsubsection.7.3.3}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}4}Nut Cavity}{14}{subsubsection.7.3.4}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}5}Preset and accessible board layout}{14}{subsubsection.7.3.5}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}6}Self aligning parts}{14}{subsubsection.7.3.6}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-C}7}Safety Conscious}{15}{subsubsection.7.3.7}%
+\contentsline {subsection}{\numberline {\mbox {VII-D}}Life Cycle Assessment}{15}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}1}Manufacutring}{15}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}2}Assembly}{15}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}3}Operation}{15}{subsubsection.7.4.3}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}4}Longevity}{15}{subsubsection.7.4.4}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}5}Recyclability}{15}{subsubsection.7.4.5}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}6}Safety}{15}{subsubsection.7.4.6}%
+\contentsline {subsubsection}{\numberline {\mbox {VII-D}7}Pollutants}{15}{subsubsection.7.4.7}%
+\contentsline {section}{\numberline {VIII}Appendix}{16}{section.8}%
+\contentsline {subsection}{\numberline {\mbox {VIII-A}}Models and Simulations}{16}{subsection.8.1}%
+\contentsline {subsection}{\numberline {\mbox {VIII-B}}Decision Table Inputs}{16}{subsection.8.2}%
+\contentsline {subsection}{\numberline {\mbox {VIII-C}}Test Plan}{17}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}1}Salinity Testing}{17}{subsubsection.8.3.1}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}1a}Setup}{17}{paragraph.8.3.1.1}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}1b}Tests}{17}{paragraph.8.3.1.2}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}2}Ultrasonic Sensor Testing}{17}{subsubsection.8.3.2}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}2a}Setup}{17}{paragraph.8.3.2.1}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}2b}Calibration}{17}{paragraph.8.3.2.2}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}2c}Accuracy}{17}{paragraph.8.3.2.3}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}3}Servos Water Proofing Test Plan}{17}{subsubsection.8.3.3}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}3a}Setup}{17}{paragraph.8.3.3.1}%
+\contentsline {paragraph}{\numberline {\mbox {VIII-C}3b}Testing}{17}{paragraph.8.3.3.2}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}4}Lighting System Testing}{18}{subsubsection.8.3.4}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}5}Camera Testing}{18}{subsubsection.8.3.5}%
+\contentsline {subsubsection}{\numberline {\mbox {VIII-C}6}Communication System Testing}{18}{subsubsection.8.3.6}%
+\contentsline {subsection}{\numberline {\mbox {VIII-D}}Test Results}{18}{subsection.8.4}%

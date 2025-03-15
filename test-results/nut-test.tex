@@ -1,0 +1,42 @@
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+
+\subsection{Screw and captive nut test}
+\subsubsection{Test justification}
+This test was performed to determine the size that the screw holes and the captive nut holes should be sized to in 3D prints as 3d prints often undersize holes. 
+\subsubsection{Test procedure}
+To perform this test a small 3d print was designed that had 7 holes and 7 nut cavities that ranged from 0.1" smaller than the smallest screw to 0.1" larger than the largest.
+
+\includegraphics[scale=0.6]{nut-test.PNG}
+
+\subsubsection{Test results}
+The 6-32 nut was a press fit in the .315 in hole and was easily able to fit while also being constrained in the .325 in hole. 
+The 8-32 nut snugly fit in .345 and loosely fit in .355.
+The hole that worked best with the 6-32 bolt was .165 in diameter when the bolt was measured to .135 in diameter, 0.03 more.
+The 8-32 screw did not fit in any of the holes but extrapolating from the 6-32, a hole .03 larger than the screw should suffice. 
+This means at the measurement of .16, the 8-32 bolt holes should be .190 for future 3d prints.
+
+\subsubsection{Test insights}
+A .325" cative nut hole is advised for future captive 6-32 nuts.
+A .35" cative nut hole is advised for future captive 8-32 nuts.
+A hole of .165" should be used for 6-32 bolts while a .190" hole should used for 8-32 bolts.
+
+
+\end{document}
