@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 20:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 20:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -637,14 +637,14 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ))
-<..//meeting-notes/0204meeting/mindmap.jpeg, id=245, 1376.0208pt x 1032.0156pt>
+<..//meeting-notes/0204meeting/mindmap.jpeg, id=240, 1376.0208pt x 1032.0156pt>
 
 File: ..//meeting-notes/0204meeting/mindmap.jpeg Graphic file (type jpg)
 <use ..//meeting-notes/0204meeting/mindmap.jpeg>
 Package pdftex.def Info: ..//meeting-notes/0204meeting/mindmap.jpeg  used on in
 put line 432.
 (pdftex.def)             Requested size: 215.0023pt x 161.23628pt.
-<..//mindmap/Mindmap1.png, id=246, 1515.6625pt x 2392.94pt>
+<..//mindmap/Mindmap1.png, id=241, 1515.6625pt x 2392.94pt>
 File: ..//mindmap/Mindmap1.png Graphic file (type png)
 <use ..//mindmap/Mindmap1.png>
 Package pdftex.def Info: ..//mindmap/Mindmap1.png  used on input line 437.
@@ -695,7 +695,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 14--15
  []
 
 <../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED_Ima
-ge_1.jpg, id=263, 365.365pt x 365.365pt>
+ge_1.jpg, id=258, 365.365pt x 365.365pt>
 File: ../detail-of-design/../detail-of-design//light//light_part_images/Cree_LE
 D_Image_1.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED
@@ -704,7 +704,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light//light_
 part_images/Cree_LED_Image_1.jpg  used on input line 19.
 (pdftex.def)             Requested size: 129.00269pt x 129.00024pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_2.jpg, id=264, 75.28125pt x 75.28125pt>
+e_2.jpg, id=259, 75.28125pt x 75.28125pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_2.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -713,7 +713,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light/light_p
 art_images/Cree_LED_Image_2.jpg  used on input line 19.
 (pdftex.def)             Requested size: 129.00269pt x 129.02861pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_3.jpg, id=265, 75.28125pt x 75.28125pt>
+e_3.jpg, id=260, 75.28125pt x 75.28125pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_3.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -722,7 +722,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light/light_p
 art_images/Cree_LED_Image_3.jpg  used on input line 20.
 (pdftex.def)             Requested size: 129.00269pt x 129.02861pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_4.jpg, id=266, 63.98906pt x 63.98906pt>
+e_4.jpg, id=261, 63.98906pt x 63.98906pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_4.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -757,13 +757,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 51--52
 
  []
 
-) (../detail-of-design/../detail-of-design//motor/motordesign.tex
-Underfull \hbox (badness 10000) in paragraph at lines 61--6
-
- []
-
-[9]
-<../detail-of-design/../detail-of-design//motor/motor3.jpeg, id=297, 722.7pt x 
+) (../detail-of-design/../detail-of-design//motor/motordesign.tex [9]
+<../detail-of-design/../detail-of-design//motor/motor3.jpeg, id=293, 722.7pt x 
 722.7pt>
 File: ../detail-of-design/../detail-of-design//motor/motor3.jpeg Graphic file (
 type jpg)
@@ -771,7 +766,7 @@ type jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor3.
 jpeg  used on input line 65.
 (pdftex.def)             Requested size: 215.0023pt x 215.00316pt.
-<../detail-of-design/../detail-of-design//motor/motor.jpeg, id=298, 501.875pt x
+<../detail-of-design/../detail-of-design//motor/motor.jpeg, id=294, 501.875pt x
  501.875pt>
 File: ../detail-of-design/../detail-of-design//motor/motor.jpeg Graphic file (t
 ype jpg)
@@ -779,7 +774,7 @@ ype jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor.j
 peg  used on input line 76.
 (pdftex.def)             Requested size: 322.50346pt x 322.51607pt.
-<../detail-of-design/../detail-of-design//motor/motor1.jpeg, id=299, 602.25pt x
+<../detail-of-design/../detail-of-design//motor/motor1.jpeg, id=295, 602.25pt x
  556.0775pt>
 File: ../detail-of-design/../detail-of-design//motor/motor1.jpeg Graphic file (
 type jpg)
@@ -787,8 +782,9 @@ type jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor1.
 jpeg  used on input line 83.
 (pdftex.def)             Requested size: 322.50346pt x 297.79126pt.
-)) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex [10]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=309, 834.86906pt x 548.0475pt>
+))
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [10]
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=304, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
@@ -800,14 +796,14 @@ Overfull \vbox (75.46272pt too high) has occurred while \output is active []
 
 [12 <../detail-of-design/../detail-of-design//motor/motor.jpeg> <../dfm-dfa/../
 dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=321, 537.50812pt x 465.23813pt>
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=316, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
 .
 (pdftex.def)             Requested size: 268.7534pt x 232.61848pt.
  [13 <../detail-of-design/../detail-of-design//motor/motor1.jpeg>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=328, 945.5325pt x 350.30875pt>
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=323, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -818,7 +814,7 @@ Overfull \hbox (52.76047pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=329, 477.28313pt x 327.47343pt>
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=324, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -877,13 +873,13 @@ L3 programming layer <2024-01-04>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 823A4388B6968D05AF83AA354CE33792;6561.
+(rerunfilecheck)             Checksum: 861140F162B5274D5D1BC697E045D31B;6497.
  ) 
 Here is how much of TeX's memory you used:
- 13022 strings out of 474486
- 225013 string characters out of 5743283
+ 13020 strings out of 474486
+ 224993 string characters out of 5743283
  2005542 words of memory out of 5000000
- 34922 multiletter control sequences out of 15000+600000
+ 34921 multiletter control sequences out of 15000+600000
  590230 words of font info for 88 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
  75i,13n,79p,1064b,586s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -898,9 +894,9 @@ ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Arm
 ann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Ar
 mann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/A
 rmann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (18 pages, 5301984 bytes).
+Output written on design_doc.pdf (18 pages, 5301268 bytes).
 PDF statistics:
- 430 PDF objects out of 1000 (max. 8388607)
- 102 named destinations out of 1000 (max. 500000)
- 410 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 425 PDF objects out of 1000 (max. 8388607)
+ 101 named destinations out of 1000 (max. 500000)
+ 402 words of extra memory for PDF output out of 10000 (max. 10000000)
 
