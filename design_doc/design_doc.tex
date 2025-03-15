@@ -75,6 +75,8 @@
 \usepackage{soul}% for underlines
 \usepackage{xcolor,colortbl} % for cell colors
 \usepackage{changepage,threeparttable}
+\usepackage{caption}
+\captionsetup{justification=centerlast}  % Center the caption
 
 \usepackage{subfiles} % Required package for importing standalone .tex files without having to manually remove \documentclass and redundant packages from the imported .tex file
 
@@ -405,21 +407,31 @@
 		\subfile{../personas/personas.tex}
 		
 		\section{Problem Definition}
-		
 		\subsection{Need Statement}
 		\subfile{../need-statement/need-statement.tex}
 		\subsection{Goal Statement}
 		\subfile{../goal-statement/goal-statement.tex}
-		
 		\subsection{Design Objectives}
 		\subfile{../design-objectives/design-objectives.tex}
 		
 		\section{Concepts Considered}
-		
+		\begin{figure}[!h]
+			\centering
+			\includegraphics[width = 0.5\textwidth]{..//meeting-notes/0204meeting/mindmap.jpeg}
+			\caption{Brain stormed Mind Map on White Board}
+		\end{figure}
+		\begin{figure}[!h]
+			\centering
+			\includegraphics[width = 0.6\textwidth]{..//mindmap/Mindmap1.png}
+			\caption{Converted Mind Map}
+		\end{figure}
+
 		\section{Concept Selection}
+		When deciding on our final design we took what we had considered in our brainstorming sessions and made a morphological chart. Following the chart we created 3 different designs to decide what we feel is most important. You can see the weights we gave each different category on the left and the points we gave to each item with the total weighted scores at the bottom.
 		\subfile{../decision-table/decision-table.tex}
 				
 		\section{Detail of Design}
+		\subfile{../detail-of-design/detail_of_design.tex}
 		\section{Economic Analysis}
 		\subfile{../dfm-dfa/DFM-DFA.tex}
 		\subsection{Life Cycle Assessment}

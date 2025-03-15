@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 20:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 20:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -426,6 +426,46 @@ rttable.sty
 Package: threeparttable 2003/06/13  v 3.0
 \@tempboxb=\box55
 )
+(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen259
+\captionmargin=\dimen260
+\caption@leftmargin=\dimen261
+\caption@rightmargin=\dimen262
+\caption@width=\dimen263
+\caption@indent=\dimen264
+\caption@parindent=\dimen265
+\caption@hangindent=\dimen266
+Package caption Info: Unknown document class (or package),
+(caption)             standard defaults will be used.
+Package caption Info: \@makecaption = \long macro:#1#2->\ifx \@captype \@IEEEta
+blestring \footnotesize \bgroup \par \centering \@IEEEtabletopskipstrut {\norma
+lfont \footnotesize #1}\\{\normalfont \footnotesize \scshape #2}\par \addvspace
+ {0.5\baselineskip }\egroup \@IEEEtablecaptionsepspace \else \@IEEEfigurecaptio
+nsepspace \setbox \@tempboxa \hbox {\normalfont \footnotesize {#1.}\nobreakspac
+e \nobreakspace #2}\ifdim \wd \@tempboxa >\hsize \setbox \@tempboxa \hbox {\nor
+malfont \footnotesize {#1.}\nobreakspace \nobreakspace }\parbox [t]{\hsize }{\n
+ormalfont \footnotesize \noindent \unhbox \@tempboxa #2}\else \ifCLASSOPTIONcon
+ference \hbox to\hsize {\normalfont \footnotesize \hfil \box \@tempboxa \hfil }
+\else \hbox to\hsize {\normalfont \footnotesize \box \@tempboxa \hfil }\fi \fi 
+\fi  on input line 1175.
+)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+\c@caption@flags=\count295
+\c@continuedfloat=\count296
+Package caption Info: changepage package is loaded.
+\caption@adjustwidth@hsize=\dimen267
+\caption@adjustwidth@linewidth=\dimen268
+Package caption Info: hyperref package is loaded.
+Package caption Info: threeparttable package is loaded.
+)
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/subfiles\subfiles.sty
 Package: subfiles 2020/11/14 v2.2 Multi-file projects (package)
 
@@ -435,45 +475,45 @@ Package: import 2020/04/01  v 6.2
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count295
+\l__color_backend_stack_int=\count297
 \l__pdf_internal_box=\box56
 ) (design_doc.aux)
 \openout1 = `design_doc.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 389.
-LaTeX Font Info:    ... okay on input line 389.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 391.
+LaTeX Font Info:    ... okay on input line 391.
 
 -- Lines per column: 46 (approximate, difference = 4.47656pt).
 
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
 kii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count296
-\scratchdimen=\dimen259
+\scratchcounter=\count298
+\scratchdimen=\dimen269
 \scratchbox=\box57
-\nofMPsegments=\count297
-\nofMParguments=\count298
+\nofMPsegments=\count299
+\nofMParguments=\count300
 \everyMPshowfont=\toks28
-\MPscratchCnt=\count299
-\MPscratchDim=\dimen260
-\MPnumerator=\count300
-\makeMPintoPDFobject=\count301
+\MPscratchCnt=\count301
+\MPscratchDim=\dimen270
+\MPnumerator=\count302
+\makeMPintoPDFobject=\count303
 \everyMPtoPDFconversion=\toks29
 )
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
@@ -486,7 +526,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 389.
+Package hyperref Info: Link coloring OFF on input line 391.
  (design_doc.out) (design_doc.out)
 \@outlinefile=\write3
 \openout3 = `design_doc.out'.
@@ -526,6 +566,8 @@ Package hyperref Info: Link coloring OFF on input line 389.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
 (executive-summary.tex)
 (../ethics-statement/../ethics-statement/ethics-statement.tex
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -562,22 +604,210 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ))
-(../decision-table/../decision-table/decision-table.tex)
-(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [5]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=242, 834.86906pt x 548.0475pt>
+<..//meeting-notes/0204meeting/mindmap.jpeg, id=235, 1376.0208pt x 1032.0156pt>
+
+File: ..//meeting-notes/0204meeting/mindmap.jpeg Graphic file (type jpg)
+<use ..//meeting-notes/0204meeting/mindmap.jpeg>
+Package pdftex.def Info: ..//meeting-notes/0204meeting/mindmap.jpeg  used on in
+put line 420.
+(pdftex.def)             Requested size: 215.0023pt x 161.23628pt.
+<..//mindmap/Mindmap1.png, id=236, 1515.6625pt x 2392.94pt>
+File: ..//mindmap/Mindmap1.png Graphic file (type png)
+<use ..//mindmap/Mindmap1.png>
+Package pdftex.def Info: ..//mindmap/Mindmap1.png  used on input line 425.
+(pdftex.def)             Requested size: 258.00539pt x 407.3056pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+(../decision-table/../decision-table/decision-table.tex [5 <..//meeting-notes/0
+204meeting/mindmap.jpeg>] [6 <..//mindmap/Mindmap1.png>])
+(../detail-of-design/../detail-of-design/detail_of_design.tex
+(../detail-of-design/../detail-of-design//light/light_software_detail_of_design
+.tex
+Underfull \hbox (badness 10000) in paragraph at lines 26--27
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 28--29
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 30--31
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--33
+
+ []
+
+)
+(../detail-of-design/../detail-of-design//light/light_electrical_detail_of_desi
+gn.tex
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+
+ []
+
+[7]
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+
+ []
+
+
+LaTeX Warning: File `embedded-tex-document-template/images/Cree_LED_Image_1.jpg
+' not found on input line 39.
+
+
+! Package pdftex.def Error: File `embedded-tex-document-template/images/Cree_LE
+D_Image_1.jpg' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.39 ...ment-template/images/Cree_LED_Image_1.jpg}
+                                                   & \includegraphics[width=...
+
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 3
+9.
+(C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+
+LaTeX Warning: File `embedded-tex-document-template/images/Cree_LED_Image_2.jpg
+' not found on input line 39.
+
+
+! Package pdftex.def Error: File `embedded-tex-document-template/images/Cree_LE
+D_Image_2.jpg' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.39 ...ment-template/images/Cree_LED_Image_2.jpg}
+                                                   \\
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: File `embedded-tex-document-template/images/Cree_LED_Image_3.jpg
+' not found on input line 40.
+
+
+! Package pdftex.def Error: File `embedded-tex-document-template/images/Cree_LE
+D_Image_3.jpg' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.40 ...ment-template/images/Cree_LED_Image_3.jpg}
+                                                   & \includegraphics[width=...
+
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: File `embedded-tex-document-template/images/Cree_LED_Image_4.jpg
+' not found on input line 40.
+
+
+! Package pdftex.def Error: File `embedded-tex-document-template/images/Cree_LE
+D_Image_4.jpg' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.40 ...ment-template/images/Cree_LED_Image_4.jpg}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
+
+ []
+
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 64--65
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 71--72
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 81--82
+
+ []
+
+) (../detail-of-design/../detail-of-design//motor/motordesign.tex [9] [10]
+<../detail-of-design/../detail-of-design//motor/motor3.jpeg, id=291, 722.7pt x 
+722.7pt>
+File: ../detail-of-design/../detail-of-design//motor/motor3.jpeg Graphic file (
+type jpg)
+<use ../detail-of-design/../detail-of-design//motor/motor3.jpeg>
+Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor3.
+jpeg  used on input line 65.
+(pdftex.def)             Requested size: 215.0023pt x 215.00316pt.
+<../detail-of-design/../detail-of-design//motor/motor.jpeg, id=292, 501.875pt x
+ 501.875pt>
+File: ../detail-of-design/../detail-of-design//motor/motor.jpeg Graphic file (t
+ype jpg)
+<use ../detail-of-design/../detail-of-design//motor/motor.jpeg>
+Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor.j
+peg  used on input line 76.
+(pdftex.def)             Requested size: 322.50346pt x 322.51607pt.
+<../detail-of-design/../detail-of-design//motor/motor1.jpeg, id=293, 602.25pt x
+ 556.0775pt>
+File: ../detail-of-design/../detail-of-design//motor/motor1.jpeg Graphic file (
+type jpg)
+<use ../detail-of-design/../detail-of-design//motor/motor1.jpeg>
+Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor1.
+jpeg  used on input line 83.
+(pdftex.def)             Requested size: 322.50346pt x 297.79126pt.
+))
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [11 <../detail-of-design/../detail-of-design
+//motor/motor3.jpeg>]
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=304, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
  36.
 (pdftex.def)             Requested size: 417.43352pt x 274.02307pt.
- [6 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=249, 537.50812pt x 465.23813pt>
+ [12 <../detail-of-design/../detail-of-design//motor/motor.jpeg>]
+Overfull \vbox (50.73792pt too high) has occurred while \output is active []
+
+
+[13 <../detail-of-design/../detail-of-design//motor/motor1.jpeg> <../dfm-dfa/..
+/dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=319, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
 .
 (pdftex.def)             Requested size: 268.7534pt x 232.61848pt.
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=250, 945.5325pt x 350.30875pt>
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=320, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -588,8 +818,8 @@ Overfull \hbox (52.76047pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-[7 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=257, 477.28313pt x 327.47343pt>
+[14 <../dfm-dfa/../dfm-dfa/screw.PNG>]
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=332, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -597,12 +827,12 @@ e 61.
 (pdftex.def)             Requested size: 238.64098pt x 163.73631pt.
 )
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[8 <../dfm-dfa/../dfm-dfa/layout.PNG> <../dfm-dfa/../dfm-dfa/alignment.PNG>])
-(../brainstorming/../brainstorming/Morphological_Chart.tex [9])
+[15 <../dfm-dfa/../dfm-dfa/layout.PNG> <../dfm-dfa/../dfm-dfa/alignment.PNG>])
+(../brainstorming/../brainstorming/Morphological_Chart.tex [16])
 (../testing-plan/../testing-plan/test_plan_main.tex
-(../testing-plan/../testing-plan/salinity_test.tex [10])
+(../testing-plan/../testing-plan/salinity_test.tex)
 (../testing-plan/../testing-plan/UltrasonicTest.tex)
-(../testing-plan/../testing-plan/servo_water_test.tex)
+(../testing-plan/../testing-plan/servo_water_test.tex [17])
 (../testing-plan/../testing-plan/cam_com_light_test.tex
 Underfull \hbox (badness 10000) in paragraph at lines 25--26
 
@@ -623,7 +853,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 38--39
 
  []
 
-[11]
+
 Underfull \hbox (badness 10000) in paragraph at lines 40--41
 
  []
@@ -638,34 +868,167 @@ Underfull \hbox (badness 10000) in paragraph at lines 50--51
 
  []
 
-)) [12] (design_doc.aux)
+[18])) [19] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 6556AE04AF2FE8AEFC6DFD1382B07A1E;6260.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `design_doc.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `design_doc.out':
+(rerunfilecheck)             Before: 6556AE04AF2FE8AEFC6DFD1382B07A1E;6260
+(rerunfilecheck)             After:  823A4388B6968D05AF83AA354CE33792;6561.
  ) 
 Here is how much of TeX's memory you used:
- 11298 strings out of 474486
- 187551 string characters out of 5743283
- 1991542 words of memory out of 5000000
- 33283 multiletter control sequences out of 15000+600000
- 591954 words of font info for 90 fonts, out of 8000000 for 9000
+ 12930 strings out of 474486
+ 226965 string characters out of 5743283
+ 1979542 words of memory out of 5000000
+ 34795 multiletter control sequences out of 15000+600000
+ 590745 words of font info for 90 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,10n,79p,1064b,585s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
-/cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
-msfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppData/Local/Programs/
-MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/
-Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Local
-/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (12 pages, 753999 bytes).
+ 75i,12n,79p,1064b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{subsection.7.4} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.6} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.5} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.4} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.3} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.2} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.7.3.1} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.7.3} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.7.2} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.7.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.7} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.6} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.5} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.4} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.3} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.2} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.4.1} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.4} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.7} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.6} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.5} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.4} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.3} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.2} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.3.1} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.3} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.2} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.1.2} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.6.1.1} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+<C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi5.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmmi7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/font
+s/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Arman
+n/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Ar
+mann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/A
+rmann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/
+Armann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on design_doc.pdf (19 pages, 5291483 bytes).
 PDF statistics:
- 346 PDF objects out of 1000 (max. 8388607)
- 71 named destinations out of 1000 (max. 500000)
- 349 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 465 PDF objects out of 1000 (max. 8388607)
+ 133 named destinations out of 1000 (max. 500000)
+ 374 words of extra memory for PDF output out of 10000 (max. 10000000)
 
