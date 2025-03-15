@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  14 MAR 2025 19:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -526,17 +526,25 @@ Package hyperref Info: Link coloring OFF on input line 389.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(executive-summary.tex) (design_doc.toc
+(executive-summary.tex)
+(../ethics-statement/../ethics-statement/ethics-statement.tex
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 3.
+(Font)              <7> on input line 4.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 3.
- [1{C:/Users/Armann/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/
-Armann/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}])
+(Font)              <5> on input line 4.
+
+Overfull \hbox (14.75945pt too wide) in paragraph at lines 16--17
+[]\OT1/ptm/m/n/10 [1] Code of ethics for en-gi-neers, []$https : / / www . nspe
+ . org / sites / default / ^^Lles / resources / pdfs / Ethics / CodeofEthics /
+ []
+
+) (design_doc.toc [1{C:/Users/Armann/AppData/Local/MiKTeX/fonts/map/pdftex/pdft
+ex.map}{C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.e
+nc}])
 \tf@toc=\write4
 \openout4 = `design_doc.toc'.
 
-
+ (../personas/../personas/personas.tex [2] [3])
 (../need-statement/../need-statement/need-statement.tex)
 (../goal-statement/../goal-statement/goal-statement.tex)
 (../design-objectives/../design-objectives/design-objectives.tex
@@ -553,11 +561,8 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-) (../brainstorming/../brainstorming/Morphological_Chart.tex [2] [3])
+))
+(../brainstorming/../brainstorming/Morphological_Chart.tex [4] [5])
 (../decision-table/../decision-table/decision-table.tex)
 (../submission-3/../submission-3/standalone_proto_budget.tex
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
@@ -566,8 +571,8 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
 (C:\Users\Armann\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ))
-(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [4] [5]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=222, 834.86906pt x 548.0475pt>
+(../dfm-dfa/../dfm-dfa/DFM-DFA.tex [6] [7]
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=88, 834.86906pt x 548.0475pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
@@ -578,8 +583,8 @@ Overfull \hbox (414.86241pt too wide) in paragraph at lines 36--37
 [][] 
  []
 
-[6] [7 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=234, 537.50812pt x 465.23813pt>
+[8] [9 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/screw.PNG, id=101, 537.50812pt x 465.23813pt>
 File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/screw.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 48
@@ -590,8 +595,8 @@ Overfull \hbox (117.50218pt too wide) in paragraph at lines 48--49
 [][] 
  []
 
-[8] [9 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=244, 945.5325pt x 350.30875pt>
+[10] [11 <../dfm-dfa/../dfm-dfa/screw.PNG>]
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=116, 945.5325pt x 350.30875pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 5
@@ -602,7 +607,7 @@ Overfull \hbox (525.52557pt too wide) in paragraph at lines 56--57
 [][] 
  []
 
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=245, 477.28313pt x 327.47343pt>
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=117, 477.28313pt x 327.47343pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
@@ -613,24 +618,31 @@ Overfull \hbox (57.27733pt too wide) in paragraph at lines 61--62
 [][] 
  []
 
-[10 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+[12 <../dfm-dfa/../dfm-dfa/layout.PNG>])
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[11 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) [12] (design_doc.aux)
+[13 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) [14] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 80C73708D3A95110F7912AC6821D9E94;5007.
+
+
+Package rerunfilecheck Warning: File `design_doc.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `design_doc.out':
+(rerunfilecheck)             Before: 233DA0D45C3D2F9396EBD34A262CD65D;219
+(rerunfilecheck)             After:  F1F7FDBECE85DCFD18D6DFBB463222E1;5149.
  ) 
 Here is how much of TeX's memory you used:
- 11277 strings out of 474486
- 185903 string characters out of 5743283
- 1997542 words of memory out of 5000000
- 33292 multiletter control sequences out of 15000+600000
+ 11273 strings out of 474486
+ 186224 string characters out of 5743283
+ 2004542 words of memory out of 5000000
+ 33267 multiletter control sequences out of 15000+600000
  592783 words of font info for 93 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 75i,11n,79p,1064b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1064b,573s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
 msfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
@@ -638,9 +650,9 @@ msfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
 pe1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/t
 ype1/urw/times/utmr8a.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (12 pages, 730527 bytes).
+Output written on design_doc.pdf (14 pages, 718181 bytes).
 PDF statistics:
- 303 PDF objects out of 1000 (max. 8388607)
- 57 named destinations out of 1000 (max. 500000)
- 301 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 193 PDF objects out of 1000 (max. 8388607)
+ 68 named destinations out of 1000 (max. 500000)
+ 37 words of extra memory for PDF output out of 10000 (max. 10000000)
 
