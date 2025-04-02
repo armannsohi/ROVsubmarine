@@ -12,7 +12,7 @@ int create_socket(void){
 
     if(sock_fd < 0){
         perror("Error: Unable to open socket\n");
-        return EXIT_FAILURE;
+        return -1;
     }
 
     return sock_fd;
@@ -40,7 +40,7 @@ void create_socket_server_rx(int sock_fd, sockaddr_in*& host_addr, sockaddr_in*&
         perror("Error: Unable to bind to socket to server address\n");
         delete server_addr;
         delete client_addr;
-        return EXIT_FAILURE;
+        return;
     }
 
     // Both of these pointer references are used to effectively return the server and client addresses for deletion
@@ -69,7 +69,7 @@ ssize_t send_encoded_frame(cv::Mat frame, int sock_fd, sockaddr_in* server_addr,
 
     if(num_bytes_sent < 0){
         perror("Error: Unable to send encoded frame\n");
-        return EXIT_FAILURE;
+        return -1;
     }
 
     size_t remaining_bytes_to_send = total_bytes_to_send - num_bytes_sent;
@@ -86,30 +86,31 @@ ssize_t send_encoded_frame(cv::Mat frame, int sock_fd, sockaddr_in* server_addr,
         );
         if (sent_repeat < 0) {
             perror("Error: Unable to send encoded frame in loop");
-            return EXIT_FAILURE;
+            return -1;
         }
 
         // Update tracking variables
         offset += sent_repeat;
-        bytes_remaining -= sent_repeat;
+        remaining_butes_to_send -= sent_repeat;
         num_bytes_sent += sent_repeat;  
     }
     return num_bytes_sent;
 }
 
-cv::Mat receive_decoded_frame(int server_sock_fd, sockaddr_in* client_addr, ){
+cv::Mat receive_decoded_frame(int server_sock_fd, sockaddr_in* client_addr){
     int frame_length;
     char receive_buf[RX_BUF_SIZE];
 
-    ssize_t num_bytes_read = recvfrom(server_sock_fd,receive_buf,sizeof(buf),0,(sockaddr*)client_addr,sizeof(*client_addr));
+    size_t client_addr_length = sizeof(*client_addr)
+    ssize_t num_bytes_read = recvfrom(server_sock_fd,receive_buf,RX_BUF_SIZE,0,(struct sockaddr*)client_addr,&client_addr_length);
 
     if(num_bytes_read < 0){
         perror("Error: Unable to read frame\n");
-        return EXIT_FAILURE;
+        return cv::Mat();
     }
 
     std::vector<u_char> dec_buf(receive_buf,receive_buf+num_bytes_read);
-    cv::Mat frame = cv::imdecode(dec_buf,cv::IM_READCOLOR);
+    cv::Mat frame = cv::imdecode(dec_buf,cv::IMREAD_COLOR);
     return frame;
 }
 
