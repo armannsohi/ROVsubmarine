@@ -24,7 +24,7 @@ int main(void){
     printf("Initialize image stream sender\n");
 
     int sock_fd = create_socket();
-    sockaddr_in* sock_server_addr create_socket_server();
+    sockaddr_in* sock_server_addr create_socket_server_tx();
 
     // Open camera device
     cv::VideoCapture* img_stream = new cv::VideoCapture(DEVICE_ID);

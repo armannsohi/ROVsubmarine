@@ -1,5 +1,10 @@
 #include"camera_socket.h"
+#include<opencv4/opencv2/opencv.hpp>
+#include<opencv4/opencv2/videoio.hpp>
+#include<opencv4/opencv2/highgui/highgui.hpp>
+#include<opencv4/opencv2/imgproc.hpp>
 
+#define RX_BUF_SIZE 65536
 
 // TODO: Comments
 int create_socket(void){
@@ -13,7 +18,7 @@ int create_socket(void){
     return sock_fd;
 }
 
-sockaddr_in* create_socket_server(void){
+sockaddr_in* create_socket_server_tx(void){
     struct sockaddr_in* server_addr = new sockaddr_in;
     server_addr->sin_family = AF_INET;
     server_addr->sin_port = htons(PORT);
@@ -22,11 +27,33 @@ sockaddr_in* create_socket_server(void){
     return server_addr;
 }
 
+void create_socket_server_rx(int sock_fd, sockaddr_in*& host_addr, sockaddr_in*& user_client){
+    struct sockaddr_in *server_addr = new struct sockaddr_in, *client_addr = new struct sockaddr_in;
+    server_addr->sin_family = AF_INET;
+    server_addr->sin_port = htons(PORT);
+    server_addr->sin_addr.s_addr = INADDR_ANY;
+
+    socklen_t client_addr_length = sizeof(*client_addr);
+    
+
+    if(bind(sock_fd, (struct sockarr*)server_addr, sizeof(*server_addr)) < 0){
+        perror("Error: Unable to bind to socket to server address\n");
+        delete server_addr;
+        delete client_addr;
+        return EXIT_FAILURE;
+    }
+
+    // Both of these pointer references are used to effectively return the server and client addresses for deletion
+    host_addr = server_addr;
+    user_client = client_addr;
+    return;
+}
+
 ssize_t send_encoded_frame(cv::Mat frame, int sock_fd, sockaddr_in* server_addr, int jpeg_encoding_quality){
     std::vector<u_char> buf;
 
     // Encode frame object into buffer
-    std::vector<int> imwrite_flags = {IMWRITE_JPEG_QUALITY, jpeg_encoding_quality};
+    std::vector<int> imwrite_flags = {cv::IMWRITE_JPEG_QUALITY, jpeg_encoding_quality};
     cv::imencode(".jpg",frame,buf,imwrite_flags);
 
     // Send encoded frame to receiver 
@@ -69,3 +96,20 @@ ssize_t send_encoded_frame(cv::Mat frame, int sock_fd, sockaddr_in* server_addr,
     }
     return num_bytes_sent;
 }
+
+cv::Mat receive_decoded_frame(int server_sock_fd, sockaddr_in* client_addr, ){
+    int frame_length;
+    char receive_buf[RX_BUF_SIZE];
+
+    ssize_t num_bytes_read = recvfrom(server_sock_fd,receive_buf,sizeof(buf),0,(sockaddr*)client_addr,sizeof(*client_addr));
+
+    if(num_bytes_read < 0){
+        perror("Error: Unable to read frame\n");
+        return EXIT_FAILURE;
+    }
+
+    std::vector<u_char> dec_buf(receive_buf,receive_buf+num_bytes_read);
+    cv::Mat frame = cv::imdecode(dec_buf,cv::IM_READCOLOR);
+    return frame;
+}
+
