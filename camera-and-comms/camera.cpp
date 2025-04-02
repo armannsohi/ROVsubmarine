@@ -46,10 +46,12 @@ int main(void){
         if(cv::waitKey(1)==ESC_KEYCODE) break; // Exit and close
     }
 
+    // Cleanup code
     img_stream->release();
     delete img_stream;
     cv::destroyAllWindows();
     close(sock_fd)
     delete sock_server_addr;
+
     return EXIT_SUCCESS;
 }
