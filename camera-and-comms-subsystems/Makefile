@@ -1,0 +1,1 @@
+g++ camera.cpp -o cam `pkg-config --cflags --libs opencv4` -lm
