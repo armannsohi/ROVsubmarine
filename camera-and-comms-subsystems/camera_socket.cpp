@@ -36,7 +36,7 @@ void create_socket_server_rx(int sock_fd, sockaddr_in*& host_addr, sockaddr_in*&
     socklen_t client_addr_length = sizeof(*client_addr);
     
 
-    if(bind(sock_fd, (struct sockarr*)server_addr, sizeof(*server_addr)) < 0){
+    if(bind(sock_fd, (struct sockaddr*)server_addr, sizeof(*server_addr)) < 0){
         perror("Error: Unable to bind to socket to server address\n");
         delete server_addr;
         delete client_addr;
