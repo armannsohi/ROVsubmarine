@@ -19,8 +19,21 @@
 #define CAMERA_WINDOW_NAME "Camera Display"
 
 using namespace cv;
-int main(void){
+int main(int argc, char* argv[]){
     // TODO: Comments
+    if(argc < 4) { 
+        perror("Command %s; Invalid arg count. Expected 4: send_to_ip, send_to_port, msg\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    const char* ip_send_to = argv[1];
+    int send_to_port =  atoi(argv[2]); // Account for regex parsing
+    const char* parsed_msg = argv[3];
+
+    //if(inet_hton(AF_INET,ip_send_to,))
+    
+
+
     printf("Initialize image stream sender\n");
 
     int sock_fd = create_socket();
