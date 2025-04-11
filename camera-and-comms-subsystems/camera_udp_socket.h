@@ -21,6 +21,9 @@ public:
 
     // Receive socket function interface
 
+    // General function interface
+    int check_error(int ret, char* err_msg);
+
 private:
     // Send socket function interface
     void check_send_prog_args(int argc, char** argv);
