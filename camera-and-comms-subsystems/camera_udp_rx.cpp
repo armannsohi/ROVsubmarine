@@ -76,17 +76,17 @@ void Camera_UDP_RX::recv_udp_msg(void){
 
     auto buf = recv_buf.prepare(MAX_BUF_SZ);
     recv_sock.async_receive_from(buf,remote_endpoint, 
-    [this](const boost::system::error_code &err, size_t bytes_transferred){
+    [this](const boost::system::error_code &err, size_t num_bytes_sent){
         if(err){
             printf("Error receiving datagrams: %s.\n",err.message().c_str());
             return close_sock();
         }
 
-        recv_buf.commit(bytes_transferred); // Write
+        recv_buf.commit(num_bytes_sent); // Write
 
         observer.on_recvfrom((const char*)(recv_buf.data().data()),bytes_transferred,remote_endpoint);
 
-        recv_buf.consume(bytes_transferred); // Clear
+        recv_buf.consume(num_bytes_sent); // Clear
         recv_udp_msg();
     });
     

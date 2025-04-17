@@ -1,16 +1,23 @@
 #pragma once
-#include<opencv4/opencv2/opencv.hpp>
+#include<opencv4/opencv2/core.hpp>
+#include<opencv4/opencv2/core/cvdef>
 #include<opencv4/opencv2/videoio.hpp>
 #include<opencv4/opencv2/highgui/highgui.hpp>
 #include<opencv4/opencv2/imgproc.hpp>
 #include<opencv4/opencv2/core/mat.hpp>
-
 #include<iostream>
 #include<cstdio>
 #include<cstdlib>
+using namespace cv;
 class CameraStreamUtils {
 public:
-
-    void printFrame(cv::Mat::Mat frame);
+    //cv::Mat m = cv::Mat::zeros(1,1,2);
+    
+    void print_frame(cv::Mat frame);
+    bool setup_camera(void);
+    void show_camera(void);
+    void cleanup(void);
 private:
+    cv::VideoCapture* img_stream;
+    cv::Mat* current_frame = new Mat();
 };
