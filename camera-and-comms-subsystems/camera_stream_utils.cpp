@@ -1,5 +1,7 @@
 #include "camera_stream_utils.h"
 
+#define EPSILON 1e-7
+
 void CameraStreamUtils::print_frame(cv::Mat frame)
 {
     for(int i=0; i<frame.rows;i++){
@@ -37,18 +39,20 @@ void CameraStreamUtils::show_camera(void){
     std::cout << "Ended showing camera stream." << std::endl;
 }
 
-cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cnt, int row_sz)
+cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cnt, int row_sz, int row_idx)
 {
-    // TODO
-    static int current_count = 0;
+    //Goal: check if the number of black/0 rows is 0; 
+    //After the mat is filled == no black/0 rows return a complete frame
 
-    cv::Mat result = cv::Mat(row_cnt,row_sz,CV_32F);
-    while(current_count < row_cnt){
-        //Append row until frame is complete
-        current_count++;
+    cv::Mat result = cv::Mat::zeros(row_cnt,row_sz,CV_32F);
+    cv::Mat gray_row;
+    cv::cvtColor(row_i,gray_row,cv::COLOR_BGR2GRAY); //Convert to grayscale to get 2D matrix
+
+    //While there are black/unfilled rows
+    while(count_zero_rows(gray_row) != 0f) { //WIP change to float comparison with tolerance
+        result.row(row_idx) = row_i;
     }
 
-    current_count = 0;
     return result;
 }
 
@@ -62,4 +66,25 @@ void CameraStreamUtils::cleanup(void){
     if(current_frame != nullptr) delete current_frame;
 
     cv::destroyAllWindows();
+}
+
+int CameraStreamUtils::count_zero_rows(cv::Mat_<T> frame)
+{
+    int zero_row_cnt = 0;
+    for(int i=0; i<frame.rows; i++){
+
+        bool is_zero_row = true;
+
+        for(int j=0;j<frame.cols;j++){
+
+            if(frame.at(i,j) != cv) {
+                is_zero_row = false;
+                break;
+            }
+        }
+
+        if(is_zero_row) zero_row_cnt++;
+    }
+
+    return zero_row_cnt;
 }
