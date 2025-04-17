@@ -37,10 +37,19 @@ void CameraStreamUtils::show_camera(void){
     std::cout << "Ended showing camera stream." << std::endl;
 }
 
-cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cnt)
+cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cnt, int row_sz)
 {
     // TODO
-    return cv::Mat_<float>();
+    static int current_count = 0;
+
+    cv::Mat result = cv::Mat(row_cnt,row_sz,CV_32F);
+    while(current_count < row_cnt){
+        //Append row until frame is complete
+        current_count++;
+    }
+
+    current_count = 0;
+    return result;
 }
 
 void CameraStreamUtils::cleanup(void){

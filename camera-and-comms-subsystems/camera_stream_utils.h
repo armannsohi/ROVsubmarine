@@ -8,17 +8,17 @@
 #include<iostream>
 #include<cstdio>
 #include<cstdlib>
+
 using namespace cv;
+
 class CameraStreamUtils {
-public:
-    //cv::Mat m = cv::Mat::zeros(1,1,2);
-    
-    void print_frame(cv::Mat frame);
-    bool setup_camera(void);
-    void show_camera(void);
-    cv::Mat_<float> get_frame_from_rows(cv::Mat row_i, int row_cnt); // Reconstruct a frame from mat rows
-    void cleanup(void);
-private:
-    cv::VideoCapture* img_stream;
-    cv::Mat* current_frame = new Mat();
+    public:
+        void print_frame(cv::Mat frame);
+        bool setup_camera(void);
+        void show_camera(void);
+        cv::Mat_<float> get_frame_from_rows(cv::Mat row_i, int row_cnt, int row_sz); // Reconstruct a frame from mat rows
+        void cleanup(void);
+    private:
+        cv::VideoCapture* img_stream;
+        cv::Mat* current_frame = new Mat();
 };
