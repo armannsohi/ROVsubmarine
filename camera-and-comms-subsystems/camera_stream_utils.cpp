@@ -37,6 +37,12 @@ void CameraStreamUtils::show_camera(void){
     std::cout << "Ended showing camera stream." << std::endl;
 }
 
+cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cnt)
+{
+    // TODO
+    return cv::Mat_<float>();
+}
+
 void CameraStreamUtils::cleanup(void){
 
     if(img_stream != nullptr){
