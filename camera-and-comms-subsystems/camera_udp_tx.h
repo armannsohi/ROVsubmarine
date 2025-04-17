@@ -1,0 +1,33 @@
+#pragma once
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+#include<stdlib.h>
+#include<arpa/inet.h>
+#include<sys/socket.h>
+#include<iostream>
+
+#define PORT 1234 // Port number for connection between Rasperry Pi's
+#define RX_IP_ADDR "192.168.1.2" // IPv4 for the receiver Rasperry Pi
+
+class Camera_UDP_TX{
+public:
+    // Send socket function interface
+    void setup_send_sock(int argc, char** argv, int& sock_fd);
+    void cleanup_send(int sock_fd);
+    void send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * buoy_addr);
+    void send_udp_frame(void);
+
+    // Receive socket function interface
+
+    // General function interface
+    int check_error(int ret, char* err_msg);
+
+private:
+    // Send socket function interface
+    void check_send_prog_args(int argc, char** argv);
+
+    // Receive socket function interface
+    void check_recv_prog_args(int argc, char** argv);
+};

@@ -9,9 +9,12 @@
 #include<opencv4/opencv2/videoio.hpp>
 #include<opencv4/opencv2/highgui/highgui.hpp>
 #include<opencv4/opencv2/imgproc.hpp>
+#include<opencv4/opencv2/imgcodecs.hpp>
 
+
+using namespace cv;
 #include <iostream>
-
+imshow()
 //#include "camera_socket.h"
 
 #define DEVICE_ID 0

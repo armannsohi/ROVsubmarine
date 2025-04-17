@@ -18,7 +18,10 @@ camera_socket.o: camera_socket.cpp camera_socket.h
 # TODO: repeat for receive 
 
 compile1: camera_send.cpp
-g++ -o camcam camera_send.cpp `pkg-config --cflags --libs opencv4`
+g++ -o camcam camera_send.cpp `pkg-config --cflags --libs opencv4 `
+
+compile2: camera_stream_utils.cpp
+g++ -c camera_stream_utils.cpp -I/usr/include/opencv4 `pkg-config --libs opencv4`
 
 clean:
 	rm *.o camera_send_main
