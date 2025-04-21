@@ -1,6 +1,5 @@
 #pragma once
 #include<opencv4/opencv2/core.hpp>
-#include<opencv4/opencv2/core/cvdef>
 #include<opencv4/opencv2/videoio.hpp>
 #include<opencv4/opencv2/highgui/highgui.hpp>
 #include<opencv4/opencv2/imgproc.hpp>
@@ -11,8 +10,13 @@
 
 using namespace cv;
 
+#define DEVICE_ID 0
+#define ESC_KEYCODE 27
+#define CAMERA_WINDOW_NAME "Camera Display"
+
 class CameraStreamUtils {
     public:
+        CameraStreamUtils();
         void print_frame(cv::Mat frame);
         bool setup_camera(void);
         void show_camera(void);
@@ -22,8 +26,6 @@ class CameraStreamUtils {
         void cleanup(void);
     private:
         cv::VideoCapture* img_stream;
-        cv::Mat* current_frame = new Mat();
-
-        template <typename T>
-        int count_zero_rows(cv::Mat_<T> frame);
+        cv::Mat* current_frame;
+        int count_zero_rows(cv::Mat frame);
 };
