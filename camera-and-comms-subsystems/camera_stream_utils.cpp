@@ -2,10 +2,17 @@
 
 #define EPSILON 1e-7
 
-CameraStreamUtils::CameraStreamUtils(){
+CameraStreamUtils::CameraStreamUtils(void){
 }
 
-void CameraStreamUtils::print_frame(cv::Mat frame)
+CameraStreamUtils* CameraStreamUtils::utils = nullptr;
+CameraStreamUtils* CameraStreamUtils::get_instance(void)
+{
+    if(utils == nullptr) utils = new CameraStreamUtils();
+    return utils;
+}
+
+void CameraStreamUtils::print_frame(cv::Mat* frame)
 {
     for(int i=0; i<frame.rows;i++){
         for(int j=0;j<frame.cols;j++){
@@ -33,6 +40,7 @@ void CameraStreamUtils::show_camera(void){
         *img_stream >> *current_frame;
         if(current_frame->empty()) break;
 
+        print_frame(*current_frame);
         //send_encoded_frame(current_frame,sock_fd,sock_server_addr,91); // Send frame over UDP socket connection
 
         cv::imshow(CAMERA_WINDOW_NAME,*current_frame); // Show frame
@@ -80,6 +88,11 @@ cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cn
     return result;
 }
 
+cv::Mat* CameraStreamUtils::get_current_frame(void)
+{
+    return current_frame;
+}
+
 void CameraStreamUtils::cleanup(void){
 
     if(img_stream != nullptr){
@@ -88,6 +101,8 @@ void CameraStreamUtils::cleanup(void){
     }
 
     if(current_frame != nullptr) delete current_frame;
+
+    if(utils != nullptr) delete utils;
 
     cv::destroyAllWindows();
 }

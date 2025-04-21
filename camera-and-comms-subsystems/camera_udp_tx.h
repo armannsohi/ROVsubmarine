@@ -13,8 +13,11 @@
 
 class Camera_UDP_TX{
 public:
+    Camera_UDP_TX(const Camera_UDP_TX &inst) = delete;
+    Camera_UDP_TX* get_instance(void);
+
     // Send socket function interface
-    void setup_send_sock(int argc, char** argv, int& sock_fd);
+    void setup_send_sock(int argc, char** argv, int& sock_fd, struct sockaddr_in &send_addr);
     void cleanup_send(int sock_fd);
     void send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * buoy_addr);
     void send_udp_frame(void);
@@ -23,8 +26,12 @@ public:
 
     // General function interface
     int check_error(int ret, char* err_msg);
+    void cleanup(void);
 
 private:
+    static Camera_UDP_TX* cam_udp_tx;
+    Camera_UDP_TX(void);
+
     // Send socket function interface
     void check_send_prog_args(int argc, char** argv);
 

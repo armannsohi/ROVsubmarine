@@ -13,15 +13,35 @@
 #include <iostream>
 
 #include "camera_stream_utils.h"
+#include "camera_udp_tx.h"
 
 using namespace cv;
-int main(int argc, char* argv[]){
+int main(int argc, char**){
     // TODO: Comments
    
     printf("Initialize image stream sender\n");
-    CameraStreamUtils * utils = new CameraStreamUtils();
+    CameraStreamUtils * utils = CameraStreamUtils::get_instance();
+    cv::Mat* current_frame = utils->get_current_frame();
     utils->setup_camera();
     utils->show_camera();
+
+    // As the camera is streaming, break the current frame up into rows and put 
+    // each row into datagram; Make the below code into a separate function later 
+    Camera_UDP_TX* cam_udp_tx = Camera_UDP_TX::get_instance();
+
+    struct sockaddr_in controller_addr;
+    int send_sock_fd;
+
+    for(int i = 0; i < current_frame->rows; i++){
+        cv::Mat current_row = current_frame->row(i);
+        std::stringstream os;
+        os << current_row << "\0";
+        std::string row_as_str = os.str();
+
+        cam_udp_tx->setup_send_sock(argc,argv,send_sock_fd,controller_addr)
+        cam_udp_tx->send_udp_msg(send_sock_fd,current_row,controller_addr);
+    }
+    
     utils->cleanup();
 
     return EXIT_SUCCESS;
