@@ -9,7 +9,7 @@ int main() {
     int server_fd = socket(AF_INET, SOCK_STREAM, 0);
     sockaddr_in address;
     address.sin_family = AF_INET;
-    address.sin_port = htons(12345);
+    address.sin_port = htons(1234);
     address.sin_addr.s_addr = INADDR_ANY;
 
     bind(server_fd, (sockaddr*)&address, sizeof(address));

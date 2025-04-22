@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cmath>
 
 #pragma comment(lib, "ws2_32.lib")
 #pragma comment(lib, "Xinput.lib")
@@ -58,8 +59,8 @@ int main() {
 
     sockaddr_in serverAddr;
     serverAddr.sin_family = AF_INET;
-    serverAddr.sin_port = htons(12345); // Change to your port
-    inet_pton(AF_INET, "192.168.1.100", &serverAddr.sin_addr); // Change to your Pi's IP
+    serverAddr.sin_port = htons(1234); // Change to your port
+    inet_pton(AF_INET, "172.20.10.9", &serverAddr.sin_addr); // Change to your Pi's IP
 
     if (connect(sock, (sockaddr*)&serverAddr, sizeof(serverAddr)) < 0) {
         std::cerr << "Connection failed\n";
