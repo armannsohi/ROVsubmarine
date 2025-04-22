@@ -10,7 +10,7 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "172.20.10.9"
+#define SERVER_IP "172.20.10.8"
 #define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
@@ -20,7 +20,7 @@ std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::strin
 
 // Helper function to normalize thumbstick values (-32768 to 32767) into -0.5 to 0.5
 float normalizeThumb(int x, int y) {
-    return ((pow(static_cast<float>(x), 2) + pow(static_cast<float>(y), 2))) / 65536.0f; // 65536 = 32768 * 2
+    return (x / sqrt(pow(static_cast<float>(x), 2) + pow(static_cast<float>(y), 2))); 
 }
 
 // Helper function to normalize trigger values (0 to 255) into 0.0 to 1.0
@@ -51,9 +51,9 @@ void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
 
     // Thumbsticks (-0.5 to 0.5)
     msg << "Left Thumbstick X: " << normalizeThumb(state.Gamepad.sThumbLX, state.Gamepad.sThumbLY) << "\n";
-    //msg << "Left Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbLY) << "\n";
+    msg << "Left Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbLY, state.Gamepad.sThumbLX) << "\n";
     msg << "Right Thumbstick X: " << normalizeThumb(state.Gamepad.sThumbRX, state.Gamepad.sThumbRY) << "\n";
-    //msg << "Right Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbRY) << "\n";
+    msg << "Right Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbRY, state.Gamepad.sThumbRX) << "\n";
 
     // Send the message
     send(sock, msg.str().c_str(), msg.str().size(), 0);

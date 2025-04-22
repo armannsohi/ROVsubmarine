@@ -57,7 +57,6 @@ int main() {
         ssize_t bytesReceived = recv(client_fd, buffer, BUFFER_SIZE - 1, 0);
         if (bytesReceived <= 0) {
             std::cerr << "Connection closed or error occurred.\n";
-            break;
         }
 
         std::cout << "\n--- Controller State ---\n";
