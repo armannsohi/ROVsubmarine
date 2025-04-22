@@ -20,7 +20,13 @@ std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::strin
 
 // Helper function to normalize thumbstick values (-32768 to 32767) into -0.5 to 0.5
 float normalizeThumb(int x, int y) {
-    return (x / sqrt(pow(static_cast<float>(x), 2) + pow(static_cast<float>(y), 2))); 
+    float fx = static_cast<float>(x);
+    float fy = static_cast<float>(y);
+    float magnitude = sqrt(fx*fx + fy*fy);
+    if (magnitude <= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE){
+        return 0.0f;
+    }
+    return fx/magnitude; 
 }
 
 // Helper function to normalize trigger values (0 to 255) into 0.0 to 1.0
@@ -90,9 +96,10 @@ int main() {
     std::cout << "Connected to server.\n";
 
     // Main loop
-    XINPUT_STATE state;
+    
     DWORD dwResult;
     while (true) {
+        XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
         dwResult = XInputGetState(0, &state);  // Controller 0
 
