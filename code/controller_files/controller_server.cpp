@@ -9,15 +9,8 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "172.20.10.8"
+#define SERVER_IP "172.20.10.9"
 #define SERVER_PORT 1234
-
-struct ControllerStatePacket {
-    float lx, ly;
-    float rx, ry;
-    float lt, rt;
-    WORD buttons;
-};
 
 // Converts a DWORD value into a readable string for controller buttons
 std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
@@ -39,16 +32,20 @@ float applyDeadzone(float value, float deadzone = 0.1f) {
 
 // Sends the full controller state to the server
 void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
-    ControllerStatePacket packet;
-    packet.lx = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbLX));
-    packet.ly = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbLY));
-    packet.rx = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbRX));
-    packet.ry = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbRY));
-    packet.lt = normalizeTrigger(state.Gamepad.bLeftTrigger);
-    packet.rt = normalizeTrigger(state.Gamepad.bRightTrigger);
-    packet.buttons = state.Gamepad.wButtons;
+    SHORT lx = state.Gamepad.sThumbLX;
+    SHORT ly = state.Gamepad.sThumbLY;
+    SHORT rx = state.Gamepad.sThumbRX;
+    SHORT ry = state.Gamepad.sThumbRY;
+    BYTE lt = state.Gamepad.bLeftTrigger;
+    BYTE rt = state.Gamepad.bRightTrigger;
+    WORD buttons = state.Gamepad.wButtons;
 
-    send(sock, reinterpret_cast<const char*>(&packet), sizeof(packet), 0);
+    char buffer[128];
+    int len = snprintf(buffer, sizeof(buffer),
+        "LX=%d LY=%d RX=%d RY=%d LT=%d RT=%d BTN=%u\n",
+        lx, ly, rx, ry, lt, rt, buttons);
+
+    send(sock, buffer, len, 0);
 }
 
 int main()

@@ -13,7 +13,6 @@
 void displayControllerData(const std::string &data)
 {
     std::cout << "\n--- Incoming Controller Data ---\n";
-    std::cout << data << "\n";
 }
 
 int main()
@@ -77,6 +76,12 @@ int main()
 
             // Display the received controller data
             displayControllerData(std::string(buffer));
+            char buffer[128];
+            int received = recv(clientSock, buffer, sizeof(buffer) - 1, 0);
+            if (received > 0) {
+                buffer[received] = '\0'; // Null-terminate
+                printf("Received: %s", buffer);
+            }
         }
         else if (bytesReceived == 0)
         {
