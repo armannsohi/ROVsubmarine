@@ -4,6 +4,7 @@
 #include <Xinput.h>
 #include <string>
 #include <sstream>
+#include <cmath>
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
@@ -11,41 +12,43 @@
 #define SERVER_IP "172.20.10.8"
 #define SERVER_PORT 1234
 
+struct ControllerStatePacket {
+    float lx, ly;
+    float rx, ry;
+    float lt, rt;
+    WORD buttons;
+};
+
 // Converts a DWORD value into a readable string for controller buttons
 std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
 {
     return (buttonState & buttonMask) ? buttonName + ": pressed" : buttonName + ": not pressed";
 }
 
+float normalizeThumbstick(SHORT value) {
+    return (value < 0) ? (value / 32768.0f) : (value / 32767.0f);
+}
+
+float normalizeTrigger(BYTE value) {
+    return value / 255.0f;
+}
+
+float applyDeadzone(float value, float deadzone = 0.1f) {
+    return (fabs(value) < deadzone) ? 0.0f : value;
+}
+
 // Sends the full controller state to the server
-void sendControllerState(SOCKET sock, const XINPUT_STATE &state)
-{
-    std::stringstream msg;
+void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
+    ControllerStatePacket packet;
+    packet.lx = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbLX));
+    packet.ly = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbLY));
+    packet.rx = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbRX));
+    packet.ry = applyDeadzone(normalizeThumbstick(state.Gamepad.sThumbRY));
+    packet.lt = normalizeTrigger(state.Gamepad.bLeftTrigger);
+    packet.rt = normalizeTrigger(state.Gamepad.bRightTrigger);
+    packet.buttons = state.Gamepad.wButtons;
 
-    // Buttons
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_A, "A") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_B, "B") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_X, "X") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_Y, "Y") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_START, "START") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_BACK, "BACK") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_LEFT_THUMB, "LEFT_THUMB") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_RIGHT_THUMB, "RIGHT_THUMB") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_LEFT_SHOULDER, "LEFT_SHOULDER") << "\n";
-    msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_RIGHT_SHOULDER, "RIGHT_SHOULDER") << "\n";
-
-    // Left Trigger and Right Trigger (converted to range 0-255 for easier processing)
-    msg << "Left Trigger: " << (int)state.Gamepad.bLeftTrigger << "\n";
-    msg << "Right Trigger: " << (int)state.Gamepad.bRightTrigger << "\n";
-
-    // Left and Right Thumbsticks (with normalized values)
-    msg << "Left Thumbstick X: " << (int)state.Gamepad.sThumbLX << "\n";
-    msg << "Left Thumbstick Y: " << (int)state.Gamepad.sThumbLY << "\n";
-    msg << "Right Thumbstick X: " << (int)state.Gamepad.sThumbRX << "\n";
-    msg << "Right Thumbstick Y: " << (int)state.Gamepad.sThumbRY << "\n";
-
-    // Send the message to the server
-    send(sock, msg.str().c_str(), msg.str().size(), 0);
+    send(sock, reinterpret_cast<const char*>(&packet), sizeof(packet), 0);
 }
 
 int main()
