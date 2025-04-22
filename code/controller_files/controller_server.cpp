@@ -9,8 +9,8 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "127.0.0.1"
-#define SERVER_PORT 9999
+#define SERVER_IP "172.20.10.9"
+#define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
 std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string& buttonName) {

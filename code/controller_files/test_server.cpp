@@ -1,95 +1,70 @@
 #include <iostream>
-#include <winsock2.h>
-#include <ws2tcpip.h>
 #include <string>
+#include <cstring>
+#include <unistd.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 
-#pragma comment(lib, "Ws2_32.lib")
-
-#define SERVER_PORT 9999
-
-// Function to display controller data (same format as in client)
-void displayControllerData(const std::string& data) {
-    std::cout << "\n--- Incoming Controller Data ---\n";
-    std::cout << data << "\n";
-}
+#define PORT 1234
+#define BUFFER_SIZE 4096
 
 int main() {
-    // Initialize Winsock
-    WSADATA wsaData;
-    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
-        std::cerr << "WSAStartup failed.\n";
-        return 1;
-    }
+    int server_fd, client_fd;
+    sockaddr_in address;
+    socklen_t addrlen = sizeof(address);
+    char buffer[BUFFER_SIZE];
 
     // Create socket
-    SOCKET serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    if (serverSocket == INVALID_SOCKET) {
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd == -1) {
         std::cerr << "Socket creation failed.\n";
-        WSACleanup();
         return 1;
     }
 
-    // Bind the server socket to a local address
-    sockaddr_in serverAddr{};
-    serverAddr.sin_family = AF_INET;
-    serverAddr.sin_port = htons(SERVER_PORT);
-    serverAddr.sin_addr.s_addr = INADDR_ANY;
+    // Bind to port
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = INADDR_ANY; // Accept from any IP
+    address.sin_port = htons(PORT);
 
-    if (bind(serverSocket, (sockaddr*)&serverAddr, sizeof(serverAddr)) == SOCKET_ERROR) {
-        std::cerr << "Binding failed.\n";
-        closesocket(serverSocket);
-        WSACleanup();
+    if (bind(server_fd, (struct sockaddr*)&address, sizeof(address)) < 0) {
+        std::cerr << "Bind failed.\n";
+        close(server_fd);
         return 1;
     }
 
-    // Listen for incoming connections
-    if (listen(serverSocket, SOMAXCONN) == SOCKET_ERROR) {
+    // Listen for incoming connection
+    if (listen(server_fd, 1) < 0) {
         std::cerr << "Listen failed.\n";
-        closesocket(serverSocket);
-        WSACleanup();
+        close(server_fd);
         return 1;
     }
 
-    std::cout << "Server listening on port " << SERVER_PORT << "...\n";
+    std::cout << "Server listening on port " << PORT << "...\n";
 
-    // Accept incoming connections
-    SOCKET clientSocket = accept(serverSocket, nullptr, nullptr);
-    if (clientSocket == INVALID_SOCKET) {
+    // Accept a client connection
+    client_fd = accept(server_fd, (struct sockaddr*)&address, &addrlen);
+    if (client_fd < 0) {
         std::cerr << "Accept failed.\n";
-        closesocket(serverSocket);
-        WSACleanup();
+        close(server_fd);
         return 1;
     }
 
-    std::cout << "Client connected.\n";
+    std::cout << "Client connected from " << inet_ntoa(address.sin_addr) << "\n";
 
-    // Receive and display incoming controller data
-    char buffer[1024];
-    int bytesReceived;
-
+    // Read and display incoming data
     while (true) {
-        // Clear the buffer
-        ZeroMemory(buffer, sizeof(buffer));
-
-        // Receive data from client
-        bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
-        if (bytesReceived > 0) {
-            buffer[bytesReceived] = '\0';  // Null-terminate the string
-
-            // Display the received controller data
-            displayControllerData(std::string(buffer));
-        } else if (bytesReceived == 0) {
-            std::cout << "Connection closed by client.\n";
-            break;
-        } else {
-            std::cerr << "Receive failed.\n";
+        memset(buffer, 0, BUFFER_SIZE);
+        ssize_t bytesReceived = recv(client_fd, buffer, BUFFER_SIZE - 1, 0);
+        if (bytesReceived <= 0) {
+            std::cerr << "Connection closed or error occurred.\n";
             break;
         }
+
+        std::cout << "\n--- Controller State ---\n";
+        std::cout << buffer << std::endl;
     }
 
-    // Cleanup
-    closesocket(clientSocket);
-    closesocket(serverSocket);
-    WSACleanup();
+    close(client_fd);
+    close(server_fd);
     return 0;
 }
