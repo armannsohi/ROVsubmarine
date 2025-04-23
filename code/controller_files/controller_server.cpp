@@ -4,23 +4,40 @@
 #include <Xinput.h>
 #include <string>
 #include <sstream>
+#include <iomanip>
+#include <cmath>
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "127.0.0.1"
+#define SERVER_IP "172.20.10.8"
 #define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
-std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
-{
+std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string& buttonName) {
     return (buttonState & buttonMask) ? buttonName + ": pressed" : buttonName + ": not pressed";
 }
 
-// Sends the full controller state to the server
-void sendControllerState(SOCKET sock, const XINPUT_STATE &state)
-{
+// Helper function to normalize thumbstick values (-32768 to 32767) into -0.5 to 0.5
+float normalizeThumb(int x, int y) {
+    float fx = static_cast<float>(x);
+    float fy = static_cast<float>(y);
+    float magnitude = sqrt(fx*fx + fy*fy);
+    if (magnitude <= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE){
+        return 0.0f;
+    }
+    return fx/magnitude; 
+}
+
+// Helper function to normalize trigger values (0 to 255) into 0.0 to 1.0
+float normalizeTrigger(BYTE value) {
+    return static_cast<float>(value) / 255.0f;
+}
+
+// Sends the full normalized controller state to the server
+void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
     std::stringstream msg;
+    msg << std::fixed << std::setprecision(3); // Limit float precision
 
     // Buttons
     msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_A, "A") << "\n";
@@ -34,34 +51,31 @@ void sendControllerState(SOCKET sock, const XINPUT_STATE &state)
     msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_LEFT_SHOULDER, "LEFT_SHOULDER") << "\n";
     msg << getButtonState(state.Gamepad.wButtons, XINPUT_GAMEPAD_RIGHT_SHOULDER, "RIGHT_SHOULDER") << "\n";
 
-    // Left Trigger and Right Trigger (converted to range 0-255 for easier processing)
-    msg << "Left Trigger: " << (int)state.Gamepad.bLeftTrigger << "\n";
-    msg << "Right Trigger: " << (int)state.Gamepad.bRightTrigger << "\n";
+    // Triggers (0 to 1.0)
+    msg << "Left Trigger: " << normalizeTrigger(state.Gamepad.bLeftTrigger) << "\n";
+    msg << "Right Trigger: " << normalizeTrigger(state.Gamepad.bRightTrigger) << "\n";
 
-    // Left and Right Thumbsticks (with normalized values)
-    msg << "Left Thumbstick X: " << (int)state.Gamepad.sThumbLX << "\n";
-    msg << "Left Thumbstick Y: " << (int)state.Gamepad.sThumbLY << "\n";
-    msg << "Right Thumbstick X: " << (int)state.Gamepad.sThumbRX << "\n";
-    msg << "Right Thumbstick Y: " << (int)state.Gamepad.sThumbRY << "\n";
+    // Thumbsticks (-0.5 to 0.5)
+    msg << "Left Thumbstick X: " << normalizeThumb(state.Gamepad.sThumbLX, state.Gamepad.sThumbLY) << "\n";
+    msg << "Left Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbLY, state.Gamepad.sThumbLX) << "\n";
+    msg << "Right Thumbstick X: " << normalizeThumb(state.Gamepad.sThumbRX, state.Gamepad.sThumbRY) << "\n";
+    msg << "Right Thumbstick Y: " << normalizeThumb(state.Gamepad.sThumbRY, state.Gamepad.sThumbRX) << "\n";
 
-    // Send the message to the server
+    // Send the message
     send(sock, msg.str().c_str(), msg.str().size(), 0);
 }
 
-int main()
-{
+int main() {
     // Initialize Winsock
     WSADATA wsaData;
-    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
-    {
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
         std::cerr << "WSAStartup failed.\n";
         return 1;
     }
 
     // Create socket and connect
     SOCKET sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    if (sock == INVALID_SOCKET)
-    {
+    if (sock == INVALID_SOCKET) {
         std::cerr << "Socket creation failed.\n";
         WSACleanup();
         return 1;
@@ -72,8 +86,7 @@ int main()
     serverAddr.sin_port = htons(SERVER_PORT);
     inet_pton(AF_INET, SERVER_IP, &serverAddr.sin_addr);
 
-    if (connect(sock, (sockaddr *)&serverAddr, sizeof(serverAddr)) == SOCKET_ERROR)
-    {
+    if (connect(sock, (sockaddr*)&serverAddr, sizeof(serverAddr)) == SOCKET_ERROR) {
         std::cerr << "Failed to connect to server.\n";
         closesocket(sock);
         WSACleanup();
@@ -83,20 +96,16 @@ int main()
     std::cout << "Connected to server.\n";
 
     // Main loop
-    XINPUT_STATE state;
+    
     DWORD dwResult;
-    while (true)
-    {
+    while (true) {
+        XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
-        dwResult = XInputGetState(0, &state); // Controller 0
+        dwResult = XInputGetState(0, &state);  // Controller 0
 
-        if (dwResult == ERROR_SUCCESS)
-        {
-            // Controller is connected and we can read the state
+        if (dwResult == ERROR_SUCCESS) {
             sendControllerState(sock, state);
-        }
-        else
-        {
+        } else {
             std::cerr << "Controller not connected.\n";
         }
 

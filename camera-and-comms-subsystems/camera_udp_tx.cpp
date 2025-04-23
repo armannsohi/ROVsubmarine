@@ -18,6 +18,16 @@
 
 // TODO: Comments
 // ***The functions below are defined as general use***
+Camera_UDP_TX* Camera_UDP_TX::cam_udp_tx = nullptr;
+Camera_UDP_TX* Camera_UDP_TX::Camera_UDP_TX(void){
+
+}
+
+Camera_UDP_TX *Camera_UDP_TX::get_instance(void){
+    if(cam_udp_tx == nullptr) cam_udp_tx = new Camera_UDP_TX();
+    return cam_udp_tx;
+}
+
 int Camera_UDP_TX::check_error(int condition,char *err_msg){
     if((bool)condition) {
         perror("Error: %s.\n",err_msg);
@@ -52,8 +62,8 @@ void Camera_UDP_TX::check_send_prog_args(int argc, char** argv){
 
 }
 
-void Camera_UDP_TX::setup_send_sock(int argc, char** argv, int& sock_fd){
-
+void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockaddr_in &send_addr)
+{
     // Validate program arguments' formatting
     check_send_prog_args(argc, argv);
 
@@ -64,6 +74,7 @@ void Camera_UDP_TX::setup_send_sock(int argc, char** argv, int& sock_fd){
 
     // Setup buoy send socket address
     struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port)};
+    send_addr = buoy_addr;
 
     // Check if buoy IP address can be converted to binary
     if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr) <= 0)) {
@@ -85,7 +96,8 @@ void Camera_UDP_TX::setup_send_sock(int argc, char** argv, int& sock_fd){
     printf("Success: Created buoy sender socket.\n");
 }
 
-void Camera_UDP_TX::cleanup_send(int sock_fd){
+void Camera_UDP_TX::cleanup_send(int sock_fd)
+{
     int ret = close(sockfd);
     if(ret == -1){
         perror("Error: Unable to close UDP send socket.\n");
@@ -112,5 +124,9 @@ void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * bu
 // TODO: Implement
 void Camera_UDP_TX::send_udp_frame(void){
 
+}
+
+void Camera_UDP_TX::cleanup(void){
+    if(cam_udp_tx != nullptr) delete cam_udp_tx;
 }
 

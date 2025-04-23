@@ -10,53 +10,39 @@
 #include<opencv4/opencv2/highgui/highgui.hpp>
 #include<opencv4/opencv2/imgproc.hpp>
 #include<opencv4/opencv2/imgcodecs.hpp>
-
-
-using namespace cv;
 #include <iostream>
-imshow()
-//#include "camera_socket.h"
 
-#define DEVICE_ID 0
-#define ESC_KEYCODE 27
-#define CAMERA_WINDOW_NAME "Camera Display"
+#include "camera_stream_utils.h"
+#include "camera_udp_tx.h"
 
 using namespace cv;
-int main(int argc, char* argv[]){
+int main(int argc, char**){
     // TODO: Comments
    
     printf("Initialize image stream sender\n");
+    CameraStreamUtils * utils = CameraStreamUtils::get_instance();
+    cv::Mat* current_frame = utils->get_current_frame();
+    utils->setup_camera();
+    utils->show_camera();
 
-    //int sock_fd = create_socket();
-    //sockaddr_in* sock_server_addr create_socket_server_tx();
+    // As the camera is streaming, break the current frame up into rows and put 
+    // each row into datagram; Make the below code into a separate function later 
+    Camera_UDP_TX* cam_udp_tx = Camera_UDP_TX::get_instance();
 
-    // Open camera device
-    cv::VideoCapture* img_stream = new cv::VideoCapture(0);
-    img_stream->set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'));
-    if(!img_stream->isOpened()){
-        perror("Error: Can't open cam\n");
-        return EXIT_FAILURE;
-    } 
+    struct sockaddr_in controller_addr;
+    int send_sock_fd;
 
-    cv::Mat current_frame;
+    for(int i = 0; i < current_frame->rows; i++){
+        cv::Mat current_row = current_frame->row(i);
+        std::stringstream os;
+        os << current_row << "\0";
+        std::string row_as_str = os.str();
 
-    while(true){
-        *img_stream >> current_frame;
-        if(current_frame.empty()) break;
-
-        //send_encoded_frame(current_frame,sock_fd,sock_server_addr,91); // Send frame over UDP socket connection
-
-        cv::imshow(CAMERA_WINDOW_NAME,current_frame); // Show frame
-
-        if(cv::waitKey(1)==ESC_KEYCODE) break; // Exit and close
+        cam_udp_tx->setup_send_sock(argc,argv,send_sock_fd,controller_addr)
+        cam_udp_tx->send_udp_msg(send_sock_fd,current_row,controller_addr);
     }
-
-    // Cleanup code
-    img_stream->release();
-    delete img_stream;
-    cv::destroyAllWindows();
-    //close(sock_fd)
-    //delete sock_server_addr;
+    
+    utils->cleanup();
 
     return EXIT_SUCCESS;
 }
