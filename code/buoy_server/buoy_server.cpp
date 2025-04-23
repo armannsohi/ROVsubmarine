@@ -20,6 +20,7 @@ void handle_TCP_from_controller()
     char buffer[BUFFER_SIZE];
     while (true)
     {
+        memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
         if (bytes <= 0)
             break;

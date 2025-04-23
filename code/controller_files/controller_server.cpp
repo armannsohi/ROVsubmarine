@@ -13,6 +13,7 @@
 
 #define SERVER_IP "169.233.116.174"
 #define SERVER_PORT 1234
+#define BUFFER_SIZE 4096
 
 // Converts a DWORD value into a readable string for controller buttons
 std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
@@ -92,7 +93,8 @@ void udp_listener()
 
     while (true)
     {
-        ssize_t bytes = recv(sock, buffer, 4096, 0);
+        memset(buffer, 0, BUFFER_SIZE);
+        ssize_t bytes = recv(sock, buffer, BUFFER_SIZE, 0);
         if (bytes <= 0){
             std::cerr << "Nothing\n";
         }
