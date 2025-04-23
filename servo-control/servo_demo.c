@@ -17,6 +17,11 @@ sudo ./servo_demo 23 24 25 # Send servo pulses to GPIO 23, 24, 25.
 
 #define NUM_GPIO 32
 
+/*
+Position -90° → ~1.0 ms pulse
+Position 0° → 1.5 ms pulse
+Position +90° → ~2.0 ms pulse
+*/
 #define MIN_WIDTH 1000
 #define MAX_WIDTH 2000
 
