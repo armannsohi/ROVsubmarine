@@ -26,7 +26,7 @@ int main() {
     address.sin_family = AF_INET;
     address.sin_addr.s_addr = INADDR_ANY; // Accept from any IP
     address.sin_port = htons(PORT);
-    inet_pton(AF_INET, SERVER_IP, &serverAddr.sin_addr);
+    inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
 
 
     if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
