@@ -6,6 +6,7 @@
 #include <sstream>
 #include <iomanip>
 #include <cmath>
+#include <thread>
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
@@ -70,10 +71,44 @@ void sendControllerState(SOCKET sock, const XINPUT_STATE &state)
     send(sock, msg.str().c_str(), msg.str().size(), 0);
 }
 
+void udp_listener()
+{
+    WSADATA wsaData;
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
+    {
+        std::cerr << "WSAStartup failed.\n";
+        return;
+    }
+
+    SOCKET sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(1235);
+    addr.sin_addr.s_addr = INADDR_ANY;
+
+    bind(sock, (sockaddr *)&addr, sizeof(addr));
+    char buffer[4096];
+    std::cout << "[Client A] Listening for UDP messages...\n";
+
+    while (true)
+    {
+        ssize_t bytes = recv(sock, buffer, 4096, 0);
+        if (bytes > 0)
+        {
+            std::cout << "[Client A] Received UDP: " << buffer << "\n";
+        }
+    }
+    WSACleanup();
+    closesocket(sock);
+}
+
 int main()
 {
-    // Initialize Winsock
     WSADATA wsaData;
+    std::thread(udp_listener).detach();
+    Sleep(1);
+
+    // Initialize Winsock
     if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
     {
         std::cerr << "WSAStartup failed.\n";
@@ -109,8 +144,15 @@ int main()
     DWORD dwResult;
     std::string ID = "controller:1235";
     send(sock, ID.c_str(), ID.size(), 0);
+    char buffer[4096];
     while (true)
     {
+        ssize_t bytes = recv(sock, buffer, 4096, 0);
+        if (bytes > 0)
+        {
+            std::cout << "[Client A] Received UDP: " << std::string(buffer, bytes) << "\n";
+        }
+
         XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
         dwResult = XInputGetState(0, &state); // Controller 0

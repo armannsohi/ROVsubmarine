@@ -20,11 +20,12 @@ void handle_TCP_from_controller()
     char buffer[BUFFER_SIZE];
     while (true)
     {
-        ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE, 0);
+        ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
         if (bytes <= 0)
             break;
         if (tcp_sub != -1)
         {
+            std::cout << buffer << "\n";
             send(tcp_sub, buffer, bytes, 0);
         }
     }

@@ -14,14 +14,16 @@ class Camera_UDP_RX{
 public:
     // Send socket function interface
     struct Observer {
-        virtual void on_recvfrom(const char* data, size_t n, ip::udp::endpoint &endpoint)
+        virtual void on_recvfrom(const char* data, size_t n, const ip::udp::endpoint &endpoint);
     };
 
     Camera_UDP_RX(io_context &io_context, Observer &observer);
-    bool setup_recv_sock(int argc, char** argv, const ip::udp &protocol);
-    bool bind(uint16_t port);
+    Camera_UDP_RX(const Camera_UDP_RX &inst) = delete;
+    bool setup_recv_sock(int argc, char** argv, const ip::udp &protocol, uint16_t port);
+    //bool bind(uint16_t port);
     void close_sock(void);
-    void recv_udp_msg(void)
+    void start_receiving(void);
+    void recv_udp_msg(void);
    
 private:
     ip::udp::socket recv_sock;
@@ -29,5 +31,5 @@ private:
     streambuf recv_buf;
     Observer observer;
     bool is_receiving;
-    
+    void check_recv_prog_args(int argc, char **argv);
 };

@@ -27,6 +27,13 @@ compile2: camera_stream_utils.cpp
 compile1_test: camcam
 	 ./camcam 192.168.1.2 1234 hi
 
+compile3: camera_udp_recv.cpp camera_udp_rx.cpp
+	g++ -o camrecv camera_udp_recv.cpp camera_udp_rx.cpp -I/usr/include/opencv4 -I/usr/include/boost `pkg-config --libs opencv4`
+	sudo chmod +x camrecv
+
+compile3_test: camrecv
+	./camrecv 1234
+
 clean:
 	rm *.o camera_send_main
 
