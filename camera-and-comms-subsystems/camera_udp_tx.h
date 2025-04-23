@@ -14,7 +14,7 @@
 class Camera_UDP_TX{
 public:
     Camera_UDP_TX(const Camera_UDP_TX &inst) = delete;
-    Camera_UDP_TX* get_instance(void);
+    static Camera_UDP_TX * get_instance(void);
 
     // Send socket function interface
     void setup_send_sock(int argc, char** argv, int& sock_fd, struct sockaddr_in &send_addr);
@@ -29,7 +29,7 @@ public:
     void cleanup(void);
 
 private:
-    static Camera_UDP_TX* cam_udp_tx;
+    static Camera_UDP_TX * cam_udp_tx;
     Camera_UDP_TX(void);
 
     // Send socket function interface

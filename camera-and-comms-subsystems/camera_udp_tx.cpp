@@ -19,18 +19,18 @@
 // TODO: Comments
 // ***The functions below are defined as general use***
 Camera_UDP_TX* Camera_UDP_TX::cam_udp_tx = nullptr;
-Camera_UDP_TX* Camera_UDP_TX::Camera_UDP_TX(void){
+Camera_UDP_TX::Camera_UDP_TX(void){
 
 }
 
-Camera_UDP_TX *Camera_UDP_TX::get_instance(void){
+Camera_UDP_TX * Camera_UDP_TX::get_instance(void){
     if(cam_udp_tx == nullptr) cam_udp_tx = new Camera_UDP_TX();
     return cam_udp_tx;
 }
 
 int Camera_UDP_TX::check_error(int condition,char *err_msg){
     if((bool)condition) {
-        perror("Error: %s.\n",err_msg);
+        printf("Error: %s.\n",err_msg);
         exit(EXIT_FAILURE);
     }
     return condition;
@@ -51,7 +51,7 @@ void Camera_UDP_TX::check_send_prog_args(int argc, char** argv){
 
     // Validate argument count
     if(argc < 4) { 
-        perror("Command %s; Invalid argument count. Expected 4: program_name, buoy_ip, buoy_port, msg\n", argv[0]);
+        printf("Command %s; Invalid argument count. Expected 4: program_name, buoy_ip, buoy_port, msg\n", argv[0]);
         exit(EXIT_FAILURE);
     }
 
@@ -77,8 +77,8 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     send_addr = buoy_addr;
 
     // Check if buoy IP address can be converted to binary
-    if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr) <= 0)) {
-        perror("Error: Invalid, but correctly formatted buoy IP address.\n");
+    if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr)) <= 0) {
+        printf("Error: Invalid, but correctly formatted buoy IP address.\n");
         exit(EXIT_FAILURE);
     }
 
@@ -86,7 +86,7 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     int send_sock_fd = socket(AF_INET,SOCK_DGRAM,0);
 
     if(send_sock_fd < 0){
-        perror("Error: Unable to create the socket for sending camera frames to the buoy.\n");
+        printf("Error: Unable to create the socket for sending camera frames to the buoy.\n");
         exit(EXIT_FAILURE);
     }
 
@@ -98,9 +98,9 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
 
 void Camera_UDP_TX::cleanup_send(int sock_fd)
 {
-    int ret = close(sockfd);
+    int ret = close(sock_fd);
     if(ret == -1){
-        perror("Error: Unable to close UDP send socket.\n");
+        printf("Error: Unable to close UDP send socket.\n");
     }
 }
 
@@ -112,13 +112,15 @@ void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * bu
     
     // Handle erroneous sends
     if(ret < 0){
-        perror("Error: Unable to send message to buoy over UDP.\n");
+        printf("Error: Unable to send message to buoy over UDP.\n");
+        fflush(stdout);
         cleanup_send(sock_fd);
-        exit(EXIT_FAILURE);
+        //exit(EXIT_FAILURE);
+    } else {
+        printf("Success: Sent message - \"%s\" to %s:%d.\n",msg,RX_IP_ADDR,PORT);
+        fflush(stdout);
+        cleanup_send(sock_fd);
     }
-
-    printf("Success: Sent message - \"%s\" to %s:%d.\n");
-    cleanup_send(sock_fd);
 }
 
 // TODO: Implement

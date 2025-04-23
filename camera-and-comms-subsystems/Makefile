@@ -17,12 +17,15 @@ camera_socket.o: camera_socket.cpp camera_socket.h
 
 # TODO: repeat for receive 
 
-compile1: camera_udp_send.cpp camera_stream_utils.cpp
-	g++ -o camcam camera_udp_send.cpp camera_stream_utils.cpp -I/usr/include/opencv4 `pkg-config --libs opencv4`
+compile1: camera_udp_send.cpp camera_stream_utils.cpp camera_udp_tx.cpp
+	g++ -o camcam camera_udp_send.cpp camera_stream_utils.cpp camera_udp_tx.cpp -I/usr/include/opencv4 `pkg-config --libs opencv4`
 	sudo chmod +x camcam
 
 compile2: camera_stream_utils.cpp
 	g++ -c camera_stream_utils.cpp -I/usr/include/opencv4 `pkg-config --libs opencv4`
+
+compile1_test: camcam
+	 ./camcam 192.168.1.2 1234 hi
 
 clean:
 	rm *.o camera_send_main
