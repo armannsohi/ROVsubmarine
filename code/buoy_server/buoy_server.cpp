@@ -62,7 +62,7 @@ int main()
 
     bind(server_fd, (sockaddr *)&server_addr, sizeof(server_addr));
     listen(server_fd, 2);
-    std::cout << "Hybrid relay server running on port " << SERVER_PORT << "...\n";
+    std::cout << "Buoy server running on port " << SERVER_PORT << "...\n";
 
     // UDP socket setup
     udp_sock = socket(AF_INET, SOCK_DGRAM, 0);

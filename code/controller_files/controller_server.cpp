@@ -149,12 +149,6 @@ int main()
     char buffer[BUFFER_SIZE];
     while (true)
     {
-        ssize_t bytes = recv(sock, buffer, 4096, 0);
-        if (bytes > 0)
-        {
-            std::cout << "[Client A] Received UDP: " << std::string(buffer, bytes) << "\n";
-        }
-
         XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
         dwResult = XInputGetState(0, &state); // Controller 0
