@@ -22,6 +22,7 @@ void handle_TCP_from_controller()
     {
         memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
+        std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
         if (tcp_sub != -1)
         {
             std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
