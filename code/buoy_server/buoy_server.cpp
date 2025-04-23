@@ -1,49 +1,114 @@
 #include <iostream>
 #include <thread>
-#include <string>
+#include <mutex>
 #include <cstring>
 #include <unistd.h>
-#include <netinet/in.h>
 #include <arpa/inet.h>
+#include <netinet/in.h>
 
-#define PORT 1234
+#define SERVER_PORT 1234
+#define BUFFER_SIZE 4096
 
+std::mutex conn_mutex;
+int tcp_controller = -1, tcp_sub = -1;
+sockaddr_in udp_controller_addr{};
+bool udp_controller_ready = false;
+int udp_sock;
 
-int main () {
-    int server_fd, client1_fd, client2_fd;
-    sockaddr_in client1_address, client2_address;
-    socklen_t addrlen1 = sizeof(client1_address);
-    socklent_t addrlen2 = sizeof(client2_address);
-    char buffer[4096];
+void handle_TCP_from_controller()
+{
+    char buffer[BUFFER_SIZE];
+    while (true)
+    {
+        ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE, 0);
+        if (bytes <= 0)
+            break;
+        if (tcp_sub != -1)
+        {
+            send(tcp_sub, buffer, bytes, 0);
+        }
+    }
+    close(tcp_controller);
+    tcp_controller = -1;
+}
 
-    // socket creation
-    server_fd = socket(AF_INET, SOCK_STREAM, 0);
-    if(server_fd == -1){
-        std::cerr << "Socket creation failed.\n";
-        return 1;
+void handle_TCP_from_sub()
+{
+    char buffer[BUFFER_SIZE];
+    while (true)
+    {
+        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE, 0);
+        if (bytes <= 0)
+            break;
+        if (udp_controller_ready)
+        {
+            sendto(udp_sock, buffer, bytes, 0,
+                   (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));
+        }
+    }
+    close(tcp_sub);
+    tcp_sub = -1;
+}
+
+int main()
+{
+    // TCP server setup
+    int server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    sockaddr_in server_addr{};
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(SERVER_PORT);
+    server_addr.sin_addr.s_addr = INADDR_ANY;
+
+    bind(server_fd, (sockaddr *)&server_addr, sizeof(server_addr));
+    listen(server_fd, 2);
+    std::cout << "Hybrid relay server running on port " << SERVER_PORT << "...\n";
+
+    // UDP socket setup
+    udp_sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    while (true)
+    {
+        sockaddr_in client_addr{};
+        socklen_t addr_len = sizeof(client_addr);
+        int client_sock = accept(server_fd, (sockaddr *)&client_addr, &addr_len);
+
+        char buffer[BUFFER_SIZE]{};
+        recv(client_sock, buffer, BUFFER_SIZE, 0);
+
+        std::string msg(buffer);
+        std::lock_guard<std::mutex> lock(conn_mutex);
+
+        if (msg.rfind("controller", 0) == 0)
+        {
+            int udp_port = std::stoi(msg.substr(11));
+            udp_controller_addr.sin_family = AF_INET;
+            udp_controller_addr.sin_port = htons(udp_port);
+            udp_controller_addr.sin_addr = client_addr.sin_addr;
+
+            tcp_controller = client_sock;
+            udp_controller_ready = true;
+            std::cout << "Controller connected from "
+                      << inet_ntoa(client_addr.sin_addr)
+                      << ", UDP port: " << udp_port << "\n";
+
+            std::thread(handle_TCP_from_controller).detach();
+        }
+        else if (msg == "submarine")
+        {
+            tcp_sub = client_sock;
+            std::cout << "Submarine connected from "
+                      << inet_ntoa(client_addr.sin_addr) << "\n";
+
+            std::thread(handle_TCP_from_sub).detach();
+        }
+        else
+        {
+            std::cerr << "Unknown client message: " << msg << "\n";
+            close(client_sock);
+        }
     }
 
-    //port binding to server
-    address.sin_family = AF_INET;
-    address.sin_addr.s_addr = INADDR_ANY;
-    address.sin_port = htons(PORT);
-    if (bind(server_fd, (struct sockaddr*)&address, sizeof(address)) < 0) {
-        std::cerr << "Bind failed.\n";
-        close(server_fd);
-        return 1;
-    }
-
-    //listen for tcp connections
-    if (listen(server_fd, 2) < 0){
-        std::cerr << "Listen failed.\n";
-        close(server_fd);
-        return 1;
-    }
-    while (true){
-        
-        client1_fd = accept(server_fd, (struct sockaddr*)&client1_address, &addrlen1);
-        client2_fd = accept(server_fd, (struct sockaddr*)&client2_address, &addrlen2);
-
-        std::thread t1(handle_connection, )
-    }
+    close(server_fd);
+    close(udp_sock);
+    return 0;
 }
