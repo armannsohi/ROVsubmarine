@@ -20,8 +20,7 @@ int main()
     if (connect(server_fd, (sockaddr *)&server_addr, sizeof(server_addr)) == -1)
     {
         std::cerr << "Failed to connect to server.\n";
-        closesocket(sock);
-        WSACleanup();
+        close(server_fd);
         return 1;
     }
     std::string ID = "submarine";
