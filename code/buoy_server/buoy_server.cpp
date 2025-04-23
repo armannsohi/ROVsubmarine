@@ -22,8 +22,9 @@ void handle_TCP_from_controller()
     {
         memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
-        if (bytes <= 0)
+        if (bytes <= 0){
             break;
+        }
         if (tcp_sub != -1)
         {
             std::cout << buffer << "\n";
@@ -39,6 +40,7 @@ void handle_TCP_from_sub()
     char buffer[BUFFER_SIZE];
     while (true)
     {
+        memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE, 0);
         if (bytes <= 0)
             break;

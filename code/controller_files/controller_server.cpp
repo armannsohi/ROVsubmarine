@@ -88,7 +88,7 @@ void udp_listener()
     addr.sin_addr.s_addr = INADDR_ANY;
 
     bind(sock, (sockaddr *)&addr, sizeof(addr));
-    char buffer[4096];
+    char buffer[BUFFER_SIZE];
     std::cout << "[Client A] Listening for UDP messages...\n";
 
     while (true)
@@ -149,7 +149,7 @@ int main()
     DWORD dwResult;
     std::string ID = "controller:1235";
     send(sock, ID.c_str(), ID.size(), 0);
-    char buffer[4096];
+    char buffer[BUFFER_SIZE];
     while (true)
     {
         ssize_t bytes = recv(sock, buffer, 4096, 0);
