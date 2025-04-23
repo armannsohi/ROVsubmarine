@@ -14,28 +14,33 @@
 #define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
-std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string& buttonName) {
+std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
+{
     return (buttonState & buttonMask) ? buttonName + ": pressed" : buttonName + ": not pressed";
 }
 
 // Helper function to normalize thumbstick values (-32768 to 32767) into -0.5 to 0.5
-float normalizeThumb(int x, int y) {
+float normalizeThumb(int x, int y)
+{
     float fx = static_cast<float>(x);
     float fy = static_cast<float>(y);
-    float magnitude = sqrt(fx*fx + fy*fy);
-    if (magnitude <= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE){
+    float magnitude = sqrt(fx * fx + fy * fy);
+    if (magnitude <= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE)
+    {
         return 0.0f;
     }
-    return fx/magnitude; 
+    return fx / magnitude;
 }
 
 // Helper function to normalize trigger values (0 to 255) into 0.0 to 1.0
-float normalizeTrigger(BYTE value) {
+float normalizeTrigger(BYTE value)
+{
     return static_cast<float>(value) / 255.0f;
 }
 
 // Sends the full normalized controller state to the server
-void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
+void sendControllerState(SOCKET sock, const XINPUT_STATE &state)
+{
     std::stringstream msg;
     msg << std::fixed << std::setprecision(3); // Limit float precision
 
@@ -65,17 +70,20 @@ void sendControllerState(SOCKET sock, const XINPUT_STATE& state) {
     send(sock, msg.str().c_str(), msg.str().size(), 0);
 }
 
-int main() {
+int main()
+{
     // Initialize Winsock
     WSADATA wsaData;
-    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
+    {
         std::cerr << "WSAStartup failed.\n";
         return 1;
     }
 
     // Create socket and connect
     SOCKET sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    if (sock == INVALID_SOCKET) {
+    if (sock == INVALID_SOCKET)
+    {
         std::cerr << "Socket creation failed.\n";
         WSACleanup();
         return 1;
@@ -86,7 +94,8 @@ int main() {
     serverAddr.sin_port = htons(SERVER_PORT);
     inet_pton(AF_INET, SERVER_IP, &serverAddr.sin_addr);
 
-    if (connect(sock, (sockaddr*)&serverAddr, sizeof(serverAddr)) == SOCKET_ERROR) {
+    if (connect(sock, (sockaddr *)&serverAddr, sizeof(serverAddr)) == SOCKET_ERROR)
+    {
         std::cerr << "Failed to connect to server.\n";
         closesocket(sock);
         WSACleanup();
@@ -96,16 +105,22 @@ int main() {
     std::cout << "Connected to server.\n";
 
     // Main loop
-    
+
     DWORD dwResult;
-    while (true) {
+    std::string ID = "controller:1235";
+    send(sock, ID.c_str(), ID.size(), 0);
+    while (true)
+    {
         XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
-        dwResult = XInputGetState(0, &state);  // Controller 0
+        dwResult = XInputGetState(0, &state); // Controller 0
 
-        if (dwResult == ERROR_SUCCESS) {
+        if (dwResult == ERROR_SUCCESS)
+        {
             sendControllerState(sock, state);
-        } else {
+        }
+        else
+        {
             std::cerr << "Controller not connected.\n";
         }
 
