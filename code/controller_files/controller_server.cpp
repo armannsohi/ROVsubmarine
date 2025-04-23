@@ -94,10 +94,7 @@ void udp_listener()
     while (true)
     {
         memset(buffer, 0, BUFFER_SIZE);
-        ssize_t bytes = recv(sock, buffer, BUFFER_SIZE, 0);
-        if (bytes <= 0){
-            std::cerr << "Nothing\n";
-        }
+        ssize_t bytes = recvfrom(sock, buffer, BUFFER_SIZE, 0, NULL, NULL);
         if (bytes > 0)
         {
             std::cout << "[Client A] Received UDP: " << buffer << "\n";

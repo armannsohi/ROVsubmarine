@@ -41,7 +41,7 @@ int main() {
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
-        ssize_t bytesReceived = recv(client_fd, buffer, BUFFER_SIZE - 1, 0);
+        ssize_t bytesReceived = recv(server_fd, buffer, BUFFER_SIZE - 1, 0);
         if (bytesReceived <= 0) {
             std::cerr << "Connection closed or error occurred.\n";
         }
