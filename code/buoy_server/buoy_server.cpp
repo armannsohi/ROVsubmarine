@@ -37,7 +37,7 @@ void handle_TCP_from_sub()
     char buffer[BUFFER_SIZE];
     while (true)
     {
-        ssize_t bytes = recv(tcp_client_B, buffer, BUFFER_SIZE, 0);
+        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE, 0);
         if (bytes <= 0)
             break;
         if (udp_controller_ready)

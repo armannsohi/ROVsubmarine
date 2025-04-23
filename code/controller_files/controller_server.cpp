@@ -10,7 +10,7 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "172.20.10.8"
+#define SERVER_IP "127.0.0.1"
 #define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
