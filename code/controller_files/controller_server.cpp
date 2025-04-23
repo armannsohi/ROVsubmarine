@@ -11,7 +11,7 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "127.0.0.1"
+#define SERVER_IP "169.233.116.174"
 #define SERVER_PORT 1234
 
 // Converts a DWORD value into a readable string for controller buttons
@@ -93,6 +93,9 @@ void udp_listener()
     while (true)
     {
         ssize_t bytes = recv(sock, buffer, 4096, 0);
+        if (bytes <= 0){
+            std::cerr << "Nothing\n";
+        }
         if (bytes > 0)
         {
             std::cout << "[Client A] Received UDP: " << buffer << "\n";
