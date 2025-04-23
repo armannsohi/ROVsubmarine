@@ -36,6 +36,16 @@ int randint(int from, int to)
    return (random() % (to - from + 1)) + from;
 }
 
+// replace this with your actual input method
+// should be 2. One for side-to-side motion, other for up and down
+int get_controller_value(); 
+
+// Map controller input [-1.0, 1.0] to [1000, 2000] µs pulse width
+int map_input_to_pulse(float input)
+{
+    return (int)((input + 1.0) * 500.0 + 1000.0);
+}
+
 void stop(int signum)
 {
    run = 0;
@@ -43,58 +53,20 @@ void stop(int signum)
 
 int main(int argc, char *argv[])
 {
-   int i, g;
-
-   if (gpioInitialise() < 0) return -1;
-
-   gpioSetSignalFunc(SIGINT, stop);
-
-   if (argc == 1) used[4] = 1;
-   else
+   while (run)
    {
-      for (i=1; i<argc; i++)
-      {
-         g = atoi(argv[i]);
-         if ((g>=0) && (g<NUM_GPIO)) used[g] = 1;
-      }
-   }
+    float input = get_controller_value(); // Replace with your real input method
+    int pulse_width = map_input_to_pulse(input); // Convert to 1000-2000 range
 
-   printf("Sending servos pulses to GPIO");
+    for (g = 0; g < NUM_GPIO; g++)
+    {
+        if (used[g])
+        {
+            gpioServo(g, pulse_width);
+        }
+    }
 
-   for (g=0; g<NUM_GPIO; g++)
-   {
-      if (used[g])
-      {
-         printf(" %d", g);
-         step[g] = randint(5, 25);
-         if ((step[g] % 2) == 0) step[g] = -step[g];
-         width[g] = randint(MIN_WIDTH, MAX_WIDTH);
-      }
-   }
-
-   printf(", control C to stop.\n");
-
-   while(run)
-   {
-      for (g=0; g<NUM_GPIO; g++)
-      {
-         if (used[g])
-         {
-            gpioServo(g, width[g]);
-
-            // printf("%d %d\n", g, width[g]);
-
-            width[g] += step[g];
-
-            if ((width[g]<MIN_WIDTH) || (width[g]>MAX_WIDTH))
-            {
-               step[g] = -step[g];
-               width[g] += step[g];
-            }
-         }
-      }
-
-      time_sleep(0.1);
+    time_sleep(0.02); // 20 ms, standard servo refresh rate
    }
 
    printf("\ntidying up\n");
