@@ -1,23 +1,32 @@
 #include <iostream>
-#include <thread>
-#include <mutex>
+#include <string>
 #include <cstring>
 #include <unistd.h>
-#include <arpa/inet.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
 
-#define SERVER_PORT 1234
+#define PORT 1234
 #define BUFFER_SIZE 4096
 
-int main()
-{
-    int server_fd = socket(AF_INET, SOCK_STREAM, 0);
-    sockaddr_in server_addr{};
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_port = htons(SERVER_PORT);
-    inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr);
+int main() {
+    int server_fd, client_fd;
+    sockaddr_in address;
+    socklen_t addrlen = sizeof(address);
+    char buffer[BUFFER_SIZE];
 
-    if (connect(server_fd, (sockaddr *)&server_addr, sizeof(server_addr)) == -1)
+    // Create socket
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd == -1) {
+        std::cerr << "Socket creation failed.\n";
+        return 1;
+    }
+
+    // Bind to port
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = INADDR_ANY; // Accept from any IP
+    address.sin_port = htons(PORT);
+
+    if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
     {
         std::cerr << "Failed to connect to server.\n";
         close(server_fd);
@@ -25,10 +34,21 @@ int main()
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-    while (true)
-    {
+
+    // Read and display incoming data
+    while (true) {
+        memset(buffer, 0, BUFFER_SIZE);
+        ssize_t bytesReceived = recv(client_fd, buffer, BUFFER_SIZE - 1, 0);
+        if (bytesReceived <= 0) {
+            std::cerr << "Connection closed or error occurred.\n";
+        }
+
+        std::cout << "\n--- Controller State ---\n";
+        std::cout << buffer << std::endl;
         send(server_fd, "hi", 2, 0);
     }
+
+    close(client_fd);
     close(server_fd);
     return 0;
 }
