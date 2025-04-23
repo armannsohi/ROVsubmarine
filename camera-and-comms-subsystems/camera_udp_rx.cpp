@@ -8,7 +8,9 @@ using namespace boost::asio;
 void Camera_UDP_RX::Observer::on_recvfrom(const char* data, size_t n, const ip::udp::endpoint &endpoint){
     std::cout << "Endpoint Address metadata:" << endpoint.address().to_string() << ":" << (int)endpoint.port() << "\n";
     std::cout.write(data,n);
-    std::cout << "\n";
+
+    //Inside here, reconstruct mat(s) -> decode -> imshow; data is a mat row
+    std::cout << "\n" << "Length of data: " << strlen(data) << "\n";
 
     std::cout << "Printed frame data: [TODO].\n";
 }
