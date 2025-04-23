@@ -24,7 +24,7 @@ void handle_TCP_from_controller()
         ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
         if (tcp_sub != -1)
         {
-            std::cout << buffer << "\n";
+            std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
             send(tcp_sub, buffer, bytes, 0);
         }
     }
@@ -38,9 +38,8 @@ void handle_TCP_from_sub()
     while (true)
     {
         memset(buffer, 0, BUFFER_SIZE);
-        ssize_t bytes = recv(tcp_sub, buffer, 10, 0);
-        if (bytes <= 0)
-            break;
+        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
+        if (bytes <= 0)break;
         if (udp_controller_ready)
         {
             sendto(udp_sock, buffer, bytes, 0,
