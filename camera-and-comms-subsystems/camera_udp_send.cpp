@@ -43,6 +43,7 @@ int main(int argc, char** argv){
             os << current_row << "\0";
             const char* row_as_str = os.str().c_str();
             cam_udp_tx->send_udp_msg(send_sock_fd,(char*)row_as_str,(sockaddr_in*)&controller_addr);
+            //cam_udp_tx->send_udp_msg(send_sock_fd,"broooo",(sockaddr_in*)&controller_addr);
         }
     });
 

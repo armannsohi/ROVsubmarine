@@ -94,6 +94,7 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     sock_fd = send_sock_fd;
 
     printf("Success: Created buoy sender socket.\n");
+    fflush(stdout);
 }
 
 void Camera_UDP_TX::cleanup_send(int sock_fd)
@@ -101,6 +102,7 @@ void Camera_UDP_TX::cleanup_send(int sock_fd)
     int ret = close(sock_fd);
     if(ret == -1){
         printf("Error: Unable to close UDP send socket.\n");
+        fflush(stdout);
     }
 }
 
@@ -114,12 +116,12 @@ void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * bu
     if(ret < 0){
         printf("Error: Unable to send message to buoy over UDP.\n");
         fflush(stdout);
-        cleanup_send(sock_fd);
+        //cleanup_send(sock_fd);
         //exit(EXIT_FAILURE);
     } else {
         printf("Success: Sent message - \"%s\" to %s:%d.\n",msg,RX_IP_ADDR,PORT);
         fflush(stdout);
-        cleanup_send(sock_fd);
+        //cleanup_send(sock_fd);
     }
 }
 

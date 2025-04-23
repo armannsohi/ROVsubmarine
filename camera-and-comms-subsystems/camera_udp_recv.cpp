@@ -12,46 +12,42 @@
 
 #include <iostream>
 
-#include "camera_socket.h"
+#include "camera_udp_rx.h"
 
 #define DEVICE_ID 0
 #define ESC_KEYCODE 27
 #define CAMERA_WINDOW_NAME "Camera Display"
 
 using namespace cv;
-int main(void){
+using namespace boost::asio;
+
+int main(int argc, char** argv){
     // TODO: Comments
-    printf("Initialize image stream sender\n");
+    io_context recv_context;
+    std::thread recv_thread([&recv_context](){ recv_context.run(); });
 
-    int sock_fd = create_socket();
-    sockaddr_in* sock_server_addr create_socket_server_rx();
+    struct CustomObserver : Camera_UDP_RX::Observer {
+        void on_recvfrom(const char* data, size_t n, ip::udp::endpoint &endpoint) {
+            std::cout << "Data from EP message: " << endpoint.address().to_string() << ": ";
+            std::cout << endpoint.port();
+            std::cout.write(data, n);
+            std::cout << std::endl;
+        }
+    } observer;
 
-    // Open camera device
-    cv::VideoCapture* img_stream = new cv::VideoCapture(DEVICE_ID);
-    if(!img_stream->isOpened()){
-        perror("Error: Can't open cam\n");
-        return EXIT_FAILURE;
-    } 
+    auto protocol = ip::udp::v4();
+    uint16_t recv_port = 1234;
 
-    cv::Mat current_frame;
+    Camera_UDP_RX * receiver = new Camera_UDP_RX(recv_context,observer);
+    receiver->setup_recv_sock(argc,argv,protocol,recv_port);
+    receiver->start_receiving();
 
-    while(true){
-        *img_stream >> current_frame;
-        if(current_frame.empty()) break;
+    std::cout << "Exited program" << std::endl;
 
-        send_encoded_frame(current_frame,sock_fd,sock_server_addr,91); // Send frame over UDP socket connection
+    std::cin.get();
+    recv_context.stop();
+    recv_thread.join();
 
-        cv::imshow(CAMERA_WINDOW_NAME,current_frame); // Show frame
-
-        if(cv::waitKey(1)==ESC_KEYCODE) break; // Exit and close
-    }
-
-    // Cleanup code
-    img_stream->release();
-    delete img_stream;
-    cv::destroyAllWindows();
-    close(sock_fd)
-    delete sock_server_addr;
-
+    delete receiver;
     return EXIT_SUCCESS;
 }
