@@ -109,12 +109,10 @@ void CameraStreamUtils::show_camera(std::function<void()> do_each_frame){
     std::cout << "Ended showing camera stream." << std::endl;
 }
 
-void CameraStreamUtils::encode_frame(cv::Mat &frame, std::vector<uchar> &buffer)
-{
+void CameraStreamUtils::encode_frame(cv::Mat &src_frame, std::vector<uchar> &dst_buffer){
 }
 
-void CameraStreamUtils::decode_frame(std::vector<uchar> &buffer, cv::Mat &frame)
-{
+void CameraStreamUtils::decode_frame(std::vector<uchar> &src_buffer, cv::Mat &dst_frame){
 }
 
 void CameraStreamUtils::set_stream_resolution(int width, int height){

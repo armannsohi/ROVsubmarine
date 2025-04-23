@@ -29,12 +29,12 @@ class CameraStreamUtils {
         bool setup_camera(void);
         void show_camera(void);
         void show_camera(std::function<void()> do_each_frame);
-        void encode_frame(cv::Mat &frame, std::vector<uchar> &buffer);
-        void decode_frame(std::vector<uchar> &buffer,cv::Mat &frame);
+        void encode_frame(cv::Mat &src_frame, std::vector<uchar> &dst_buffer);
+        void decode_frame(std::vector<uchar> &src_buffer,cv::Mat &dst_frame);
         void set_stream_resolution(int width, int height);
         cv::Mat_<float> get_frame_from_rows(cv::Mat row_i, int row_cnt, int row_sz, int row_idx); // Reconstruct a frame from mat rows
         cv::Mat * get_current_frame(void);
-        void report_stream_data(void);
+        void report_stream_data(void); //capture fps, frame dtype, frame shape
         void report_frame_data(void);
         void cleanup(void);
     private:
