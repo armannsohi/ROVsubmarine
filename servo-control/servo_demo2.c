@@ -74,7 +74,7 @@ int main(int argc, char *argv[])
 
    printf(", control C to stop.\n");
 
-    gpioSetPWMfrequency(g, 50);
+    gpioSetPWMfrequency(4, 50);
 
     while(run){
         for (g=0; g<NUM_GPIO; g++)
@@ -82,8 +82,9 @@ int main(int argc, char *argv[])
             if (used[g])
             {
             gpioServo(g, 1000);
-            time_sleep(2);
+            time_sleep(1);
             gpioServo(g, 2000);
+            time_sleep(1);
 
             // printf("%d %d\n", g, width[g]);
             }
