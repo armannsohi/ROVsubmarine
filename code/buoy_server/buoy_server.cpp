@@ -7,7 +7,7 @@
 #include <netinet/in.h>
 
 #define SERVER_PORT 1234
-#define BUFFER_SIZE 4096
+#define BUFFER_SIZE 65536
 
 std::mutex conn_mutex;
 int tcp_controller = -1, tcp_sub = -1;
