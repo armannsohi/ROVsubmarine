@@ -10,7 +10,9 @@
 #include<opencv4/opencv2/highgui/highgui.hpp>
 #include<opencv4/opencv2/imgproc.hpp>
 
-#include <iostream>
+#include<iostream>
+#include<algorithm>
+#include<vector>
 
 #include "camera_udp_rx.h"
 
@@ -27,11 +29,48 @@ int main(int argc, char** argv){
     std::thread recv_thread([&recv_context](){ recv_context.run(); });
 
     struct CustomObserver : Camera_UDP_RX::Observer {
-        void on_recvfrom(const char* data, size_t n, ip::udp::endpoint &endpoint) {
-            std::cout << "Data from EP message: " << endpoint.address().to_string() << ": ";
-            std::cout << endpoint.port();
-            std::cout.write(data, n);
+        cv::Mat current_frame = cv::Mat(480,640,CV_8UC3);
+        int n_rows_received = 0;
+        std::vector<bool> is_received_row_indeces = std::vector<bool>(480,false);
+    
+        void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
+
+            // Override print information
+            std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
+            std::cout << endpoint.port() << "\n";
+            //std::cout.write(data, n);
             std::cout << std::endl;
+            
+            // Constants
+            const int row_len = 640 * 3; // 640 cols * 3 channels
+            const int header_len = sizeof(int16_t);
+
+            // Convert received byte array into row index and Mat frame image row
+            int16_t index_header = (uint8_t)(data[0]) | ((uint8_t)(data[1]) << 8); // recombine row index bytes 
+            const uchar* row_byte_arr = (const uchar*)(header_len+data); // Skip to Mat part of data byte array (non row index part)
+            memcpy(current_frame.ptr(index_header),row_byte_arr,row_len);
+            
+
+            // if(n_row==480){
+            //     cv::imshow("CDR",current_frame);
+            //     n_row = 0;
+            // }
+            // if(cv::waitKey(20)==ESC_KEYCODE) cv::destroyAllWindows();
+
+            if (!is_received_row_indeces[index_header]) {
+                is_received_row_indeces[index_header] = true;
+                n_rows_received++;
+            }
+    
+            if (n_rows_received == current_frame.rows) {
+                cv::imshow("Cam Display Recv", current_frame);
+                if (cv::waitKey(20) == ESC_KEYCODE) cv::destroyAllWindows();
+                
+                // Reset tracker array and received row count for next frame
+                std::fill(is_received_row_indeces.begin(), is_received_row_indeces.end(), false); 
+                n_rows_received = 0;
+            }
+            std::cout << "rows received:" << current_frame.rows << std::endl;
         }
     } observer;
 

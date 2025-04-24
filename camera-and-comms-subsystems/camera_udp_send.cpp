@@ -14,6 +14,7 @@
 
 #include "camera_stream_utils.h"
 #include "camera_udp_tx.h"
+#include<cstring>
 
 using namespace cv;
 int main(int argc, char** argv){
@@ -38,14 +39,26 @@ int main(int argc, char** argv){
     utils->show_camera([utils,cam_udp_tx,send_sock_fd,controller_addr]{
         cv::Mat* current_frame = utils->get_current_frame();
         for(int i=0;i<current_frame->rows;i++){
-            cv::Mat current_row = current_frame->row(i);
-            std::stringstream os;
-            os << current_row;
-            std::string row_as_str = os.str();
-            row_as_str.push_back('\0');
-            const char* row_as_c_str = row_as_str.c_str();
-            //std::cout << os.str() << std::endl;
-            cam_udp_tx->send_udp_msg(send_sock_fd,(char*)row_as_c_str,(sockaddr_in*)&controller_addr);
+            //cv::Mat current_row = current_frame->row(i);
+            const uchar* row_ptr = current_frame->ptr<uchar>(i); // Get row i of the current Mat frame as a uchar byte array 
+            std::vector<uint8_t> datagram;
+
+            // Insert index header, Note the header is sent in little endian
+            datagram.push_back((i & 0xff));
+            datagram.push_back((i >> 8) & 0xff);
+
+            // Insert row array
+            datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
+            std::cout << current_frame->rows << "\n";
+            //std::stringstream os;
+            //os << current_row;
+            //std::string row_as_str = os.str();
+            //row_as_str.push_back('\0');
+            //const char* row_as_c_str = row_as_str.c_str();
+            //cam_udp_tx->send_udp_msg(send_sock_fd,(char*)row_as_c_str,(sockaddr_in*)&controller_addr);
+            cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
+            //Vec3b pixel = current_frame->at<Vec3b>(1,1);
+            //cam_udp_tx->send_udp_msg(send_sock_fd,(char*)std::to_string(pixel[1]).c_str(),(sockaddr_in*)&controller_addr);
             //cam_udp_tx->send_udp_msg(send_sock_fd,"broooo",(sockaddr_in*)&controller_addr);
         }
     });

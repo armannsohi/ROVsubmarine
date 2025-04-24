@@ -99,12 +99,17 @@ void CameraStreamUtils::show_camera(std::function<void()> do_each_frame){
 
         cv::Mat frame_copy = current_frame->clone();
 
-        std::thread temp_thread([do_each_frame]{do_each_frame();});
+        std::thread temp_thread([do_each_frame]{
+            do_each_frame();
+        });
+
         temp_thread.detach();
 
         cv::imshow(CAMERA_WINDOW_NAME,*current_frame); // Show frame
 
-        if(cv::waitKey(20)==ESC_KEYCODE) break; // Exit and close
+        if(cv::waitKey(20)==ESC_KEYCODE) {
+            break; // Exit and close
+        }
     }
     std::cout << "Ended showing camera stream." << std::endl;
 }
@@ -172,6 +177,11 @@ cv::Mat_<float> CameraStreamUtils::get_frame_from_rows(cv::Mat row_i, int row_cn
 cv::Mat* CameraStreamUtils::get_current_frame(void)
 {
     return current_frame;
+}
+
+void CameraStreamUtils::report_stream_data(void){
+    if(img_stream == nullptr) return;
+    std::cout << "Width: " << img_stream->get(cv::CAP_PROP_FRAME_WIDTH) << "Height: " << img_stream->get(cv::CAP_PROP_FRAME_HEIGHT) << std::endl;
 }
 
 void CameraStreamUtils::cleanup(void){

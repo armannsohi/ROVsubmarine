@@ -14,7 +14,8 @@ class Camera_UDP_RX{
 public:
     // Send socket function interface
     struct Observer {
-        virtual void on_recvfrom(const char* data, size_t n, const ip::udp::endpoint &endpoint);
+        virtual void on_recvfrom(const char* data, size_t n, const ip::udp::endpoint &endpoint) = 0;
+        virtual ~Observer() = default;
     };
 
     Camera_UDP_RX(io_context &io_context, Observer &observer);
@@ -29,7 +30,7 @@ private:
     ip::udp::socket recv_sock;
     ip::udp::endpoint remote_endpoint;
     streambuf recv_buf;
-    Observer observer;
+    Observer &observer;
     bool is_receiving;
     void check_recv_prog_args(int argc, char **argv);
 };

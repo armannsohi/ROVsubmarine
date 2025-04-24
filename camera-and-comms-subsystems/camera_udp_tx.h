@@ -19,7 +19,7 @@ public:
     // Send socket function interface
     void setup_send_sock(int argc, char** argv, int& sock_fd, struct sockaddr_in &send_addr);
     void cleanup_send(int sock_fd);
-    void send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * buoy_addr);
+    void send_udp_msg(int sock_fd, char* msg, size_t n, struct sockaddr_in * buoy_addr);
     void send_udp_frame(void);
 
     // Receive socket function interface
