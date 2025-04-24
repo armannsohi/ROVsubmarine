@@ -88,6 +88,7 @@ int main(int argc, char *argv[])
         time_sleep(1);
 
         // printf("%d %d\n", g, width[g]);
+        }
     }
 
    printf("\ntidying up\n");
