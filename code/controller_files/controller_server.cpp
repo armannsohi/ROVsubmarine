@@ -11,7 +11,7 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "169.233.116.174"
+#define SERVER_IP "169.233.119.211"
 #define SERVER_PORT 1234
 #define BUFFER_SIZE 4096
 
