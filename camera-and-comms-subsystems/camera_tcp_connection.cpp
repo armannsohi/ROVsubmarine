@@ -1,0 +1,85 @@
+#include "camera_tcp_connection.h"
+
+#define MAX_BUF_SZ 65536
+
+Camera_TCP_Connection::Camera_TCP_Connection(ip::tcp::socket &socket, Observer &observer, int conn_id) : 
+tcp_socket(std::move(socket)), recv_buf(), send_buf(), send_mutex(), observer(observer), is_receiving(false), is_sending(false), id()
+{}
+
+void Camera_TCP_Connection::exec_recv(void){
+    is_receiving = true;
+    auto buf = recv_buf.prepare(MAX_BUF_SZ);
+    //auto ref = shared_from_this(); // Boost shared pointer management
+    tcp_socket.async_read_some(buf,[this](auto err, size_t num_bytes_read){
+        if(err){
+            std::cerr << "Error: Unable to receive message from TCP socket; " << err.message() << "\n";
+            return cleanup();
+        }
+
+        recv_buf.commit(num_bytes_read);
+
+        observer.on_recv(id,(char*)(recv_buf.data().data()),num_bytes_read);
+
+        recv_buf.consume(num_bytes_read);
+
+        this->exec_recv();
+    });
+}
+
+void Camera_TCP_Connection::exec_send(void){
+    is_sending = true;
+    //auto ref = shared_from_this();
+
+    tcp_socket.async_write_some(send_buf.data(),[this](boost::system::error_code err, size_t num_bytes_sent){
+
+        if(err){
+            std::cerr << "Error: Unable to send message to TCP socket; " << err.message() << "\n";
+            return cleanup();
+        }
+
+        auto guard = std::lock_guard<std::mutex>(send_mutex);
+        send_buf.consume(num_bytes_sent);
+
+        if(send_buf.size() == 0){
+            is_sending = false;
+            return;
+        }
+
+        exec_send();
+    });
+}
+
+// The two functions below are abstract and intended to be overwritten
+void Camera_TCP_Connection::Observer::on_recv(int conn_id, char* data, size_t n) {}
+void Camera_TCP_Connection::Observer::on_close_conn(int conn_id){}
+
+Camera_TCP_Connection* Camera_TCP_Connection::tcp_conn = nullptr;
+Camera_TCP_Connection* Camera_TCP_Connection::get_instance(ip::tcp::socket & socket, Observer & observer, int conn_id){
+    if(tcp_conn == nullptr) tcp_conn = new Camera_TCP_Connection(socket,observer,conn_id);
+    return tcp_conn;
+}
+
+void Camera_TCP_Connection::start_receiving(void){
+    if(!is_receiving) exec_recv();
+}
+
+void Camera_TCP_Connection::send_tcp_msg(const char *data, size_t n){
+    auto guard = std::lock_guard<std::mutex>(send_mutex);
+    auto send_buf_stream = std::ostream(&send_buf);
+    send_buf_stream.write(data,n);
+
+    if(!is_sending) exec_send();
+}
+
+void Camera_TCP_Connection::cleanup(void){
+    try {
+        tcp_socket.cancel(); //Cancel async operations if async
+        tcp_socket.close();
+    } catch (std::exception &e){
+        std::cerr << "Error: Unable to close TCP socket; " << e.what() << "\n";
+        return;
+    }
+
+    observer.on_close_conn(this->id);
+}
+

@@ -34,6 +34,9 @@ compile3: camera_udp_recv.cpp camera_udp_rx.cpp
 compile3_test: camrecv
 	./camrecv 1234
 
+compile_tcp_conn: 
+	g++ -c camera_tcp_connection.cpp -I/usr/include/boost
+
 clean:
 	rm *.o camera_send_main
 
