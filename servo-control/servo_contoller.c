@@ -38,6 +38,7 @@ int randint(int from, int to)
 
 // replace this with your actual input method
 // should be 2. One for side-to-side motion, other for up and down
+// one joystick for acceleration, other for movement
 int get_controller_value(); 
 
 // Map controller input [-1.0, 1.0] to [1000, 2000] µs pulse width
@@ -46,6 +47,7 @@ int map_input_to_pulse(float input)
     return (int)((input + 1.0) * 500.0 + 1000.0);
 }
 
+// takes 
 void stop(int signum)
 {
    run = 0;
@@ -53,11 +55,31 @@ void stop(int signum)
 
 int main(int argc, char *argv[])
 {
+   // init gpio library
+   if (gpioInitialise() < 0) return -1;
+
+   // waits can stop program any time using control C
+   gpioSetSignalFunc(SIGINT, stop);
+
+   // will change, currently you must manually choose gpio outputs. Once we figure out layout we can fix this
+   if (argc == 1) used[4] = 1;
+   else
+   {
+      for (i=1; i<argc; i++)
+      {
+         g = atoi(argv[i]);
+         if ((g>=0) && (g<NUM_GPIO)) used[g] = 1;
+      }
+   }
+
+   printf("Sending servos pulses to GPIO");
+
    while (run)
    {
     float input = get_controller_value(); // Replace with your real input method
     int pulse_width = map_input_to_pulse(input); // Convert to 1000-2000 range
 
+    // updates each servo depending on input
     for (g = 0; g < NUM_GPIO; g++)
     {
         if (used[g])

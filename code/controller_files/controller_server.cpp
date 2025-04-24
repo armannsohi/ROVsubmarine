@@ -11,8 +11,9 @@
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "XInput.lib")
 
-#define SERVER_IP "127.0.0.1"
+#define SERVER_IP "169.233.116.174"
 #define SERVER_PORT 1234
+#define BUFFER_SIZE 4096
 
 // Converts a DWORD value into a readable string for controller buttons
 std::string getButtonState(DWORD buttonState, DWORD buttonMask, const std::string &buttonName)
@@ -87,12 +88,13 @@ void udp_listener()
     addr.sin_addr.s_addr = INADDR_ANY;
 
     bind(sock, (sockaddr *)&addr, sizeof(addr));
-    char buffer[4096];
+    char buffer[BUFFER_SIZE];
     std::cout << "[Client A] Listening for UDP messages...\n";
 
     while (true)
     {
-        ssize_t bytes = recv(sock, buffer, 4096, 0);
+        memset(buffer, 0, BUFFER_SIZE);
+        ssize_t bytes = recvfrom(sock, buffer, BUFFER_SIZE, 0, NULL, NULL);
         if (bytes > 0)
         {
             std::cout << "[Client A] Received UDP: " << buffer << "\n";
@@ -144,15 +146,9 @@ int main()
     DWORD dwResult;
     std::string ID = "controller:1235";
     send(sock, ID.c_str(), ID.size(), 0);
-    char buffer[4096];
+    char buffer[BUFFER_SIZE];
     while (true)
     {
-        ssize_t bytes = recv(sock, buffer, 4096, 0);
-        if (bytes > 0)
-        {
-            std::cout << "[Client A] Received UDP: " << std::string(buffer, bytes) << "\n";
-        }
-
         XINPUT_STATE state;
         ZeroMemory(&state, sizeof(XINPUT_STATE));
         dwResult = XInputGetState(0, &state); // Controller 0

@@ -20,12 +20,12 @@ void handle_TCP_from_controller()
     char buffer[BUFFER_SIZE];
     while (true)
     {
+        memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_controller, buffer, BUFFER_SIZE-1, 0);
-        if (bytes <= 0)
-            break;
+        //std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
         if (tcp_sub != -1)
         {
-            std::cout << buffer << "\n";
+            //std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
             send(tcp_sub, buffer, bytes, 0);
         }
     }
@@ -38,9 +38,9 @@ void handle_TCP_from_sub()
     char buffer[BUFFER_SIZE];
     while (true)
     {
-        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE, 0);
-        if (bytes <= 0)
-            break;
+        memset(buffer, 0, BUFFER_SIZE);
+        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
+        if (bytes <= 0)break;
         if (udp_controller_ready)
         {
             sendto(udp_sock, buffer, bytes, 0,
@@ -62,7 +62,7 @@ int main()
 
     bind(server_fd, (sockaddr *)&server_addr, sizeof(server_addr));
     listen(server_fd, 2);
-    std::cout << "Hybrid relay server running on port " << SERVER_PORT << "...\n";
+    std::cout << "Buoy server running on port " << SERVER_PORT << "...\n";
 
     // UDP socket setup
     udp_sock = socket(AF_INET, SOCK_DGRAM, 0);
