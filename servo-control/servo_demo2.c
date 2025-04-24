@@ -76,21 +76,20 @@ int main(int argc, char *argv[])
 
     gpioSetPWMfrequency(g, 50);
 
-    for (g=0; g<NUM_GPIO; g++)
-    {
-        if (used[g])
+    while(run){
+        for (g=0; g<NUM_GPIO; g++)
         {
-        gpioServo(g, 1000);
-        time_sleep(2);
-        gpioServo(g, 2000);
-        time_sleep(2);
-        gpioServo(g, 1000);
-        time_sleep(1);
+            if (used[g])
+            {
+            gpioServo(g, 1000);
+            time_sleep(2);
+            gpioServo(g, 2000);
 
-        // printf("%d %d\n", g, width[g]);
+            // printf("%d %d\n", g, width[g]);
+            }
         }
-    }
 
+    }
    printf("\ntidying up\n");
 
    for (g=0; g<NUM_GPIO; g++)
