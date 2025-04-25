@@ -13,7 +13,7 @@
 #include<iostream>
 #include<algorithm>
 #include<vector>
-
+#include<thread> 
 #include "camera_udp_rx.h"
 
 #define DEVICE_ID 0
@@ -34,7 +34,7 @@ int main(int argc, char** argv){
         std::vector<bool> is_received_row_indeces = std::vector<bool>(480,false);
     
         void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
-
+            //std::thread temp_thread([this,data,n,endpoint]{
             // Override print information
             std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
             std::cout << endpoint.port() << "\n";
@@ -49,19 +49,13 @@ int main(int argc, char** argv){
             int16_t index_header = (uint8_t)(data[0]) | ((uint8_t)(data[1]) << 8); // recombine row index bytes 
             const uchar* row_byte_arr = (const uchar*)(header_len+data); // Skip to Mat part of data byte array (non row index part)
             memcpy(current_frame.ptr(index_header),row_byte_arr,row_len);
-            
-
-            // if(n_row==480){
-            //     cv::imshow("CDR",current_frame);
-            //     n_row = 0;
-            // }
-            // if(cv::waitKey(20)==ESC_KEYCODE) cv::destroyAllWindows();
 
             if (!is_received_row_indeces[index_header]) {
                 is_received_row_indeces[index_header] = true;
                 n_rows_received++;
             }
-    
+        //});
+        //temp_thread.detach();
             if (n_rows_received == current_frame.rows) {
                 cv::imshow("Cam Display Recv", current_frame);
                 if (cv::waitKey(20) == ESC_KEYCODE) cv::destroyAllWindows();
@@ -70,7 +64,9 @@ int main(int argc, char** argv){
                 std::fill(is_received_row_indeces.begin(), is_received_row_indeces.end(), false); 
                 n_rows_received = 0;
             }
-            std::cout << "rows received:" << current_frame.rows << std::endl;
+        //});
+            //temp_thread.detach();
+
         }
     } observer;
 
