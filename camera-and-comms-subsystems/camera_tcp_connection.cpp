@@ -10,7 +10,7 @@ void Camera_TCP_Connection::exec_recv(void){
     is_receiving = true;
     auto buf = recv_buf.prepare(MAX_BUF_SZ);
     //auto ref = shared_from_this(); // Boost shared pointer management
-    tcp_socket.async_read_some(buf,[this](auto err, size_t num_bytes_read){
+    tcp_socket.async_read_some(buf,[this](auto &err, size_t num_bytes_read){
         if(err){
             std::cerr << "Error: Unable to receive message from TCP socket; " << err.message() << "\n";
             return cleanup();
@@ -30,7 +30,7 @@ void Camera_TCP_Connection::exec_send(void){
     is_sending = true;
     //auto ref = shared_from_this();
 
-    tcp_socket.async_write_some(send_buf.data(),[this](boost::system::error_code err, size_t num_bytes_sent){
+    tcp_socket.async_write_some(send_buf.data(),[this](auto &err, size_t num_bytes_sent){
 
         if(err){
             std::cerr << "Error: Unable to send message to TCP socket; " << err.message() << "\n";
