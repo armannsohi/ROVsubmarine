@@ -5,7 +5,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <signal.h>
+
+// used to control servos
+// https://abyz.me.uk/rpi/pigpio/cif.html
 #include <pigpio.h>
+// gpioSetPWMfrequency(gpio, frequency);
+// set frequency to 50, gpio should be whatever pin servo is connected to
+
+// gpioServo(servo_num, bandwidth);
+// moves servo to degree based on bandwidth of squarewave
+
+// gpioInitialise()
+// gpioTerminate();
+// init and delete 
 
 #define NUM_GPIO 4
 
