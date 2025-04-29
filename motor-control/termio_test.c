@@ -2,18 +2,15 @@
 #include <termios.h>
 #include <unistd.h>
 
-int getch(void) {
+int getkey() {
     struct termios oldt, newt;
     int ch;
-    
-    tcgetattr(STDIN_FILENO, &oldt);           // Save current terminal settings
+    tcgetattr(STDIN_FILENO, &oldt);
     newt = oldt;
-    newt.c_lflag &= ~(ICANON | ECHO);          // Disable buffering and echo
-    tcsetattr(STDIN_FILENO, TCSANOW, &newt);   // Apply new settings
-    
-    ch = getchar();                           // Read one character
-    
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);   // Restore original settings
+    newt.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+    ch = getchar();
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
     return ch;
 }
 
@@ -21,7 +18,7 @@ int main() {
     printf("Press keys (press 'q' to quit):\n");
 
     while (1) {
-        int c = getch();  // Get one key immediately
+        int c = getkey();  // Get one key immediately
         printf("You pressed: '%c' (ASCII: %d)\n", c, c);
 
         if (c == 'q') {

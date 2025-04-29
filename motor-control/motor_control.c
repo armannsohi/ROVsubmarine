@@ -9,19 +9,23 @@
 #define MAX_PULSE 2000
 
 // Function to get key press without waiting for Enter
-int getkey() {
+int getch(void) {
     struct termios oldt, newt;
     int ch;
-    tcgetattr(STDIN_FILENO, &oldt);
+    
+    tcgetattr(STDIN_FILENO, &oldt);           // Save current terminal settings
     newt = oldt;
-    newt.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
-    ch = getchar();
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+    newt.c_lflag &= ~(ICANON | ECHO);          // Disable buffering and echo
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);   // Apply new settings
+    
+    ch = getchar();                           // Read one character
+    
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);   // Restore original settings
     return ch;
 }
 
 int main() {
+    // init gpio
     if (gpioInitialise() < 0) {
         printf("pigpio initialization failed\n");
         return 1;
