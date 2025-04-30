@@ -3,7 +3,7 @@
 #include <signal.h>
 
 #include <pigpio.h>
-
+#include "servo.h"
 /*
 # servo_demo.c
 # 2016-10-08
