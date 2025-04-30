@@ -37,7 +37,7 @@ int main() {
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-    gpioInitialise()
+    gpioInitialise();
     gpioSetSignalFunc(SIGINT, stop);
     // Read and display incoming data
     while (true) {
@@ -53,7 +53,7 @@ int main() {
         float input = std::stoi(msg.substr(14));
         std::cout << input << std::endl;
         int pulse_width = map_input_to_pulse(input);
-        gpioservo(4, pulse_width);
+        gpioServo(4, pulse_width);
 
         send(server_fd, "hi", 2, 0);
     }
