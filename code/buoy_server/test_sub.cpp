@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include "home/cse123rov/servo-control/servo.h"
+#include "home/devin/cse123rov/servo-control/servo.h"
 
 #define PORT 1234
 #define SERVER_IP "169.233.112.226"
