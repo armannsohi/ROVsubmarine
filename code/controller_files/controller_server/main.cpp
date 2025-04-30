@@ -5,6 +5,7 @@
 #include <QHostAddress>
 #include <QThread>
 #include <sstream>
+#include <string>
 #include<opencv2/opencv.hpp>
 #include<opencv2/videoio.hpp>
 #include<opencv2/highgui/highgui.hpp>
@@ -25,9 +26,12 @@ bool TCP_To_Buoy(QTcpSocket& socket){
 }
 
 void Send_To_Buoy(QTcpSocket& socket, std::stringstream& ss){
-    socket.write(ss.c_str(), static_cast<qint64>(ss.length()));
+    std::string temp = ss.str();
+    socket.write(temp.c_str(), static_cast<qint64>(temp.length()));
     socket.flush();
 }
+
+
 
 int main(int argc, char *argv[])
 {
@@ -39,11 +43,16 @@ int main(int argc, char *argv[])
     if(TCP_To_Buoy(socket) == false){
         return 1;
     }
+    std::string ID = "controller:1235";
+    socket.write(ID.c_str(), static_cast<qint64>(ID.length()));
+    socket.flush();
     while(true){
         SDL_PumpEvents();
         GetInput_Packed(gamepad, ss);
         Send_To_Buoy(socket, ss);
-        std::cout << ss.str() << std::endl;
+        ss.str("");
+        ss.clear();
+        //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }
     return 0;

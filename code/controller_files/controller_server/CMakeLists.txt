@@ -15,6 +15,7 @@ find_package(SDL3 REQUIRED)
 find_package(OpenCV REQUIRED)
 include_directories(C:/Users/arman/cse123/cse123rov/code/controller_files)
 include_directories(C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems)
+include_directories(C:/Users/arman/source/boost_1_88_0/boost_1_88_0)
 add_executable(controller_server main.cpp C:/Users/arman/cse123/cse123rov/code/controller_files/controller.cpp)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network)
@@ -26,6 +27,7 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE Qt6::Network
     PRIVATE SDL3::SDL3
     PRIVATE ${OpenCV_LIBS}
+    PRIVATE ${Boost_LIBRARIES}
 )
 install(TARGETS controller_server
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}

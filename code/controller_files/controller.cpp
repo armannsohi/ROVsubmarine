@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 #include <QThread>
 #include <sstream>
+#include <string>
 #include "controller.h"
 
 // Normalize thumbstick values (-32768 to 32767) into -0.5 to 0.5

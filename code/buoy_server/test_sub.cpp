@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include "home/cse123rov/servo-control/servo.h"
 
 #define PORT 1234
 #define SERVER_IP "169.233.112.226"
@@ -36,7 +37,8 @@ int main() {
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-
+    gpioInitialise()
+    gpioSetSignalFunc(SIGINT, stop);
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
@@ -44,9 +46,15 @@ int main() {
         if (bytesReceived <= 0) {
             std::cerr << "Connection closed or error occurred.\n";
         }
+        std::string msg(buffer);
+        //std::cout << "\n--- Controller State ---\n";
+        //std::cout << buffer << std::endl;
+        msg.rfind("Right Stick X:, 0");
+        float input = std::stoi(msg.substr(14));
+        std::cout << input << std::endl;
+        int pulse_width = map_input_to_pulse(input);
+        gpioservo(4, pulse_width);
 
-        std::cout << "\n--- Controller State ---\n";
-        std::cout << buffer << std::endl;
         send(server_fd, "hi", 2, 0);
     }
     close(server_fd);
