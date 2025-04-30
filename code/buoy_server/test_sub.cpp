@@ -6,7 +6,7 @@
 #include <arpa/inet.h>
 
 #define PORT 1234
-#define SERVER_IP "169.233.119.211"
+#define SERVER_IP "169.233.112.226"
 #define BUFFER_SIZE 4096
 
 int main() {

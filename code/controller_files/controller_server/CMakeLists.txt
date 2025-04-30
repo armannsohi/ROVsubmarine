@@ -7,12 +7,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(SDL3_DIR "C:/Users/arman/Downloads/SDL3-devel-3.2.10-mingw/SDL3-3.2.10/x86_64-w64-mingw32/lib/cmake/SDL3")
 set(OpenCV_DIR "C:/Users/arman/source/build/install")
 
+
 # Find SDL3
 find_package(SDL3 REQUIRED)
 
 # Find OpenCV
 find_package(OpenCV REQUIRED)
-add_executable(controller_server main.cpp)
+include_directories(C:/Users/arman/cse123/cse123rov/code/controller_files)
+include_directories(C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems)
+add_executable(controller_server main.cpp C:/Users/arman/cse123/cse123rov/code/controller_files/controller.cpp)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network)
 
