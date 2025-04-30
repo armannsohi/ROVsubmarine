@@ -49,7 +49,7 @@ int main() {
         std::string msg(buffer);
         //std::cout << "\n--- Controller State ---\n";
         //std::cout << buffer << std::endl;
-        msg.rfind("Right Stick X:, 0");
+        msg.rfind("Right Stick X:", 0);
         float input = std::stoi(msg.substr(14));
         std::cout << input << std::endl;
         int pulse_width = map_input_to_pulse(input);
