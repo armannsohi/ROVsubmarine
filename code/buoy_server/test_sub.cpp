@@ -39,7 +39,6 @@ int main() {
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
     gpioInitialise();
-    gpioSetSignalFunc(SIGINT, stop);
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
