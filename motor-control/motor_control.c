@@ -34,7 +34,10 @@ int main() {
     printf("pigpio initialized.\n");
     printf("Press UP to speed up, DOWN to slow down, 's' to stop, 'q' to quit.\n");
 
+    
     int pulsewidth = MIN_PULSE; // Start at minimum pulse
+
+    gpioSetPWMfrequency(ESC_GPIO, 10000);
     gpioServo(ESC_GPIO, pulsewidth);
 
     int running = 1;
