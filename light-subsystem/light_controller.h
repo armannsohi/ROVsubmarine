@@ -26,6 +26,7 @@ bool read_from_file(const char* path, char* buffer);
 void set_pwm_enable(bool is_enabled);
 void set_pwm_period(int period);
 void set_pwm_duty_cycle(int duty_cycle_duration);
+void set_pwm_duty_cycle_percent(float percent, int period);
 
 void export_pwm(void);
 char* get_pwm_path(void);
@@ -35,5 +36,7 @@ char* get_export_path(void);
 int get_pwm_duty_cycle(void);
 int get_pwm_period(void);
 int get_pwm_enabled(void);
+
+void cleanup(void);
 
 

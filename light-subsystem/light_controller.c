@@ -60,6 +60,17 @@ void set_pwm_duty_cycle(int duty_cycle_duration){
     write_to_file(pwm_path, duty_cycle_as_str);
 }
 
+void set_pwm_duty_cycle_percent(float percent, int period){
+    char* pwm_path = get_pwm_path();
+    snprintf(pwm_path,PATH_MAX,"/duty_cycle");
+
+    int duty_cycle_from_percent = (int)(percent * (float)period);
+    char* duty_cycle_as_str;
+    snprintf(duty_cycle_as_str,2+(size_t)log10(duty_cycle_from_percent),"%d",duty_cycle_from_percent);
+
+    write_to_file(pwm_path, duty_cycle_as_str);
+}
+
 void export_pwm(void){
     char* export_path = get_export_path();
     write_to_file(export_path,"0");
@@ -139,4 +150,9 @@ bool is_file_exist(const char* path){
     }
     fclose(file_ptr);
     return true;
+}
+
+void cleanup(void){
+    free(PWM_PATH);
+    free(EXPORT_PATH);
 }
