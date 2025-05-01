@@ -44,3 +44,5 @@ def main():
 
             if distance<=400 and distance>=5:
                print("distance:",distance,"cm")
+
+main()
