@@ -81,6 +81,7 @@ int main(int argc, char *argv[])
          if (used[g])
          {
             gpioServo(g, width[g]);
+ 
 
             // printf("%d %d\n", g, width[g]);
 
@@ -94,7 +95,7 @@ int main(int argc, char *argv[])
          }
       }
 
-      time_sleep(0.1);
+      time_sleep(0.5);
    }
 
    printf("\ntidying up\n");
