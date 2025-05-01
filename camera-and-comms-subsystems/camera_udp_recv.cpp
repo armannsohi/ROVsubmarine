@@ -18,7 +18,7 @@
 
 #define DEVICE_ID 0
 #define ESC_KEYCODE 27
-#define CAMERA_WINDOW_NAME "Camera Display"
+#define RECEIVER_CAMERA_WINDOW_NAME "Cam Display Recv"
 
 using namespace cv;
 using namespace boost::asio;
@@ -26,13 +26,15 @@ using namespace boost::asio;
 int main(int argc, char** argv){
     // TODO: Comments
     io_context recv_context;
+    cv::startWindowThread();
+    cv::namedWindow(RECEIVER_CAMERA_WINDOW_NAME);
     std::thread recv_thread([&recv_context](){ recv_context.run(); });
 
     struct CustomObserver : Camera_UDP_RX::Observer {
         cv::Mat current_frame = cv::Mat(480,640,CV_8UC3);
         int n_rows_received = 0;
         std::vector<bool> is_received_row_indeces = std::vector<bool>(480,false);
-    
+        
         void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
             //std::thread temp_thread([this,data,n,endpoint]{
             // Override print information
@@ -57,7 +59,7 @@ int main(int argc, char** argv){
         //});
         //temp_thread.detach();
             if (n_rows_received == current_frame.rows) {
-                cv::imshow("Cam Display Recv", current_frame);
+                cv::imshow(RECEIVER_CAMERA_WINDOW_NAME, current_frame);
                 if (cv::waitKey(20) == ESC_KEYCODE) cv::destroyAllWindows();
                 
                 // Reset tracker array and received row count for next frame

@@ -1,6 +1,8 @@
 #include<iostream>
 #include<cstdlib>
 
+#include "camera_tcp_tx.h"
+
 int main(int argc, char** argv){
     std::cout << "Initialize image TCP sender.\n";
 

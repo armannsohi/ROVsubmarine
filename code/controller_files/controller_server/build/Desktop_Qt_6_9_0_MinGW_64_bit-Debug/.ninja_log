@@ -1,0 +1,24 @@
+# ninja log v6
+22	4042	7676688489493486	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+11	1438	7676906899318954	build.ninja	a84e73cf31a14eba
+4044	4329	7676688529713560	controller_server.exe	309c9a450ef56497
+27	4795	7676907352637168	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+4796	5406	7676907400317107	controller_server.exe	309c9a450ef56497
+53	3671	7676908203199913	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3672	3913	7676908239379936	controller_server.exe	309c9a450ef56497
+21	3928	7676936135701889	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3930	4235	7676936174781899	controller_server.exe	309c9a450ef56497
+47	3868	7676938346545762	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3870	4163	7676938384775776	controller_server.exe	309c9a450ef56497
+53	3702	7676939150233728	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3703	3956	7676939186733839	controller_server.exe	309c9a450ef56497
+66	4445	7676939869905500	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+4447	4772	7676939913725514	controller_server.exe	309c9a450ef56497
+49	3803	7676940371450215	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3805	4116	7676940409000331	controller_server.exe	309c9a450ef56497
+23	3726	7676942330148687	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3727	4094	7676942367198773	controller_server.exe	309c9a450ef56497
+49	3784	7676942556327120	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3786	4061	7676942593687247	controller_server.exe	309c9a450ef56497
+49	3958	7676944997168170	CMakeFiles/controller_server.dir/main.cpp.obj	790b29e1f4bfab64
+3959	4200	7676945036258298	controller_server.exe	309c9a450ef56497
