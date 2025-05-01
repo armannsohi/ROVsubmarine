@@ -11,6 +11,12 @@ GPIO.setup(TRIG,GPIO.OUT)
 GPIO.setup(ECHO,GPIO.IN)
 
 GPIO.output(TRIG, False)
+
+def write_num(num):
+   with open("sensor.txt", "w") as file:
+      file.write(str(num))
+
+
 while True:
            GPIO.output(TRIG, True)
            time.sleep(0.00001)
