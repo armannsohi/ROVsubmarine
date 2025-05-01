@@ -3,10 +3,11 @@
 #include "limits.h"
 
 //Public functions 
-
+char* PWM_PATH = NULL;
+char* EXPORT_PATH = NULL;
 bool write_to_file(const char *path, const char *buffer){
 
-    FILE * file_ptr = fopen(path,"aw");
+    FILE * file_ptr = fopen(path,"rw");
 
     if(!is_file_exist(file_ptr)) return false;
 
@@ -16,8 +17,19 @@ bool write_to_file(const char *path, const char *buffer){
 }
 
 bool read_from_file(const char *path, char *buffer){
-    fread();
-    return false;
+    FILE * file_ptr = fopen(path,"r");
+    if(!is_file_exist(file_ptr)) return false;
+
+    char temp_buf[64];
+
+    if(!fgets(temp_buf,sizeof(temp_buf),file_ptr)){
+        fprintf(stderr,"Error: Unable to read from file; %s.\n",strerror(errno));
+        fclose(file_ptr);
+        return false;
+    };
+    buffer = temp_buf;
+    fclose(file_ptr);
+    return true;
 }
 
 void set_pwm_enable(bool is_enabled){
@@ -53,22 +65,55 @@ void export_pwm(void){
     write_to_file(export_path,"0");
 }
 
-// Private functions
 char* get_export_path(void){
-
+    if(EXPORT_PATH) return EXPORT_PATH;
     char* export_path = (char*) malloc(PATH_MAX);
-    path_join(export_path,sizeof(export_path),PATH,"/export");
+    path_join(export_path,sizeof(export_path),BASE_PATH,"/export");
     return export_path;
+}
+
+int get_pwm_duty_cycle(void){
+    char* pwm_path = get_pwm_path();
+    snprintf(pwm_path,PATH_MAX,"/duty_cycle");
+
+    char temp_buffer[64];
+    read_from_file(pwm_path,temp_buffer);
+    
+    return atoi(temp_buffer);
+}
+
+int get_pwm_period(void){
+    char* pwm_path = get_pwm_path();
+    snprintf(pwm_path,PATH_MAX,"/period");
+
+    char temp_buffer[64];
+    read_from_file(pwm_path,temp_buffer);
+
+    return atoi(temp_buffer);
+}
+
+int get_pwm_enabled(void){
+    char* pwm_path = get_pwm_path();
+    snprintf(pwm_path,PATH_MAX,"/enable");
+
+    char temp_buffer[64];
+    read_from_file(pwm_path,temp_buffer);
+
+    free(pwm_path);
+    return atoi(temp_buffer);
 }
 
 char* get_pwm_path(void){
 
-    char* pwm_path = (char*) malloc(PATH_MAX);
+    if(PWM_PATH) return PWM_PATH;
+    PWM_PATH = (char*)malloc(PATH_MAX);
     char temp[8];
     snprintf(temp,6,"pwm%d",PWM_CHANNEL); // Max len is 6 w/ null byte
-    path_join(pwm_path,sizeof(pwm_path),PATH,temp);
-    return pwm_path;
+    path_join(PWM_PATH,sizeof(PWM_PATH),BASE_PATH,temp);
+    return PWM_PATH;
 }
+
+// Private functions
 
 int path_join(char* dst, size_t n, const char* src1, const char src2){
 

@@ -11,7 +11,7 @@
 #define DEFAULT_PERIOD 100000 //ns
 #define DEFAULT_DUTY_CYCLE 0.5
 
-#define PATH "~/../../sys/class/pwm/pwmchip0"
+#define BASE_PATH "~/../../sys/class/pwm/pwmchip0"
 #define PWM_CHANNEL 0
 #define PATH_MAX 256 
 
@@ -28,5 +28,12 @@ void set_pwm_period(int period);
 void set_pwm_duty_cycle(int duty_cycle_duration);
 
 void export_pwm(void);
+char* get_pwm_path(void);
+char* get_export_path(void);
+
+// Getter functions for period, duty cycle, and enabled status
+int get_pwm_duty_cycle(void);
+int get_pwm_period(void);
+int get_pwm_enabled(void);
 
 

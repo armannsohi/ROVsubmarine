@@ -1,6 +1,3 @@
-#include<stdio.h>
-#include<stdlib.h>
-
 #include "light_controller.h"
 
 int main(int argc, char** argv){
@@ -9,6 +6,6 @@ int main(int argc, char** argv){
 	float duty_cycle = DEFAULT_DUTY_CYCLE;
 
 	
-	
+	printf("Completed enabling and setting PWM.\n");
 	return EXIT_SUCCESS;
 };
