@@ -29,19 +29,20 @@ def main():
             time.sleep(0.00001)
             GPIO.output(TRIG, False)
 
-            while GPIO.input(ECHO)==0:
+            while GPIO.input(ECHO) == 0:
                pulse_start = time.time()
                print(pulse_start)
-               print("fall")
+
+            print("fall")   
 
             while GPIO.input(ECHO)==1:
                pulse_end = time.time()
                print(str(pulse_end)  + "\n")
-               print("rise")
+               
                # dist = get_dist()
                # print(dist)
                # write_num( dist )
-
+            print("rise")
             pulse_duration = pulse_end - pulse_start
 
             distance = pulse_duration * 17150
