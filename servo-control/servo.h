@@ -34,7 +34,6 @@ extern int width[NUM_GPIO];
 extern int used[NUM_GPIO];
 
 // Function declarations
-int randint(int from, int to);
 int get_controller_value();  // Should be defined in a source file
 int map_input_to_pulse(float input);
 void stop(int signum);
