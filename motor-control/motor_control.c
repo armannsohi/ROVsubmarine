@@ -35,7 +35,7 @@ int main() {
     printf("Press UP to speed up, DOWN to slow down, 's' to stop, 'q' to quit.\n");
 
     int pulsewidth = MIN_PULSE; // Start at minimum pulse
-    gpioSetServoPulsewidth(ESC_GPIO, pulsewidth);
+    gpioServo(ESC_GPIO, pulsewidth);
 
     int running = 1;
     while (running) {
@@ -66,7 +66,7 @@ int main() {
     }
 
     // Cleanup
-    gpioSetServoPulsewidth(ESC_GPIO, 0); // Stop motor
+    gpioServo(ESC_GPIO, 0); // Stop motor
     gpioTerminate();
     printf("Exiting.\n");
 
