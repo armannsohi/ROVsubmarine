@@ -4,9 +4,10 @@
 #include <unistd.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include "/home/devin/cse123rov/servo-control/servo.h"
 
 #define PORT 1234
-#define SERVER_IP "169.233.116.174"
+#define SERVER_IP "169.233.112.226"
 #define BUFFER_SIZE 4096
 
 int main() {
@@ -36,7 +37,8 @@ int main() {
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-
+    gpioInitialise();
+    gpioSetSignalFunc(SIGINT, stop);
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
@@ -44,9 +46,26 @@ int main() {
         if (bytesReceived <= 0) {
             std::cerr << "Connection closed or error occurred.\n";
         }
+        std::string msg(buffer);
+        //std::cout << "\n--- Controller State ---\n";
+        //std::cout << buffer << std::endl;
+        std::size_t start = msg.find("Right Stick X:");
+        if (start != std::string::npos) {
+            // Step 2: Find the end (e.g., next comma or end of string)
+            std::size_t end = msg.find(',', start);
+            std::string result;
+            if (end != std::string::npos) {
+                result = msg.substr(start, end - start);
+            } else {
+                result = msg.substr(start);  // to end of string
+            }
+        
+            std::cout << "Extracted: " << result << std::endl;
+        }
+        std::cout << input << std::endl;
+        int pulse_width = map_input_to_pulse(input);
+        gpioServo(4, pulse_width);
 
-        std::cout << "\n--- Controller State ---\n";
-        std::cout << buffer << std::endl;
         send(server_fd, "hi", 2, 0);
     }
     close(server_fd);

@@ -106,11 +106,12 @@ void Camera_UDP_TX::cleanup_send(int sock_fd)
     }
 }
 
-void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, struct sockaddr_in * buoy_addr){
+void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, size_t n,struct sockaddr_in * buoy_addr){
     // Note: the variable address of buoy_addr is used 
 
     // Send the message and store the return value
-    int ret = sendto(sock_fd, msg, strlen(msg)+1,0,(struct sockaddr *)buoy_addr,sizeof(*buoy_addr));
+    //int ret = sendto(sock_fd, msg, strlen(msg)+1,0,(struct sockaddr *)buoy_addr,sizeof(*buoy_addr));
+    int ret = sendto(sock_fd, msg, n, 0, (struct sockaddr *)buoy_addr,sizeof(*buoy_addr));
     
     // Handle erroneous sends
     if(ret < 0){

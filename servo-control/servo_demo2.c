@@ -36,17 +36,6 @@ int randint(int from, int to)
    return (random() % (to - from + 1)) + from;
 }
 
-// replace this with your actual input method
-// should be 2. One for side-to-side motion, other for up and down
-int get_controller_value(); 
-
-// Map controller input [-1.0, 1.0] to [1000, 2000] µs pulse width
-int map_input_to_pulse(float input)
-{
-    return (int)((input + 1.0) * 500.0 + 1000.0);
-}
-
-// takes 
 void stop(int signum)
 {
    run = 0;
@@ -54,13 +43,12 @@ void stop(int signum)
 
 int main(int argc, char *argv[])
 {
-   // init gpio library
+   int i, g;
+
    if (gpioInitialise() < 0) return -1;
 
-   // waits can stop program any time using control C
    gpioSetSignalFunc(SIGINT, stop);
 
-   // will change, currently you must manually choose gpio outputs. Once we figure out layout we can fix this
    if (argc == 1) used[4] = 1;
    else
    {
@@ -73,23 +61,36 @@ int main(int argc, char *argv[])
 
    printf("Sending servos pulses to GPIO");
 
-   while (run)
+   for (g=0; g<NUM_GPIO; g++)
    {
-    float input = get_controller_value(); // Replace with your real input method
-    int pulse_width = map_input_to_pulse(input); // Convert to 1000-2000 range
-
-    // updates each servo depending on input
-    for (g = 0; g < NUM_GPIO; g++)
-    {
-        if (used[g])
-        {
-            gpioServo(g, pulse_width);
-        }
-    }
-
-    time_sleep(0.02); // 20 ms, standard servo refresh rate
+      if (used[g])
+      {
+         printf(" %d", g);
+         step[g] = randint(5, 25);
+         if ((step[g] % 2) == 0) step[g] = -step[g];
+         width[g] = randint(MIN_WIDTH, MAX_WIDTH);
+      }
    }
 
+   printf(", control C to stop.\n");
+
+    gpioSetPWMfrequency(4, 50);
+
+    while(run){
+        for (g=0; g<NUM_GPIO; g++)
+        {
+            if (used[g])
+            {
+            gpioServo(g, 1000);
+            time_sleep(1);
+            gpioServo(g, 2000);
+            time_sleep(1);
+
+            // printf("%d %d\n", g, width[g]);
+            }
+        }
+
+    }
    printf("\ntidying up\n");
 
    for (g=0; g<NUM_GPIO; g++)
