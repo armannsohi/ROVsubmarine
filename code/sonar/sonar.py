@@ -32,10 +32,12 @@ def main():
             while GPIO.input(ECHO)==0:
                pulse_start = time.time()
                print(pulse_start)
+               print("fall")
 
             while GPIO.input(ECHO)==1:
                pulse_end = time.time()
                print(str(pulse_end)  + "\n")
+               print("rise")
                # dist = get_dist()
                # print(dist)
                # write_num( dist )
