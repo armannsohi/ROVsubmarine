@@ -18,9 +18,3 @@ int map_input_to_pulse(float input)
 {
     return (int)((input + 1.0) * 500.0 + 1000.0);
 }
-
-// takes 
-void stop(int signum)
-{
-   run = 0;
-}

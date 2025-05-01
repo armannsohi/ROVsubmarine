@@ -25,8 +25,6 @@
 #define MIN_WIDTH 1000
 #define MAX_WIDTH 2000
 
-// Global run flag
-extern int run;
 
 // Servo control arrays
 extern int step[NUM_GPIO];
