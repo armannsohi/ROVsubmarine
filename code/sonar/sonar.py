@@ -34,7 +34,7 @@ def main():
 
             while GPIO.input(ECHO)==1:
                pulse_end = time.time()
-               get_dist()
+               write_num(get_dist())
 
             pulse_duration = pulse_end - pulse_start
 
