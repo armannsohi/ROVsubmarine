@@ -13,6 +13,7 @@
 #include<iostream>
 #include<algorithm>
 #include<vector>
+#include<array>
 #include<thread> 
 #include "camera_udp_rx.h"
 
@@ -33,7 +34,7 @@ int main(int argc, char** argv){
     struct CustomObserver : Camera_UDP_RX::Observer {
         cv::Mat current_frame = cv::Mat(480,640,CV_8UC3);
         int n_rows_received = 0;
-        std::vector<bool> is_received_row_indeces = std::vector<bool>(480,false);
+        std::array<bool,480> is_received_row_indeces = {{false}};
         
         void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
             //std::thread temp_thread([this,data,n,endpoint]{
