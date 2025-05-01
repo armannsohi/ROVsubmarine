@@ -3,7 +3,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-#define ESC_GPIO 18   // Change this to the GPIO you connected signal wire to
+#define ESC_GPIO 4   // Change this to the GPIO you connected signal wire to
 #define STEP 50       // Amount to increase/decrease pulsewidth per key press
 #define MIN_PULSE 1000
 #define MAX_PULSE 2000
@@ -34,31 +34,34 @@ int main() {
     printf("pigpio initialized.\n");
     printf("Press UP to speed up, DOWN to slow down, 's' to stop, 'q' to quit.\n");
 
+    
     int pulsewidth = MIN_PULSE; // Start at minimum pulse
-    gpioSetServoPulsewidth(ESC_GPIO, pulsewidth);
+
+    gpioSetPWMfrequency(ESC_GPIO, 10000);
+    gpioServo(ESC_GPIO, pulsewidth);
 
     int running = 1;
     while (running) {
-        int key = getkey();
+        int key = getch();
 
         if (key == 'q') { // Quit
             running = 0;
         } else if (key == 's') { // Stop motor
             pulsewidth = MIN_PULSE;
-            gpioSetServoPulsewidth(ESC_GPIO, pulsewidth);
+            gpioServo(ESC_GPIO, pulsewidth);
             printf("Motor stopped.\n");
         } else if (key == 27) { // Special keys (arrow keys)
-            if (getkey() == 91) { // [
-                key = getkey();
+            if (getch() == 91) { // [
+                key = getch();
                 if (key == 65) { // UP arrow
                     pulsewidth += STEP;
                     if (pulsewidth > MAX_PULSE) pulsewidth = MAX_PULSE;
-                    gpioSetServoPulsewidth(ESC_GPIO, pulsewidth);
+                    gpioServo(ESC_GPIO, pulsewidth);
                     printf("Increasing speed: %d us\n", pulsewidth);
                 } else if (key == 66) { // DOWN arrow
                     pulsewidth -= STEP;
                     if (pulsewidth < MIN_PULSE) pulsewidth = MIN_PULSE;
-                    gpioSetServoPulsewidth(ESC_GPIO, pulsewidth);
+                    gpioServo(ESC_GPIO, pulsewidth);
                     printf("Decreasing speed: %d us\n", pulsewidth);
                 }
             }
@@ -66,7 +69,7 @@ int main() {
     }
 
     // Cleanup
-    gpioSetServoPulsewidth(ESC_GPIO, 0); // Stop motor
+    gpioServo(ESC_GPIO, 0); // Stop motor
     gpioTerminate();
     printf("Exiting.\n");
 
