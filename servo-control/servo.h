@@ -1,6 +1,6 @@
 // servo_controller.h
-#ifndef SERVO_CONTROLLER_H
-#define SERVO_CONTROLLER_H
+#ifndef SERVO_H
+#define SERVO_H
 
 #include <stdio.h>
 #include <stdlib.h>
