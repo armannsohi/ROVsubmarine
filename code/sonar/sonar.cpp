@@ -18,6 +18,7 @@ volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
 int TRIG = 18;
 int ECHO = 16;
+int pi = 0;
 
 void INTER_HANDLE(){
     // echo pin high or low, record time, 
@@ -31,7 +32,7 @@ void INTER_HANDLE(){
 }
 
 char PING_Init(void) {
-    gpioInitialize();
+    pi = gpioInitialize();
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
     gpioSetMode(ECHO, PI_INPUT);
 
@@ -47,12 +48,12 @@ void loop(){
             case TRIGGER:
                 // 10 µs
                 
-                // setting GPIO pin 5 high
-                HAL_GPIO_WritePin(GPIOB,GPIO_PIN_8,1);
+                // setting GPIO pin ECHO high
+                gpioWrite(pi, ECHO, 1)
                 // waiting 10 µs, sets an interupt for the clock to trigger
                 // after 10 µs
-                __HAL_TIM_SET_COUNTER(&htim3,0);
-                __HAL_TIM_SET_AUTORELOAD(&htim3,10);
+                this_thread::sleep_for(chrono::milliseconds(10));
+                
                 
 
 
@@ -63,9 +64,8 @@ void loop(){
                 break;
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
-                HAL_GPIO_WritePin(GPIOB,GPIO_PIN_8,0);
-                __HAL_TIM_SET_COUNTER(&htim3,0);
-                __HAL_TIM_SET_AUTORELOAD(&htim3,60000);
+                gpioWrite(pi, ECHO, 0)
+                this_thread::sleep_for(chrono::milliseconds(60000));
                 state = TRIGGER;
 
                 break;
