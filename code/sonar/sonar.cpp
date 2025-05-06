@@ -101,6 +101,9 @@ unsigned int get_tof(void){
 }
 
 int main(){
+    
     sonar_init();
 
 }
+
+main();
