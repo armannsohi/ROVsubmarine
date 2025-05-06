@@ -34,7 +34,7 @@ extern int used[NUM_GPIO];
 // Function declarations
 int get_controller_value();  // Should be defined in a source file
 int servo_input_to_pulse(float input);
-int motor_input_to_pulse(float input)
+int motor_input_to_pulse(float input);
 void stop(int signum);
 
 #endif // SERVO_CONTROLLER_H
