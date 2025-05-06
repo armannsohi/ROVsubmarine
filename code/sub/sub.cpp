@@ -93,7 +93,7 @@ int main() {
         gpioServo(DOWN_SERVO, X_pulse_width);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
         */
-        gpioServo(LEFT_SERVO, Y_pulse_width);
+        //gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
 
         send(server_fd, "hi", 2, 0);
