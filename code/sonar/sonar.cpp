@@ -17,11 +17,12 @@ volatile unsigned int time = 0;
 volatile int state = TRIGGER;
 volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
-#DEFINE TRIG = 18;
-#DEFINE ECHO = 16;
-extern int pi;
+#DEFINE TRIG 18
+#DEFINE ECHO 16
+extern int pi
 
 void INTER_HANDLE(){
+    /*
     // echo pin high or low, record time, 
     if( gpioRead( ECHO ) ){
         start_echo = chrono::system_clock::now();
@@ -30,10 +31,19 @@ void INTER_HANDLE(){
         stop_echo = chrono::system_clock::now();
         time = stop_echo - start_echo;
     }
+    */
+    if(pgioREAD(ECHO)){
+        //Returns the current system tick.
+        //Tick is the number of microseconds since system boot.
+        start_echo = gpioTick();
+    }
+    else{
+        stop_echo = gpioTick();
+    }
 }
 
 int sonar_init(void) {
-    pi = gpioInitialize()
+    pi = gpioInitialize();
     if( pi < 0){
         printf("gpio aint initin");
     }
