@@ -90,7 +90,7 @@ int main() {
 
         int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
         int Y_pulse_width = servo_input_to_pulse(Y_input * -1.0f);
-        int P_pulse_width = motor_input_to_pulse(P_input * 1.0f);
+        int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
         /*
         gpioServo(TOP_SERVO, X_pulse_width);
         gpioServo(DOWN_SERVO, X_pulse_width);
