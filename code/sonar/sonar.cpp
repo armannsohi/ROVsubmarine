@@ -70,6 +70,32 @@ int sonar_init(void) {
     return 0;
 }
 
+
+/**
+ * @function    PING_GetDistance(void)
+ * @brief       Returns the calculated distance in mm using the sensor model determined
+ *              experimentally. 
+ *              No I/O should be done in this function
+ * @return      distance in mm
+ */
+unsigned int get_dist(void){
+    // returns the calibrated distance using the regressed data curve.
+    // be sure to calibrate!
+    distance = tim * 1 +  0;
+    unsigned int dist = (unsigned int) distance;
+    return dist;
+}
+
+/**
+ * @function    PING_GettimofFlight(void)
+ * @brief       Returns the raw microsecond duration of the echo from the sensor.
+ *              NO I/O should be done in this function.
+ * @return      tim of flight in uSec
+ */
+unsigned int get_tof(void){
+    return tim;
+}
+
  
 // TIM3 ISR
 // changed pgioWrite() arguments
@@ -104,31 +130,6 @@ void pulse(){
     }
 }
 
-
-/**
- * @function    PING_GetDistance(void)
- * @brief       Returns the calculated distance in mm using the sensor model determined
- *              experimentally. 
- *              No I/O should be done in this function
- * @return      distance in mm
- */
-unsigned int get_dist(void){
-    // returns the calibrated distance using the regressed data curve.
-    // be sure to calibrate!
-    distance = tim * 1 +  0;
-    unsigned int dist = (unsigned int) distance;
-    return dist;
-}
-
-/**
- * @function    PING_GettimofFlight(void)
- * @brief       Returns the raw microsecond duration of the echo from the sensor.
- *              NO I/O should be done in this function.
- * @return      tim of flight in uSec
- */
-unsigned int get_tof(void){
-    return tim;
-}
 
 int main(){
     if(sonar_init() != 0){
