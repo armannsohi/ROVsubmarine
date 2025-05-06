@@ -5,8 +5,8 @@
 
 #define ESC_GPIO 4   // Change this to the GPIO you connected signal wire to
 #define STEP 50       // Amount to increase/decrease pulsewidth per key press
-#define MIN_PULSE 1000
-#define MAX_PULSE 2000
+#define MIN_PULSE 1100 // motor off, motor starts at 1100 us
+#define MAX_PULSE 2000 // max 
 
 // Function to get key press without waiting for Enter
 int getch(void) {

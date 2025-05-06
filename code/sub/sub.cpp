@@ -11,6 +11,35 @@
 #define SERVER_IP "169.233.112.226"
 #define BUFFER_SIZE 4096
 
+#define TOP_SERVO 
+#define DOWN_SERVO
+#define RIGHT_SERVO
+#define LEFT_SERVO 
+
+std::optional<float> extractFloatValue(const std::string& msg, const std::string& key) {
+    std::istringstream stream(msg);
+    std::string line;
+
+    while (std::getline(stream, line)) {
+        if (line.rfind(key, 0) == 0) {  // line starts with key
+            std::size_t colon_pos = line.find(':');
+            if (colon_pos != std::string::npos) {
+                std::string value_str = line.substr(colon_pos + 1);
+                try {
+                    float value = std::stof(value_str);
+                    return value;
+                } catch (const std::exception& e) {
+                    std::cerr << "Failed to parse float from '" << key << "': " << e.what() << std::endl;
+                    return std::nullopt;
+                }
+            }
+        }
+    }
+
+    std::cerr << "Key not found: " << key << std::endl;
+    return std::nullopt;
+}
+
 int main() {
     int server_fd;
     sockaddr_in address;
@@ -48,26 +77,14 @@ int main() {
             std::cerr << "Connection closed or error occurred.\n";
         }
         std::string msg(buffer);
-        std::istringstream stream(msg);
-        std::string line;
-        while (std::getline(stream, line)) {
-            if (line.rfind("Right Stick X:", 0) == 0) {
-                std::size_t colon_pos = line.find(':');
-                if (colon_pos != std::string::npos) {
-                    std::string value_str = line.substr(colon_pos + 1);
-                    try {
-                        input = std::stof(value_str);
-                        std::cout << "Right Stick X value: " << input << std::endl;
-                    } catch (const std::exception& e) {
-                        std::cerr << "Failed to parse float: " << e.what() << std::endl;
-                    }
-                }
-                break;  // Exit loop after finding the line
-            }
-        }
-        std::cout << input << std::endl;
-        int pulse_width = map_input_to_pulse(input * -1.0f);
-        gpioServo(4, pulse_width);
+        float X_input = extractFloatValue(msg, "Right Stick X value:");
+        float Y_input = extractFloatValue(msg, "Right Stick Y value:");
+        int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
+        int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
+        gpioServo(TOP_SERVO, X_pulse_width);
+        gpioServo(DOWN_SERVO, X_pulse_width);
+        gpioServo(RIGHT_SERVO, Y_pulse_width);
+        gpioServo(LEFT_SERVO, Y_pulse_width);
 
         send(server_fd, "hi", 2, 0);
     }
