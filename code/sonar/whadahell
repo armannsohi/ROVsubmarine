@@ -1,0 +1,20 @@
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::~thread()':
+sonar.cpp:(.text._ZNSt6threadD2Ev[_ZNSt6threadD5Ev]+0x24): undefined reference to `std::terminate()'
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::thread<void (&)(), , void>(void (&)())':
+sonar.cpp:(.text._ZNSt6threadC2IRFvvEJEvEEOT_DpOT0_[_ZNSt6threadC5IRFvvEJEvEEOT_DpOT0_]+0x3c): undefined reference to `operator new(unsigned long)'
+/usr/bin/ld: sonar.cpp:(.text._ZNSt6threadC2IRFvvEJEvEEOT_DpOT0_[_ZNSt6threadC5IRFvvEJEvEEOT_DpOT0_]+0x7c): undefined reference to `std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)())'
+/usr/bin/ld: sonar.cpp:(.text._ZNSt6threadC2IRFvvEJEvEEOT_DpOT0_[_ZNSt6threadC5IRFvvEJEvEEOT_DpOT0_]+0xd4): undefined reference to `operator delete(void*, unsigned long)'
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::_State::_State()':
+sonar.cpp:(.text._ZNSt6thread6_StateC2Ev[_ZNSt6thread6_StateC5Ev]+0x8): undefined reference to `vtable for std::thread::_State'
+/usr/bin/ld: sonar.cpp:(.text._ZNSt6thread6_StateC2Ev[_ZNSt6thread6_StateC5Ev]+0xc): undefined reference to `vtable for std::thread::_State'
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_State_impl<void (&)()>(void (&)())':
+sonar.cpp:(.text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEC2IJRS3_EEEDpOT_[_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEC5IJRS3_EEEDpOT_]+0x54): undefined reference to `std::thread::_State::~_State()'
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::~_State_impl()':
+sonar.cpp:(.text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED2Ev[_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED5Ev]+0x20): undefined reference to `std::thread::_State::~_State()'
+/usr/bin/ld: /tmp/ccMBq5Xh.o: in function `std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::~_State_impl()':
+sonar.cpp:(.text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED0Ev[_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED5Ev]+0x1c): undefined reference to `operator delete(void*, unsigned long)'
+/usr/bin/ld: /tmp/ccMBq5Xh.o:(.data.rel.ro._ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEE[_ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEE]+0x0): undefined reference to `vtable for __cxxabiv1::__si_class_type_info'
+/usr/bin/ld: /tmp/ccMBq5Xh.o:(.data.rel.ro._ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEE[_ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEEE]+0x10): undefined reference to `typeinfo for std::thread::_State'
+/usr/bin/ld: /tmp/ccMBq5Xh.o:(.data.rel.local.DW.ref.__gxx_personality_v0[DW.ref.__gxx_personality_v0]+0x0): undefined reference to `__gxx_personality_v0'
+collect2: error: ld returned 1 exit status
+
