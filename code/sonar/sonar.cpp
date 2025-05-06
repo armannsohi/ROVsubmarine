@@ -39,6 +39,7 @@ void INTER_HANDLE(void){
     }
     else{
         stop_echo = gpioTick();
+        tim = stop_echo - start_echo;
     }
 }
 
