@@ -16,7 +16,7 @@
 #define DOWN_SERVO
 #define RIGHT_SERVO
 #define LEFT_SERVO 
-#define MOTOR
+#define MOTOR 4
 
 // Parses a float value from a line in the format: "Key:Value"
 // Returns `defaultValue` if parsing fails or the key isn't found
@@ -87,7 +87,7 @@ int main() {
 
         int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
         int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
-        int P_pulse_width = map_input_to_pulse(P_input * 1.0f)
+        int P_pulse_width = map_input_to_pulse(P_input * 1.0f);
         /*
         gpioServo(TOP_SERVO, X_pulse_width);
         gpioServo(DOWN_SERVO, X_pulse_width);
