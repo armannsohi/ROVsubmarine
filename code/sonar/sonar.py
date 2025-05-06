@@ -4,7 +4,7 @@ import time
 
 GPIO.setmode(GPIO.BOARD)
 
-TRIG = 16
+TRIG = 4
 ECHO = 18
 
 pulse_end = 0
@@ -28,6 +28,7 @@ def main():
             GPIO.output(TRIG, True)
             time.sleep(0.00001)
             GPIO.output(TRIG, False)
+            print("im hereh fuyck ")
 
             # while GPIO.input(ECHO) == 0:
             #    pulse_start = time.time()
@@ -43,13 +44,13 @@ def main():
             #    # print(dist)
             #    # write_num( dist )
             # print("rise")
-            pulse_duration = pulse_end - pulse_start
+#            pulse_duration = pulse_end - pulse_start
 
-            distance = pulse_duration * 17150
+ #           distance = pulse_duration * 17150
 
-            distance = round(distance+1.15, 2)
+  #          distance = round(distance+1.15, 2)
 
-            if distance<=400 and distance>=5:
-               print("distance:",distance,"cm")
+   #         if distance<=400 and distance>=5:
+    #           print("distance:",distance,"cm")
 
 main()

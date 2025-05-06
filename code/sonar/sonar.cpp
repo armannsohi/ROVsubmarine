@@ -3,7 +3,6 @@
  ******************************************************************************/
 #include <stdint.h>
 #include "pigpio.h"
-#include "sonar.h"
 #include  <time.h>
 #include <chrono>
 #include <iostream>
@@ -97,7 +96,7 @@ void pulse(){
                 gpioWrite(TRIG, 0)
                 this_thread::sleep_for(chrono::milliseconds(60000));
                 state = TRIGGER;
-
+		printf((String)get_tof);
                 //break;
         }
     }
