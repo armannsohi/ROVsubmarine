@@ -17,9 +17,8 @@ volatile unsigned int time = 0;
 volatile int state = TRIGGER;
 volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
-int TRIG = 18;
-int ECHO = 16;
-int pi = 0;
+#DEFINE TRIG = 18;
+#DEFINE ECHO = 16;
 
 void INTER_HANDLE(){
     // echo pin high or low, record time, 
@@ -33,11 +32,13 @@ void INTER_HANDLE(){
 }
 
 int sonar_init(void) {
-    pi = gpioInitialize();
+    if(gpioInitialize() < 0){
+        printf("gpio aint initin");
+    }
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
     gpioSetMode(ECHO, PI_INPUT);
 
-    pulse()
+    pulse();
 }
 
  
@@ -51,7 +52,7 @@ void pulse(){
                 // 10 µs
                 
                 // setting GPIO pin ECHO high
-                gpioWrite(pi, ECHO, 1)
+                gpioWrite(pi, ECHO, 1);
                 // waiting 10 µs, sets an interupt for the clock to trigger
                 // after 10 µs
                 this_thread::sleep_for(chrono::milliseconds(10));
@@ -101,7 +102,7 @@ unsigned int get_tof(void){
 }
 
 int main(){
-    
+
     sonar_init();
 
 }
