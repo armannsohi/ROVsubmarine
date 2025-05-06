@@ -15,6 +15,7 @@
 #define DOWN_SERVO
 #define RIGHT_SERVO
 #define LEFT_SERVO 
+#define MOTOR
 
 std::optional<float> extractFloatValue(const std::string& msg, const std::string& key) {
     std::istringstream stream(msg);
@@ -79,12 +80,15 @@ int main() {
         std::string msg(buffer);
         float X_input = extractFloatValue(msg, "Right Stick X value:");
         float Y_input = extractFloatValue(msg, "Right Stick Y value:");
+        float P_input = extractFloatValue(msg, "Left Stick Y value: ")
         int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
         int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
+        int P_pulse_width = map_input_to_pulse(P_input * 1.0f)
         gpioServo(TOP_SERVO, X_pulse_width);
         gpioServo(DOWN_SERVO, X_pulse_width);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
         gpioServo(LEFT_SERVO, Y_pulse_width);
+        gpioServo(MOTOR, P_pulse_width);
 
         send(server_fd, "hi", 2, 0);
     }
