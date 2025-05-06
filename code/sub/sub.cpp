@@ -2,6 +2,7 @@
 #include <string>
 #include <cstring>
 #include <unistd.h>
+#include <optional>
 #include <netinet/in.h>
 #include <sstream>
 #include <arpa/inet.h>
