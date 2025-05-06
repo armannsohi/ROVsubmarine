@@ -14,7 +14,13 @@ int get_controller_value(){
 } 
 
 // Map controller input [-1.0, 1.0] to [1000, 2000] µs pulse width
-int map_input_to_pulse(float input)
+int servo_input_to_pulse(float input)
 {
     return (int)((input + 1.0) * 500.0 + 1000.0);
+}
+
+// Map Controller input [1.0] to [1100, 2000] us pulse width
+int motor_input_to_pulse(float input)
+{
+    return (int)(input * 900.0 + 1100.0);
 }

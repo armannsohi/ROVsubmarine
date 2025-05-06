@@ -2,21 +2,25 @@
 #include <string>
 #include <cstring>
 #include <unistd.h>
+#include <optional>
 #include <netinet/in.h>
 #include <sstream>
 #include <arpa/inet.h>
 #include "/home/devin/cse123rov/servo-control/servo.h"
 
 #define PORT 1234
-#define SERVER_IP "169.233.112.226"
+#define SERVER_IP "169.233.115.87"
 #define BUFFER_SIZE 4096
 
-#define TOP_SERVO 
+#define TOP_SERVO 21
 #define DOWN_SERVO
 #define RIGHT_SERVO
 #define LEFT_SERVO 
+#define MOTOR 4
 
-std::optional<float> extractFloatValue(const std::string& msg, const std::string& key) {
+// Parses a float value from a line in the format: "Key:Value"
+// Returns `defaultValue` if parsing fails or the key isn't found
+float extractFloatValue(const std::string& msg, const std::string& key, float defaultValue = 0.0f) {
     std::istringstream stream(msg);
     std::string line;
 
@@ -26,19 +30,19 @@ std::optional<float> extractFloatValue(const std::string& msg, const std::string
             if (colon_pos != std::string::npos) {
                 std::string value_str = line.substr(colon_pos + 1);
                 try {
-                    float value = std::stof(value_str);
-                    return value;
+                    return std::stof(value_str);
                 } catch (const std::exception& e) {
                     std::cerr << "Failed to parse float from '" << key << "': " << e.what() << std::endl;
-                    return std::nullopt;
+                    return defaultValue;
                 }
             }
         }
     }
 
     std::cerr << "Key not found: " << key << std::endl;
-    return std::nullopt;
+    return defaultValue;
 }
+
 
 int main() {
     int server_fd;
@@ -67,7 +71,10 @@ int main() {
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-    gpioInitialise();
+    if(gpioInitialise()< 0){
+        std::cout << "Failed to initialize" << std::endl;
+        return 1;
+    }
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
@@ -77,14 +84,21 @@ int main() {
             std::cerr << "Connection closed or error occurred.\n";
         }
         std::string msg(buffer);
-        float X_input = extractFloatValue(msg, "Right Stick X value:");
-        float Y_input = extractFloatValue(msg, "Right Stick Y value:");
-        int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
-        int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
+        float X_input = extractFloatValue(msg, "Right Stick X:");
+        float Y_input = extractFloatValue(msg, "Right Stick Y:");
+        float P_input = extractFloatValue(msg, "Left Stick Y:");
+
+        int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
+        int Y_pulse_width = servo_input_to_pulse(Y_input * -1.0f);
+        int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
+
         gpioServo(TOP_SERVO, X_pulse_width);
+        /*
         gpioServo(DOWN_SERVO, X_pulse_width);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
-        gpioServo(LEFT_SERVO, Y_pulse_width);
+        */
+        //gpioServo(LEFT_SERVO, Y_pulse_width);
+        gpioServo(MOTOR, P_pulse_width);
 
         send(server_fd, "hi", 2, 0);
     }
