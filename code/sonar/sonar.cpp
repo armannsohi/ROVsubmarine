@@ -8,6 +8,8 @@
 #include <chrono>
 #include <iostream>
 
+#include <thread>
+
 enum{
     TRIGGER = 0,
     WAIT = 1
@@ -47,23 +49,29 @@ int sonar_init(void) {
     // must be terminated before program exit
     if( gpioInitialize() < 0){
         printf("gpio aint initin");
+        return 1;
     }
     /*
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE());
     gpioSetMode(ECHO, PI_INPUT);
     */
 
+    gpioSetMode(ECHO, PI_INPUT);
+    gpioSetMode(TRIG, PI_OUTPUT);
+
     // function input must be pointer to function INTER_HANDLE
     // added timeout(in milisecs) 
     gpioSetISRFunc(TRIG, EITHER_EDGE, 0, INTER_HANDLE);
-    gpioSetMode(ECHO, PI_INPUT);
 
-    
-    pulse();
+    // might not need this
+    // pulse();
+
+    return 0;
 }
 
  
 // TIM3 ISR
+// changed pgioWrite() arguments
 void pulse(){
 
     while(true){
@@ -76,23 +84,21 @@ void pulse(){
                 gpioWrite(TRIG, 1);
                 // waiting 10 µs, sets an interupt for the clock to trigger
                 // after 10 µs
-                this_thread::sleep_for(chrono::milliseconds(10));
+                //this_thread::sleep_for(chrono::milliseconds(10));
+                gpioDelay(10);
                 
-                
-
-
                 // sets GPIO pin 5 to 0
                 
                 state = WAIT;
 
-                break;
+                //break;
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
                 gpioWrite(TRIG, 0)
                 this_thread::sleep_for(chrono::milliseconds(60000));
                 state = TRIGGER;
 
-                break;
+                //break;
         }
     }
 }
@@ -107,7 +113,8 @@ void pulse(){
  */
 unsigned int get_dist(void){
     // returns the calibrated distance using the regressed data curve.
-    float distance = time * 1 +  0;
+    // be sure to calibrate!
+    distance = time * 1 +  0;
     unsigned int dist = (unsigned int) distance;
     return dist;
 }
@@ -123,9 +130,26 @@ unsigned int get_tof(void){
 }
 
 int main(){
+    if(sonar_init() != 0){
+        return 1;
+    }
 
-    sonar_init();
+    // thread for pulse
+    std::thread pulse_thread(pulse);
 
+    // Example: print distance every second
+    for (int i = 0; i < 10; ++i) {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        printf("Time of flight: %u µs\n", get_tof());
+        printf("Distance: %u mm\n\n", get_dist());
+    }
+
+    // stop gpio lib
+    gpioTerminate();
+
+    // exit
+    return 0;
 }
 
-main();
+// dont need this
+//main();
