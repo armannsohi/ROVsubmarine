@@ -3,6 +3,7 @@
  ******************************************************************************/
 #include <stdint.h>
 #include "pigpio.h"
+#include "sonar.h"
 #include  <time.h>
 #include <chrono>
 #include <iostream>
@@ -31,16 +32,17 @@ void INTER_HANDLE(){
     }
 }
 
-char PING_Init(void) {
+char sonar_init(void) {
     pi = gpioInitialize();
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
     gpioSetMode(ECHO, PI_INPUT);
 
+    loop()
 }
 
  
 // TIM3 ISR
-void loop(){
+void pulse(){
 
     while(true){
         // state machine of your design
@@ -81,7 +83,7 @@ void loop(){
  *              No I/O should be done in this function
  * @return      distance in mm
  */
-unsigned int PING_GetDistance(void){
+unsigned int get_dist(void){
     // returns the calibrated distance using the regressed data curve.
     float distance = time * 1 +  0;
     unsigned int dist = (unsigned int) distance;
@@ -94,6 +96,6 @@ unsigned int PING_GetDistance(void){
  *              NO I/O should be done in this function.
  * @return      time of flight in uSec
  */
-unsigned int PING_GetTimeofFlight(void){
+unsigned int get_tof(void){
     return time;
 }
