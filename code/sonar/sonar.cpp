@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "pigpio.h"
 #include  <time.h>
+#include <chrono>
+#include <iostream>
 
 enum{
     TRIGGER = 0,
@@ -19,21 +21,27 @@ int ECHO = 16;
 
 void INTER_HANDLE(){
     // echo pin high or low, record time, 
+    if( gpioRead( ECHO ) ){
+        start_echo = chrono::system_clock::now();
+    }
+    else{
+        stop_echo = chrono::system_clock::now();
+        time = stop_echo - start_echo;
+    }
 }
 
 char PING_Init(void) {
     gpioInitialize();
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
-    gpioSetMode(ECHO, PI_INPUT)
+    gpioSetMode(ECHO, PI_INPUT);
 
 }
 
  
 // TIM3 ISR
-void TIM3_IRQHandler(void) {
-    if (__HAL_TIM_GET_IT_SOURCE(&htim3, TIM_IT_UPDATE) != RESET) {
-        __HAL_TIM_CLEAR_IT(&htim3, TIM_IT_UPDATE); // clear interrupt flag
+void loop(){
 
+    while(true){
         // state machine of your design
         switch(state){
             case TRIGGER:
@@ -64,6 +72,7 @@ void TIM3_IRQHandler(void) {
         }
     }
 }
+
 
 /**
  * @function    PING_GetDistance(void)
