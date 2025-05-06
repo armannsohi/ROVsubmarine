@@ -117,7 +117,6 @@ void pulse(){
                 // sets GPIO pin 5 to 0
                 
                 state = WAIT;
-                printf("trigger\n");
 
                 //break;
             case WAIT:
@@ -136,22 +135,23 @@ int main(){
     if(sonar_init() != 0){
         return 1;
     }
+    pulse();
 
-    // thread for pulse
-    std::thread pulse_thread(pulse);
+    // // thread for pulse
+    // std::thread pulse_thread(pulse);
 
-    // Example: print distance every second
-    for (int i = 0; i < 10; ++i) {
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-        printf("tim of flight: %u µs\n", get_tof());
-        printf("Distance: %u mm\n\n", get_dist());
-    }
+    // // Example: print distance every second
+    // for (int i = 0; i < 10; ++i) {
+    //     std::this_thread::sleep_for(std::chrono::seconds(1));
+    //     printf("tim of flight: %u µs\n", get_tof());
+    //     printf("Distance: %u mm\n\n", get_dist());
+    // }
 
-    // stop gpio lib
-    gpioTerminate();
+    // // stop gpio lib
+    // gpioTerminate();
 
-    // exit
-    return 0;
+    // // exit
+    // return 0;
 }
 
 // dont need this
