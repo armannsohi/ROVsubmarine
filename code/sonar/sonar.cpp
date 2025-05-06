@@ -23,7 +23,7 @@ volatile uint32_t start_echo;
 #define ECHO 16
 
 
-void INTER_HANDLE(void){
+void INTER_HANDLE(int gpio, int level, uint32_t tick){
     /*
     // echo pin high or low, record tim, 
     if( gpioRead( ECHO ) ){
