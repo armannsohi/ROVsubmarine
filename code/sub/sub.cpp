@@ -71,7 +71,10 @@ int main() {
     }
     std::string ID = "submarine";
     send(server_fd, ID.c_str(), ID.size(), 0);
-    gpioInitialise();
+    if(gpioInitialise()< 0){
+        std::cout << "Failed to initialize" << std::endl;
+        return 1;
+    }
     // Read and display incoming data
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
