@@ -3,7 +3,7 @@
  ******************************************************************************/
 #include <stdint.h>
 #include "pigpio.h"
-#include  <time.h>
+#include  <tim.h>
 #include <chrono>
 #include <iostream>
 
@@ -14,7 +14,7 @@ enum{
     WAIT = 1
 };
 volatile float distance = 0;
-volatile unsigned int time = 0;
+volatile unsigned int tim = 0;
 volatile int state = TRIGGER;
 volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
@@ -24,13 +24,13 @@ extern int pi
 
 void INTER_HANDLE(){
     /*
-    // echo pin high or low, record time, 
+    // echo pin high or low, record tim, 
     if( gpioRead( ECHO ) ){
         start_echo = chrono::system_clock::now();
     }
     else{
         stop_echo = chrono::system_clock::now();
-        time = stop_echo - start_echo;
+        tim = stop_echo - start_echo;
     }
     */
     if(pgioREAD(ECHO)){
@@ -59,7 +59,7 @@ int sonar_init(void) {
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
-    // added timeout(in milisecs) 
+    // added timout(in milisecs) 
     gpioSetISRFunc(TRIG, EITHER_EDGE, 0, INTER_HANDLE);
 
     // might not need this
@@ -113,19 +113,19 @@ void pulse(){
 unsigned int get_dist(void){
     // returns the calibrated distance using the regressed data curve.
     // be sure to calibrate!
-    distance = time * 1 +  0;
+    distance = tim * 1 +  0;
     unsigned int dist = (unsigned int) distance;
     return dist;
 }
 
 /**
- * @function    PING_GetTimeofFlight(void)
+ * @function    PING_GettimofFlight(void)
  * @brief       Returns the raw microsecond duration of the echo from the sensor.
  *              NO I/O should be done in this function.
- * @return      time of flight in uSec
+ * @return      tim of flight in uSec
  */
 unsigned int get_tof(void){
-    return time;
+    return tim;
 }
 
 int main(){
@@ -139,7 +139,7 @@ int main(){
     // Example: print distance every second
     for (int i = 0; i < 10; ++i) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
-        printf("Time of flight: %u µs\n", get_tof());
+        printf("tim of flight: %u µs\n", get_tof());
         printf("Distance: %u mm\n\n", get_dist());
     }
 
