@@ -43,13 +43,22 @@ void INTER_HANDLE(){
 }
 
 int sonar_init(void) {
-    pi = gpioInitialize();
-    if( pi < 0){
+    // init gpio (prolly don't gotta do this because we do in the main control loop)
+    // must be terminated before program exit
+    if( gpioInitialize() < 0){
         printf("gpio aint initin");
     }
-    gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
+    /*
+    gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE());
+    gpioSetMode(ECHO, PI_INPUT);
+    */
+
+    // function input must be pointer to function INTER_HANDLE
+    // added timeout(in milisecs) 
+    gpioSetISRFunc(TRIG, EITHER_EDGE, 0, INTER_HANDLE);
     gpioSetMode(ECHO, PI_INPUT);
 
+    
     pulse();
 }
 
