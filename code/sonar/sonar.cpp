@@ -32,12 +32,12 @@ void INTER_HANDLE(){
     }
 }
 
-char sonar_init(void) {
+int sonar_init(void) {
     pi = gpioInitialize();
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
     gpioSetMode(ECHO, PI_INPUT);
 
-    loop()
+    pulse()
 }
 
  
@@ -98,4 +98,9 @@ unsigned int get_dist(void){
  */
 unsigned int get_tof(void){
     return time;
+}
+
+int main(){
+    sonar_init();
+
 }
