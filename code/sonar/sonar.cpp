@@ -58,12 +58,12 @@ int sonar_init(void) {
     gpioSetMode(ECHO, PI_INPUT);
     */
 
-    gpioSetMode(ECHO, PI_INPUT);
+    // gpioSetMode(ECHO, PI_INPUT);
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    gpioSetISRFunc(TRIG, EITHER_EDGE, 0, INTER_HANDLE);
+    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
 
     // might not need this
     // pulse();
