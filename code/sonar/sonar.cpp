@@ -123,7 +123,7 @@ void pulse(){
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
                 gpioWrite(TRIG, 0);
-                std::this_thread::sleep_for(std::chrono::milliseconds(6000));
+                std::this_thread::sleep_for(std::chrono::milliseconds(60));
                 state = TRIGGER;
 		        printf("%d",get_tof());
                 break;
