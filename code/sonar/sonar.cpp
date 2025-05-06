@@ -117,6 +117,7 @@ void pulse(){
                 // sets GPIO pin 5 to 0
                 
                 state = WAIT;
+                printf("trigger\n");
 
                 //break;
             case WAIT:
