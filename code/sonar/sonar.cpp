@@ -73,7 +73,7 @@ void pulse(){
                 // 10 µs
                 
                 // setting GPIO pin ECHO high
-                gpioWrite(pi, ECHO, 1);
+                gpioWrite(TRIG, 1);
                 // waiting 10 µs, sets an interupt for the clock to trigger
                 // after 10 µs
                 this_thread::sleep_for(chrono::milliseconds(10));
@@ -88,7 +88,7 @@ void pulse(){
                 break;
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
-                gpioWrite(pi, ECHO, 0)
+                gpioWrite(TRIG, 0)
                 this_thread::sleep_for(chrono::milliseconds(60000));
                 state = TRIGGER;
 
