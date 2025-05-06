@@ -34,6 +34,7 @@ void INTER_HANDLE(int gpio, int level, uint32_t tick){
         tim = stop_echo - start_echo;
     }
     */
+   printf("interrupt");
     if(gpioRead(ECHO)){
         //Returns the current system tick.
         //Tick is the number of microseconds since system boot.
@@ -57,12 +58,12 @@ int sonar_init(void) {
     gpioSetMode(ECHO, PI_INPUT);
     */
 
-    gpioSetMode(ECHO, PI_INPUT);
+    // gpioSetMode(ECHO, PI_INPUT);
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    gpioSetISRFunc(TRIG, EITHER_EDGE, 0, INTER_HANDLE);
+    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
 
     // might not need this
     // pulse();

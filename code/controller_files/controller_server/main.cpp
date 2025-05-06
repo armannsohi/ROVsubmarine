@@ -13,7 +13,7 @@
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
-#define SERVER_IP   "169.233.115.87"  // <--- CHANGE THIS to your Pi's IP!
+#define SERVER_IP   "169.233.124.5"  // <--- CHANGE THIS to your Pi's IP!
 #define SERVER_PORT 1234
 
 bool TCP_To_Buoy(QTcpSocket& socket){
