@@ -6,6 +6,7 @@
 #include <chrono>
 #include <iostream>
 
+
 #include <thread>
 
 enum{
@@ -19,7 +20,7 @@ volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
 #define TRIG 18
 #define ECHO 16
-extern int pi
+
 
 void INTER_HANDLE(void){
     /*
@@ -93,10 +94,10 @@ void pulse(){
                 //break;
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
-                gpioWrite(TRIG, 0)
+                gpioWrite(TRIG, 0);
                 this_thread::sleep_for(chrono::milliseconds(60000));
                 state = TRIGGER;
-		printf((String)get_tof);
+		        printf("%d",get_tof());
                 //break;
         }
     }
