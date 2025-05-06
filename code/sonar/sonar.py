@@ -10,14 +10,14 @@ ECHO = 18
 pulse_end = 0
 pulse_start = 0
 
-def write_num(num):
-   with open("sensor.txt", "w") as file:
-      file.write(str(num))
+# def write_num(num):
+#    with open("sensor.txt", "w") as file:
+#       file.write(str(num))
 
-def get_dist():
-    dt = pulse_start - pulse_end
-    dist = 1 * dt + 0
-    return dist
+# def get_dist():
+#     dt = pulse_start - pulse_end
+#     dist = 1 * dt + 0
+#     return dist
 
 def main():
    GPIO.setup(TRIG,GPIO.OUT)
