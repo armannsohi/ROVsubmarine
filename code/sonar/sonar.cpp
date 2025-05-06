@@ -19,6 +19,7 @@ volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
 #DEFINE TRIG = 18;
 #DEFINE ECHO = 16;
+extern int pi;
 
 void INTER_HANDLE(){
     // echo pin high or low, record time, 
@@ -32,7 +33,8 @@ void INTER_HANDLE(){
 }
 
 int sonar_init(void) {
-    if(gpioInitialize() < 0){
+    pi = gpioInitialize()
+    if( pi < 0){
         printf("gpio aint initin");
     }
     gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
