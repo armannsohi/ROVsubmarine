@@ -8,7 +8,7 @@
 #include "/home/devin/cse123rov/servo-control/servo.h"
 
 #define PORT 1234
-#define SERVER_IP "169.233.112.226"
+#define SERVER_IP "169.233.115.87"
 #define BUFFER_SIZE 4096
 
 #define TOP_SERVO 
