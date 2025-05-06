@@ -18,8 +18,8 @@ volatile unsigned int time = 0;
 volatile int state = TRIGGER;
 volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
-#DEFINE TRIG 18
-#DEFINE ECHO 16
+#define TRIG 18
+#define ECHO 16
 extern int pi
 
 void INTER_HANDLE(){
