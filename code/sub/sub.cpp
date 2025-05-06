@@ -85,9 +85,9 @@ int main() {
         float Y_input = extractFloatValue(msg, "Right Stick Y value:");
         float P_input = extractFloatValue(msg, "Left Stick Y value:");
 
-        int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
-        int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
-        int P_pulse_width = map_input_to_pulse(P_input * 1.0f);
+        int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
+        int Y_pulse_width = servo_input_to_pulse(Y_input * -1.0f);
+        int P_pulse_width = motor_input_to_pulse(P_input * 1.0f);
         /*
         gpioServo(TOP_SERVO, X_pulse_width);
         gpioServo(DOWN_SERVO, X_pulse_width);
