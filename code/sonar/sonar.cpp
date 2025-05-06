@@ -34,6 +34,7 @@ void INTER_HANDLE(int gpio, int level, uint32_t tick){
         tim = stop_echo - start_echo;
     }
     */
+   printf("interrupt");
     if(gpioRead(ECHO)){
         //Returns the current system tick.
         //Tick is the number of microseconds since system boot.
