@@ -1,6 +1,7 @@
+#include "sonar.cpp"
+#include <iostream>
 
-
-int pulse();
-int get_tof();
-int get_dist();
-int interrupt();
+void pulse();
+unsigned int get_tof();
+unsigned int get_dist();
+void INTER_HANDLE();
