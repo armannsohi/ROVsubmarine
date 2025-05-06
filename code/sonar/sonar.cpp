@@ -22,7 +22,7 @@ volatile uint32_t start_echo;
 #define ECHO 16
 extern int pi
 
-void INTER_HANDLE(){
+void INTER_HANDLE(void){
     /*
     // echo pin high or low, record tim, 
     if( gpioRead( ECHO ) ){
@@ -46,7 +46,7 @@ void INTER_HANDLE(){
 int sonar_init(void) {
     // init gpio (prolly don't gotta do this because we do in the main control loop)
     // must be terminated before program exit
-    if( gpioInitialize() < 0){
+    if( gpioInitialise() < 0){
         printf("gpio aint initin");
         return 1;
     }
