@@ -18,7 +18,9 @@
 #define LEFT_SERVO 
 #define MOTOR
 
-std::optional<float> extractFloatValue(const std::string& msg, const std::string& key) {
+// Parses a float value from a line in the format: "Key:Value"
+// Returns `defaultValue` if parsing fails or the key isn't found
+float extractFloatValue(const std::string& msg, const std::string& key, float defaultValue = 0.0f) {
     std::istringstream stream(msg);
     std::string line;
 
@@ -28,19 +30,19 @@ std::optional<float> extractFloatValue(const std::string& msg, const std::string
             if (colon_pos != std::string::npos) {
                 std::string value_str = line.substr(colon_pos + 1);
                 try {
-                    float value = std::stof(value_str);
-                    return value;
+                    return std::stof(value_str);
                 } catch (const std::exception& e) {
                     std::cerr << "Failed to parse float from '" << key << "': " << e.what() << std::endl;
-                    return std::nullopt;
+                    return defaultValue;
                 }
             }
         }
     }
 
     std::cerr << "Key not found: " << key << std::endl;
-    return std::nullopt;
+    return defaultValue;
 }
+
 
 int main() {
     int server_fd;
