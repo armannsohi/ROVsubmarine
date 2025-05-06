@@ -83,7 +83,7 @@ int main() {
         std::string msg(buffer);
         float X_input = extractFloatValue(msg, "Right Stick X value:");
         float Y_input = extractFloatValue(msg, "Right Stick Y value:");
-        float P_input = extractFloatValue(msg, "Left Stick Y value:")
+        float P_input = extractFloatValue(msg, "Left Stick Y value:");
 
         int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
         int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
