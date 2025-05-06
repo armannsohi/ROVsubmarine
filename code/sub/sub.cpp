@@ -1,0 +1,93 @@
+#include <iostream>
+#include <string>
+#include <cstring>
+#include <unistd.h>
+#include <netinet/in.h>
+#include <sstream>
+#include <arpa/inet.h>
+#include "/home/devin/cse123rov/servo-control/servo.h"
+
+#define PORT 1234
+#define SERVER_IP "169.233.112.226"
+#define BUFFER_SIZE 4096
+
+#define TOP_SERVO 
+#define DOWN_SERVO
+#define RIGHT_SERVO
+#define LEFT_SERVO 
+
+std::optional<float> extractFloatValue(const std::string& msg, const std::string& key) {
+    std::istringstream stream(msg);
+    std::string line;
+
+    while (std::getline(stream, line)) {
+        if (line.rfind(key, 0) == 0) {  // line starts with key
+            std::size_t colon_pos = line.find(':');
+            if (colon_pos != std::string::npos) {
+                std::string value_str = line.substr(colon_pos + 1);
+                try {
+                    float value = std::stof(value_str);
+                    return value;
+                } catch (const std::exception& e) {
+                    std::cerr << "Failed to parse float from '" << key << "': " << e.what() << std::endl;
+                    return std::nullopt;
+                }
+            }
+        }
+    }
+
+    std::cerr << "Key not found: " << key << std::endl;
+    return std::nullopt;
+}
+
+int main() {
+    int server_fd;
+    sockaddr_in address;
+    socklen_t addrlen = sizeof(address);
+    char buffer[BUFFER_SIZE];
+
+    // Create socket
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd == -1) {
+        std::cerr << "Socket creation failed.\n";
+        return 1;
+    }
+
+    // Bind to port
+    address.sin_family = AF_INET;
+    address.sin_port = htons(PORT);
+    inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
+
+
+    if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
+    {
+        std::cerr << "Failed to connect to server.\n";
+        close(server_fd);
+        return 1;
+    }
+    std::string ID = "submarine";
+    send(server_fd, ID.c_str(), ID.size(), 0);
+    gpioInitialise();
+    // Read and display incoming data
+    while (true) {
+        memset(buffer, 0, BUFFER_SIZE);
+        float input = 0.0f;
+        ssize_t bytesReceived = recv(server_fd, buffer, BUFFER_SIZE - 1, 0);
+        if (bytesReceived <= 0) {
+            std::cerr << "Connection closed or error occurred.\n";
+        }
+        std::string msg(buffer);
+        float X_input = extractFloatValue(msg, "Right Stick X value:");
+        float Y_input = extractFloatValue(msg, "Right Stick Y value:");
+        int X_pulse_width = map_input_to_pulse(X_input * -1.0f);
+        int Y_pulse_width = map_input_to_pulse(Y_input * -1.0f);
+        gpioServo(TOP_SERVO, X_pulse_width);
+        gpioServo(DOWN_SERVO, X_pulse_width);
+        gpioServo(RIGHT_SERVO, Y_pulse_width);
+        gpioServo(LEFT_SERVO, Y_pulse_width);
+
+        send(server_fd, "hi", 2, 0);
+    }
+    close(server_fd);
+    return 0;
+}
