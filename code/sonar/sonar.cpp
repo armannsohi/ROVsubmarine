@@ -3,7 +3,7 @@
  ******************************************************************************/
 #include <stdint.h>
 #include "pigpio.h"
-#include <chrono>
+#include <chrono.h>
 #include "time.h"
 #include <iostream>
 
