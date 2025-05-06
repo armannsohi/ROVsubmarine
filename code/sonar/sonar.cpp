@@ -2,7 +2,8 @@
  * INCLUDES                                                                    *
  ******************************************************************************/
 #include <stdint.h>
-#include <pigpio.h>
+#include "pigpio.h"
+#include  <time.h>
 
 enum{
     TRIGGER = 0,
@@ -13,56 +14,18 @@ volatile unsigned int time = 0;
 volatile int state = TRIGGER;
 volatile uint32_t stop_echo;
 volatile uint32_t start_echo;
+int TRIG = 18;
+int ECHO = 16;
 
+void INTER_HANDLE(){
+    // echo pin high or low, record time, 
+}
 
 char PING_Init(void) {
-    // init other libraries
-    BOARD_Init();
-    TIMER_Init();
+    gpioInitialize();
+    gpioSetISRFunc(TRIG, EITHER_EDGE, INTER_HANDLE() );
+    gpioSetMode(ECHO, PI_INPUT)
 
-    // this block initializes the GPIO output pin (PB8, PWM_5 on shield)
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-    GPIO_InitStruct.Pin = GPIO_PIN_8;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    // this block inits the timer generated interrupt
-    TIM_ClockConfigTypeDef sClockSourceConfig = {0};
-    TIM_MasterConfigTypeDef sMasterConfig = {0};
-    htim3.Instance = TIM3;
-    htim3.Init.Prescaler = 83; // divide by 1 prescaler (84-1) = 1 Mhz tick
-    htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-    htim3.Init.Period = 0xFFFF; // MUST CHANGE. number of clock cycles between interrupts
-    htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-    htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-    if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
-    {
-        return ERROR;
-    }
-    sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
-    if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
-    {
-        return ERROR;
-    }
-    sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
-    sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-    if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
-    {
-        return ERROR;
-    }
-    HAL_TIM_Base_Start_IT(&htim3); // start interrupt
-
-    // this block inits the external pin-generted interrupt on any change of pin PB5 (ENC_B)
-    GPIO_InitStruct.Pin = GPIO_PIN_5;
-    GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-    HAL_NVIC_SetPriority(EXTI9_5_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
-
-    return SUCCESS;
 }
 
  
@@ -111,7 +74,7 @@ void TIM3_IRQHandler(void) {
  */
 unsigned int PING_GetDistance(void){
     // returns the calibrated distance using the regressed data curve.
-    float distance = time * .0154 +  0.7186;
+    float distance = time * 1 +  0;
     unsigned int dist = (unsigned int) distance;
     return dist;
 }
