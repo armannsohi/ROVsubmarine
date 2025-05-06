@@ -81,9 +81,9 @@ int main() {
             std::cerr << "Connection closed or error occurred.\n";
         }
         std::string msg(buffer);
-        float X_input = extractFloatValue(msg, "Right Stick X value:");
-        float Y_input = extractFloatValue(msg, "Right Stick Y value:");
-        float P_input = extractFloatValue(msg, "Left Stick Y value:");
+        float X_input = extractFloatValue(msg, "Right Stick X:");
+        float Y_input = extractFloatValue(msg, "Right Stick Y:");
+        float P_input = extractFloatValue(msg, "Left Stick Y:");
 
         int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
         int Y_pulse_width = servo_input_to_pulse(Y_input * -1.0f);
