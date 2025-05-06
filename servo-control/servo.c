@@ -22,5 +22,5 @@ int servo_input_to_pulse(float input)
 // Map Controller input [-1.0, 1.0] to [1100, 2000] us pulse width
 int motor_input_to_pulse(float input)
 {
-    return (int)((input + 1.0) * 500.0 + 1100.0);
+    return (int)((input) * 50.0 + 1100.0);
 }
