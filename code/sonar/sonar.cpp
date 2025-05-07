@@ -23,7 +23,8 @@ volatile uint32_t start_echo;
 #define ECHO 16
 
 
-void INTER_HANDLE(int gpio, int level, uint32_t tick){
+// void INTER_HANDLE(int gpio, int level, uint32_t tick){
+void _callback(int gpio, int level, uint32_t tick){
     /*
     // echo pin high or low, record tim, 
     if( gpioRead( ECHO ) ){
@@ -63,7 +64,8 @@ int sonar_init(void) {
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
+    // gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
+    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, _callback);
 
     // might not need this
     // pulse();
