@@ -131,7 +131,7 @@ void pulse(){
                 gpioWrite(TRIG, 0);
                 std::this_thread::sleep_for(std::chrono::milliseconds(60));
                 state = TRIGGER;
-		        printf("%d",get_tof());
+		        printf("%d \n",get_tof());
                 break;
         }
     }
