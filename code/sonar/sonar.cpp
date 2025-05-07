@@ -40,11 +40,13 @@ void INTER_HANDLE(int gpio, int level, uint32_t tick){
         //Tick is the number of microseconds since system boot.
         start_echo = gpioTick();
         printf("up");
+        return;
     }
     else{
         stop_echo = gpioTick();
         tim = stop_echo - start_echo;
         printf("down");
+        return;
     }
 }
 
