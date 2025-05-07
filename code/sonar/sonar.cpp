@@ -23,8 +23,7 @@ volatile uint32_t start_echo;
 #define ECHO 16
 
 
-// void INTER_HANDLE(int gpio, int level, uint32_t tick){
-void _callback(int gpio, int level, uint32_t tick){
+void INTER_HANDLE(int gpio, int level, uint32_t tick){
     /*
     // echo pin high or low, record tim, 
     if( gpioRead( ECHO ) ){
@@ -35,7 +34,7 @@ void _callback(int gpio, int level, uint32_t tick){
         tim = stop_echo - start_echo;
     }
     */
-   printf("interrupt");
+   printf("i")
     if(gpioRead(ECHO)){
         //Returns the current system tick.
         //Tick is the number of microseconds since system boot.
@@ -59,13 +58,12 @@ int sonar_init(void) {
     gpioSetMode(ECHO, PI_INPUT);
     */
 
-    // gpioSetMode(ECHO, PI_INPUT);
+    gpioSetMode(ECHO, PI_INPUT);
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    // gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
-    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, _callback);
+    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
 
     // might not need this
     // pulse();
