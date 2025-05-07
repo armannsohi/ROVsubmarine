@@ -65,7 +65,8 @@ int sonar_init(void) {
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    gpioSetISRFunc(ECHO, EITHER_EDGE, 0, INTER_HANDLE);
+    // gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
+    gpioSetISRFunc(ECHO, EITHER_EDGE, 600, INTER_HANDLE);
 
     // might not need this
     // pulse();
@@ -120,7 +121,7 @@ void pulse(){
                 // sets GPIO pin 5 to 0
                 
                 state = WAIT;
-                printf("whadahelyl\n");
+                // printf("whadahelyl\n");
 
                 break;
             case WAIT:
