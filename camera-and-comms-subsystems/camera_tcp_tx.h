@@ -2,7 +2,7 @@
 #include "camera_tcp_connection.h"
 
 using namespace boost::asio;
-class Camera_TCP_TX : private Camera_TCP_Connection::Observer { 
+class Camera_TCP_TX : Camera_TCP_Connection::Observer { 
 public:
     //Override observer
     struct Observer {
@@ -18,11 +18,11 @@ public:
     void send_tcp_msg(const char* data, size_t n);
 
 private:
-    void on_recv(int conn_id, const char* data, size_t n) override;
+    void on_recv(int conn_id, char* data, size_t n) override;
     void on_close_conn(int conn_id) override;
 
     Camera_TCP_Connection * tcp_connection;
-    Observer& observer;
-    io_context& context; 
+    Observer &observer;
+    io_context &context; 
 };
 

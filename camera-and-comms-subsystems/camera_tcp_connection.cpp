@@ -2,7 +2,7 @@
 
 #define MAX_BUF_SZ 65536
 
-Camera_TCP_Connection::Camera_TCP_Connection(ip::tcp::socket &socket, Observer &observer, int conn_id) : 
+Camera_TCP_Connection::Camera_TCP_Connection(ip::tcp::socket &&socket, Observer &observer, int conn_id) : 
 tcp_socket(std::move(socket)), recv_buf(), send_buf(), send_mutex(), observer(observer), is_receiving(false), is_sending(false), id()
 {}
 
@@ -54,8 +54,11 @@ void Camera_TCP_Connection::Observer::on_recv(int conn_id, char* data, size_t n)
 void Camera_TCP_Connection::Observer::on_close_conn(int conn_id){}
 
 Camera_TCP_Connection* Camera_TCP_Connection::tcp_conn = nullptr;
-Camera_TCP_Connection* Camera_TCP_Connection::get_instance(ip::tcp::socket & socket, Observer & observer, int conn_id){
-    if(tcp_conn == nullptr) tcp_conn = new Camera_TCP_Connection(socket,observer,conn_id);
+Camera_TCP_Connection* Camera_TCP_Connection::get_instance(ip::tcp::socket && socket, Observer & observer, int conn_id){
+    if(tcp_conn == nullptr) tcp_conn = new Camera_TCP_Connection(std::move(socket),observer,conn_id);
+    return tcp_conn;
+}
+Camera_TCP_Connection* Camera_TCP_Connection::get_instance(void){
     return tcp_conn;
 }
 
