@@ -129,14 +129,17 @@ void pulse(){
             case WAIT:
                 // 60 ms for interupt, sets pin 5 to zero to stop trigger
                 //     if(){
+                gpioWrite(TRIG, 0);
 
                 while(!gpioRead(ECHO)){
                     start_echo = gpioTick();
+                    printf("gpio ECHO = 0");
                 }
 
                 while(gpioRead(ECHO)){
                     stop_echo = gpioTick();
                     tim = stop_echo - start_echo;
+                    printf("gpio ECHO = 1");
                 }
                 std::this_thread::sleep_for(std::chrono::milliseconds(60));
                 state = TRIGGER;
