@@ -1,3 +1,4 @@
+#pragma once
 #include<iostream>
 #include<boost/asio.hpp>
 
@@ -12,14 +13,15 @@ class Camera_TCP_Connection {
 
         Camera_TCP_Connection(const Camera_TCP_Connection &inst) = delete;
 
-        static Camera_TCP_Connection* get_instance(ip::tcp::socket &socket, Observer &observer,int conn_id=0);
+        static Camera_TCP_Connection* get_instance(ip::tcp::socket &&socket, Observer &observer,int conn_id=0);
+        static Camera_TCP_Connection* get_instance(void);
 
         void start_receiving(void);
         void send_tcp_msg(const char* data, size_t n);
         void cleanup(void);
 
     private:
-        Camera_TCP_Connection(ip::tcp::socket &socket, Observer &observer, int conn_id=0);
+        Camera_TCP_Connection(ip::tcp::socket &&socket, Observer &observer, int conn_id=0);
         ip::tcp::socket tcp_socket;
         streambuf send_buf, recv_buf;
         std::mutex send_mutex;

@@ -62,13 +62,18 @@ int sonar_init(void) {
     gpioSetMode(ECHO, PI_INPUT);
     */
 
-    gpioSetMode(ECHO, PI_INPUT);
+    // gpioSetMode(ECHO, PI_INPUT);
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    // gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
-    gpioSetISRFunc(ECHO, EITHER_EDGE, 60, INTER_HANDLE);
+    // int gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
+    if( gpioSetISRFunc(ECHO + 512, EITHER_EDGE, 60, INTER_HANDLE) == 0){
+        printf("Interupt Set\n");
+    }
+    else{
+        printf("Interrupt Setup Failure\n");
+    }
 
     // might not need this
     // pulse();
@@ -131,16 +136,16 @@ void pulse(){
                 //     if(){
                 gpioWrite(TRIG, 0);
 
-                while(!gpioRead(ECHO)){
-                    start_echo = gpioTick();
-                    printf("gpio ECHO = 0 \n");
-                }
+                // while(!gpioRead(ECHO)){
+                //     start_echo = gpioTick();
+                //     printf("gpio ECHO = 0 \n");
+                // }
 
-                while(gpioRead(ECHO)){
-                    stop_echo = gpioTick();
-                    tim = stop_echo - start_echo;
-                    printf("gpio ECHO = 1 \n");
-                }
+                // while(gpioRead(ECHO)){
+                //     stop_echo = gpioTick();
+                //     tim = stop_echo - start_echo;
+                //     printf("gpio ECHO = 1 \n");
+                // }
                 std::this_thread::sleep_for(std::chrono::milliseconds(60));
                 state = TRIGGER;
 		        printf("\n\n%d \n\n",get_tof());
