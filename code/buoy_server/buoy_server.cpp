@@ -40,6 +40,7 @@ void handle_TCP_from_sub()
     {
         memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
+        std::cout << bytes << std::endl;
         if (bytes <= 0)break;
         if (udp_controller_ready)
         {
