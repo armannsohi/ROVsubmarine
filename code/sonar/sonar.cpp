@@ -69,10 +69,10 @@ int sonar_init(void) {
     // added timout(in milisecs) 
     // int gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
     if( gpioSetISRFunc(ECHO, EITHER_EDGE, 60, INTER_HANDLE)){
-        printf("Interupt Set\n")
+        printf("Interupt Set\n");
     }
     else{
-        printf("Interrupt Setup Failure\n")
+        printf("Interrupt Setup Failure\n");
     }
 
     // might not need this
