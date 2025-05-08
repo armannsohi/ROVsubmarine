@@ -42,7 +42,6 @@ void handle_TCP_from_sub()
         ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
         if (udp_controller_ready)
         {
-            std::cout << "im here\n";
             sendto(udp_sock, buffer, bytes, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));        
         }
     }
