@@ -44,8 +44,7 @@ void start_udp_listener(boost::asio::io_context& io_context) {
         while (true) {
             size_t len = udp_socket.receive_from(boost::asio::buffer(recv_buffer), sender_endpoint);
             std::string data(recv_buffer.data(), len);
-            std::cout << "[UDP] Received from " << sender_endpoint.address().to_string()
-                      << ": " << data << std::endl;
+            std::cout << "[UDP] Received from " << sender_endpoint.address().to_string() << ": " << data << std::endl;
 
             // You can process the received data here (e.g., handle video frames or telemetry)
         }
