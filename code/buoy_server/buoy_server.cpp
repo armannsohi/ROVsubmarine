@@ -45,7 +45,7 @@ void handle_TCP_from_sub()
         {
             //sendto(udp_sock, buffer, bytes, 0,
               //     (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));
-            std::cout << "hi\n" << std::endl;
+            std::cout << buffer << "\n" << std::endl;
         }
     }
     close(tcp_sub);
