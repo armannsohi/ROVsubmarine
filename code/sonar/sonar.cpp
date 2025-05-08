@@ -68,7 +68,7 @@ int sonar_init(void) {
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
     // int gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
-    if( gpioSetISRFunc(ECHO, EITHER_EDGE, 60, INTER_HANDLE)){
+    if( gpioSetISRFunc(ECHO + 512, EITHER_EDGE, 60, INTER_HANDLE) == 0){
         printf("Interupt Set\n");
     }
     else{
