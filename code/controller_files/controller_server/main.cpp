@@ -6,6 +6,7 @@
 #include <thread>
 #include <sstream>
 #include <string>
+#include <QThread>
 #include<opencv2/opencv.hpp>
 #include<opencv2/videoio.hpp>
 #include<opencv2/highgui/highgui.hpp>
@@ -16,7 +17,7 @@
 
 #define SERVER_IP   "169.233.124.5"  // <--- CHANGE THIS to your Pi's IP!
 #define SERVER_PORT 1234
-
+#define UDP_PORT 1235
 using boost::asio::ip::tcp;
 
 
@@ -36,7 +37,7 @@ void start_udp_listener(boost::asio::io_context& io_context) {
     using boost::asio::ip::udp;
 
     try {
-        udp::socket udp_socket(io_context, udp::endpoint(udp::v4(), LOCAL_UDP_PORT));
+        udp::socket udp_socket(io_context, udp::endpoint(udp::v4(), UDP_PORT));
         std::array<char, 1024> recv_buffer;
         udp::endpoint sender_endpoint;
 
