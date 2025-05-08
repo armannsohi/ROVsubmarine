@@ -62,13 +62,18 @@ int sonar_init(void) {
     gpioSetMode(ECHO, PI_INPUT);
     */
 
-    gpioSetMode(ECHO, PI_INPUT);
+    // gpioSetMode(ECHO, PI_INPUT);
     gpioSetMode(TRIG, PI_OUTPUT);
 
     // function input must be pointer to function INTER_HANDLE
     // added timout(in milisecs) 
-    // gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
-    gpioSetISRFunc(ECHO, EITHER_EDGE, 60, INTER_HANDLE);
+    // int gpioSetISRFunc(unsigned gpio, unsigned edge, int timeout, gpioISRFunc_t f)
+    if( gpioSetISRFunc(ECHO, EITHER_EDGE, 60, INTER_HANDLE)){
+        printf("Interupt Set\n")
+    }
+    else{
+        printf("Interrupt Setup Failure\n")
+    }
 
     // might not need this
     // pulse();
