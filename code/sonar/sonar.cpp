@@ -136,16 +136,16 @@ void pulse(){
                 //     if(){
                 gpioWrite(TRIG, 0);
 
-                while(!gpioRead(ECHO)){
-                    start_echo = gpioTick();
-                    printf("gpio ECHO = 0 \n");
-                }
+                // while(!gpioRead(ECHO)){
+                //     start_echo = gpioTick();
+                //     printf("gpio ECHO = 0 \n");
+                // }
 
-                while(gpioRead(ECHO)){
-                    stop_echo = gpioTick();
-                    tim = stop_echo - start_echo;
-                    printf("gpio ECHO = 1 \n");
-                }
+                // while(gpioRead(ECHO)){
+                //     stop_echo = gpioTick();
+                //     tim = stop_echo - start_echo;
+                //     printf("gpio ECHO = 1 \n");
+                // }
                 std::this_thread::sleep_for(std::chrono::milliseconds(60));
                 state = TRIGGER;
 		        printf("\n\n%d \n\n",get_tof());
