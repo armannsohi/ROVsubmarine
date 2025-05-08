@@ -1,94 +1,50 @@
+#include<iostream>
 #include "camera_tcp_tx.h"
 
-Camera_TCP_TX * tcp_server = nullptr;
+void Camera_TCP_TX::Observer::on_conn_success(){}
 
-// The three functions below are intended to be overwritten
-void Camera_TCP_TX::Observer::on_conn_success(int conn_id){}
-void Camera_TCP_TX::Observer::on_recv(int conn_id, char* data, size_t n){}
-void Camera_TCP_TX::Observer::on_close_conn(int conn_id){}
+void Camera_TCP_TX::Observer::on_recv(const char *data, size_t n){}
 
-// Constructor definition
-Camera_TCP_TX::Camera_TCP_TX(io_context &io_context, Observer &observer) : 
-tcp_acceptor(io_context), tcp_connections(), observer(observer), num_connections(0), is_accepting(false), is_closed(false)
-{}
+void Camera_TCP_TX::Observer::on_disconnect(){}
 
-void Camera_TCP_TX::accept_new_connection(void){
-    is_accepting = true;
-    tcp_acceptor.async_accept([this](auto &err, ip::tcp::socket socket){
+Camera_TCP_TX::Camera_TCP_TX(io_context &context, Observer &observer) : context(context), connection(void),observer(observer){}
+
+void Camera_TCP_TX::connect(ip::tcp::endpoint &ep){
+    if(tcp_connection) return; // Connection already established prior
+    ip::tcp::socket * tcp_socket(context);
+    tcp_socket->async_connect(ep, [this,tcp_socket](const auto err){
         if(err){
-            std::cerr << "Error: Unable to accept new TCP connection. " << err.message() << "\n";
-
-            is_accepting = false;
+            std::cerr << "Error: Unable to establish TCP camera sender connection." << std::endl;
+            observer.on_disconnect();
             return;
-        } else {
-            Camera_TCP_Connection* tcp_connection = Camera_TCP_Connection::get_instance(socket,*this,num_connections);
-            tcp_connection->start_receiving();
+        }
+        tcp_connection = Camera_TCP_Connection::get_instance(*tcp_socket,observer);
+        tcp_connection->start_receiving();
 
-            std::pair<int,Camera_TCP_Connection*> tagged_connection(num_connections,std::move(tcp_connection));
-            tcp_connections.insert({tagged_connection});
-
-            std::cout << "Success: Accepted new TCP connection.\n";
-
-            observer.on_conn_success(num_connections);
-            num_connections++;
-        } 
-        this->accept_new_connection();
+        std::cout << "Successfully connected to TCP camera frame sender." << std::endl;
+        observer.on_conn_success();
     });
+
+}
+void Camera_TCP_TX::disconnect(void){
+    if(tcp_connection) tcp_connection->cleanup();
 }
 
-void Camera_TCP_TX::on_recv(int conn_id, char *data, size_t n){
-
-    observer.on_recv(conn_id,data,n);
-}
-
-
-void Camera_TCP_TX::on_close_conn(int conn_id)
-{
-    if(is_closed) return;
-    if(tcp_connections.erase(conn_id) > 0){
-        std::cout << "Successfully closed TCP connection./n";
-        observer.on_close_conn(conn_id);
-    }
-}
-
-bool Camera_TCP_TX::listen(ip::tcp &protocol, uint16_t port){
-    try {
-        // Open socket and set 
-        tcp_acceptor.open(protocol);
-        tcp_acceptor.set_option(ip::tcp::acceptor::reuse_address(true));
-        
-        // Bind socket to addr and listen
-        ip::tcp::endpoint endpoint = ip::tcp::endpoint(protocol,port);
-        tcp_acceptor.bind(endpoint);
-        tcp_acceptor.listen(socket_base::max_connections);
-
-    } catch(std::exception &err){
-        std::cerr << "Error: Unable to listen for tcp connections; " << err.what() << "\n";
-        return false;
-    }
-
-    return true;
-}
-
-void Camera_TCP_TX::start_accept_pending_connection(void){
-    if(!is_accepting) accept_new_connection();
-}
-
-void Camera_TCP_TX::send_tcp_msg(int conn_id, char *data, size_t n){
-    if(tcp_connections.count(conn_id)==0){
-        std::cerr << "Error: Send TCP message. No connection found";
+void Camera_TCP_TX::send_tcp_msg(const char* data, size_t n){
+    if(!tcp_connection) {
+        std::cerr << "Error: Unable to send TCP camera frame" << std::endl;
         return;
     }
-    tcp_connections.at(conn_id)->send_tcp_msg(data,n);
+    tcp_connection->send_tcp_msg(data,n);
 }
 
-void Camera_TCP_TX::cleanup(void){
-    is_closed = true;
-    tcp_acceptor.cancel();
-
-    for(auto &connection_i : tcp_connections) connection_i.second->cleanup();
-
-    tcp_connections.clear();
-    std::cout << "Successfully disconnected from TCP connection.\n";
-    is_closed = false;
+// Override functions
+void Camera_TCP_TX::on_recv(int conn_id, const char* data, size_t n){
+    observer.on_recv(data,n);
+}
+void Camera_TCP_TX::on_close_conn(int conn_id){
+    if(!tcp_connection) return;
+    tcp_connection->reset();
+    std::cout << "Disconnected from TCP Camera frame sender." << std::endl;
+    observer.on_disconnect();
 }
