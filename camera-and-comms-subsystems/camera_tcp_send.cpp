@@ -1,11 +1,16 @@
-#include<iostream>
+#include "camera_tcp_tx.h"
 #include<cstdlib>
 
-#include "camera_tcp_tx.h"
-
+#define PORT 1234
+#define IP "127.0.0.1"
 int main(int argc, char** argv){
-    std::cout << "Initialize image TCP sender.\n";
+    struct : Camera_TCP_TX::Observer {
+        
+    } observer;
 
-    // TODO: Abstract TCP code similarly to UDP code
+    io_context context;
+    std::thread thread([&context](){context.run();});
+    Camera_TCP_TX sender(context,observer);
+    sender.connect({ip::address::from_string(IP),PORT}) // IP:PORT
     return EXIT_SUCCESS;
 }

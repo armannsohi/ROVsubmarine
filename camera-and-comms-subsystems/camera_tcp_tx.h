@@ -1,37 +1,28 @@
 #pragma once
-
-#include<boost/asio.hpp>
-
 #include "camera_tcp_connection.h"
 
-class Camera_TCP_TX : Camera_TCP_Connection::Observer {
+using namespace boost::asio;
+class Camera_TCP_TX : private Camera_TCP_Connection::Observer { 
 public:
-    // Superclass struct to be overridden
+    //Override observer
     struct Observer {
-        virtual void on_recv(int conn_id, char* data, size_t n);
-        virtual void on_close_conn(int conn_id);
-        virtual void on_conn_success(int conn_id);
+    virtual void on_conn_success();
+    virtual void on_recv(const char* data, size_t n);
+    virtual void on_disconnect();
     };
-    Camera_TCP_TX(Camera_TCP_TX &inst) = delete;
-    static Camera_TCP_TX * get_instance();
 
-    bool listen(ip::tcp &protocol, uint16_t port);
-    void start_accept_pending_connection(void);
-    void send_tcp_msg(int conn_id, char* data, size_t n);
-    void cleanup(void);
+    Camera_TCP_TX(io_context &context, Observer &observer);
+
+    void connect(ip::tcp::endpoint &ep);
+    void disconnect(void);
+    void send_tcp_msg(const char* data, size_t n);
 
 private:
-    Camera_TCP_TX(io_context &io_context, Observer& observer);
-    void accept_new_connection(void);
-
-    void on_recv(int conn_id, char* data, size_t n) override;
+    void on_recv(int conn_id, const char* data, size_t n) override;
     void on_close_conn(int conn_id) override;
-    
-    static Camera_TCP_TX * tcp_server;
-    ip::tcp::acceptor tcp_acceptor;
-    std::unordered_map<int, Camera_TCP_Connection*> tcp_connections;
-    Observer &observer;
 
-    int num_connections;
-    bool is_accepting, is_closed;
+    Camera_TCP_Connection * tcp_connection;
+    Observer& observer;
+    io_context& context; 
 };
+
