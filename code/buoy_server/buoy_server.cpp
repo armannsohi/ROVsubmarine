@@ -26,7 +26,8 @@ void handle_TCP_from_controller()
         if (tcp_sub != -1)
         {
             //std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
-            send(tcp_sub, buffer, bytes, 0);
+            //send(tcp_sub, buffer, bytes, 0);
+            std::cout << "hello\n";
         }
     }
     close(tcp_controller);
