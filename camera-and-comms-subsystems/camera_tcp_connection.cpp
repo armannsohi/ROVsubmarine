@@ -30,8 +30,10 @@ void Camera_TCP_Connection::exec_send(void){
     is_sending = true;
     //auto ref = shared_from_this();
 
-    tcp_socket.async_write_some(send_buf.data(),[this](auto &err, size_t num_bytes_sent){
-
+    //tcp_socket.async_write_some(send_buf.data(),[this](auto &err, size_t num_bytes_sent){
+        boost::system::error_code err;
+        std::size_t num_bytes_sent = tcp_socket.write_some(send_buf.data(), err);
+        
         if(err){
             std::cerr << "Error: Unable to send message to TCP socket; " << err.message() << "\n";
             return cleanup();
@@ -46,7 +48,7 @@ void Camera_TCP_Connection::exec_send(void){
         }
 
         exec_send();
-    });
+    //});
 }
 
 // The two functions below are abstract and intended to be overwritten
