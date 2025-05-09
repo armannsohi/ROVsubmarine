@@ -98,7 +98,7 @@ int main()
 
             std::thread(handle_TCP_from_controller).detach();
         }
-        else if (msg == "submarine")
+        else if (msg.rfind("submarine", 0) == 0)
         {
             tcp_sub = client_sock;
             std::cout << "Submarine connected from "
