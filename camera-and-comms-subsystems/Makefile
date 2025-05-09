@@ -40,12 +40,12 @@ compile_tcp_conn: camera_tcp_connection.cpp
 compile_tcp_server: camera_tcp_tx.cpp
 	g++ -c camera_tcp_tx.cpp -I/usr/include/boost
 
-compile4_cam_tcp_send: camera_tcp_send.cpp camera_tcp_tx.cpp camera_tcp_connection.cpp
-	g++ -o tcp_cam_send camera_tcp_send.cpp camera_tcp_tx.cpp camera_tcp_connection.cpp -I/usr/include/opencv4 -I/usr/include/boost `pkg-config --libs opencv4`
+compile4_cam_tcp_send: camera_tcp_send.cpp camera_tcp_tx.cpp camera_tcp_connection.cpp camera_stream_utils.cpp
+	g++ -o tcp_cam_send camera_tcp_send.cpp camera_tcp_tx.cpp camera_tcp_connection.cpp camera_stream_utils.cpp -I/usr/include/opencv4 -I/usr/include/boost `pkg-config --libs opencv4`
 	sudo chmod +x tcp_cam_send
 
-compile5_cam_tcp_recv: camera_tcp_recv.cpp camera_tcp_rx.cpp camera_tcp_connection.cpp
-	g++ -o tcp_cam_recv camera_tcp_recv.cpp camera_tcp_rx.cpp camera_tcp_connection.cpp -I/usr/include/opencv4 -I/usr/include/boost `pkg-config --libs opencv4`
+compile5_cam_tcp_recv: camera_tcp_recv.cpp camera_tcp_rx.cpp camera_tcp_connection.cpp camera_stream_utils.cpp
+	g++ -o tcp_cam_recv camera_tcp_recv.cpp camera_tcp_rx.cpp camera_tcp_connection.cpp camera_stream_utils.cpp -I/usr/include/opencv4 -I/usr/include/boost `pkg-config --libs opencv4`
 	sudo chmod +x tcp_cam_recv
 clean:
 	rm *.o camera_send_main
