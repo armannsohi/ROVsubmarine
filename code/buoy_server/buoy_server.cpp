@@ -43,7 +43,7 @@ void handle_TCP_from_sub()
         if (bytes <= 0){
             close(tcp_sub);
             tcp_sub = -1;
-            pthread_exit(null);
+            pthread_exit(NULL);
         }
         if (udp_controller_ready)
         {
