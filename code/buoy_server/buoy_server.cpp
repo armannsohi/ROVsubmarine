@@ -78,7 +78,7 @@ int main()
         int client_sock = accept(server_fd, (sockaddr *)&client_addr, &addr_len);
 
         char buffer[BUFFER_SIZE]{};
-        recv(client_sock, buffer, BUFFER_SIZE, 0);
+        recv(client_sock, buffer, 20, 0);
 
         std::string msg(buffer);
         std::lock_guard<std::mutex> lock(conn_mutex);
