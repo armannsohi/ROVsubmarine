@@ -26,8 +26,8 @@ void handle_TCP_from_controller()
         if (tcp_sub != -1)
         {
             //std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
-            //send(tcp_sub, buffer, bytes, 0);
-            std::cout << "hello\n";
+            send(tcp_sub, buffer, bytes, 0);
+            //std::cout << "hello\n";
         }
     }
     close(tcp_controller);
@@ -46,7 +46,6 @@ void handle_TCP_from_sub()
             tcp_sub = -1;
             pthread_exit(NULL);
         }
-        std::cout << buffer << std::endl;
         if (udp_controller_ready)
         {
             sendto(udp_sock, buffer, bytes, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));        
@@ -82,7 +81,7 @@ int main()
         recv(client_sock, buffer, BUFFER_SIZE-1, 0);
 
         std::string msg(buffer);
-        std::cout << msg << '\n';
+        //std::cout << msg << '\n';
         std::lock_guard<std::mutex> lock(conn_mutex);
 
         if (msg.rfind("controller", 0) == 0)
