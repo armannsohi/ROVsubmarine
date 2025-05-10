@@ -15,7 +15,7 @@
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
-#define SERVER_IP   "169.233.114.10"  // <--- CHANGE THIS to your Pi's IP!
+#define SERVER_IP   "192.168.50.1"  // <--- CHANGE THIS to your Pi's IP!
 #define SERVER_PORT 1234
 #define UDP_PORT 1235
 #define ESC_KEYCODE 27
@@ -50,11 +50,11 @@ void start_udp_listener(boost::asio::io_context& io_context) {
 
     try {
         udp::socket udp_socket(io_context, udp::endpoint(udp::v4(), UDP_PORT));
-        const uchar* recv_buffer;
+        std::array<uchar, 65536> recv_buffer;
         udp::endpoint sender_endpoint;
 
         while (true) {
-            size_t len = 65536; //udp_socket.receive_from(boost::asio::buffer(recv_buffer), sender_endpoint);
+            size_t len = udp_socket.receive_from(boost::asio::buffer(recv_buffer), sender_endpoint);
             //std::string data(recv_buffer.data(), len);
             //std::cout << "[UDP] Received from " << sender_endpoint.address().to_string() << ": " << data << std::endl;
 
@@ -74,7 +74,14 @@ void start_udp_listener(boost::asio::io_context& io_context) {
 
             // Convert received byte array into row index and Mat frame image row
             int16_t index_header = (uint8_t)(recv_buffer[0]) | ((uint8_t)(recv_buffer[1]) << 8); // recombine row index bytes
-            const uchar* row_byte_arr = (const uchar*)(header_len+recv_buffer); // Skip to Mat part of data byte array (non row index part)
+            std::cout << "Byte[0]: " << (int)recv_buffer[0] << " Byte[1]: " << (int)recv_buffer[1] << std::endl;
+
+            const uchar* row_byte_arr = (const uchar*)(recv_buffer.data()+header_len); // Skip to Mat part of data byte array (non row index part)
+            if (index_header < 0 || index_header >= current_frame.rows) {
+                std::cerr << "Invalid row index: " << index_header << std::endl;
+                continue;
+            }
+
             memcpy(current_frame.ptr(index_header),row_byte_arr,row_len);
 
             if (!is_received_row_indeces[index_header]) {
@@ -87,7 +94,7 @@ void start_udp_listener(boost::asio::io_context& io_context) {
                 if (cv::waitKey(20) == ESC_KEYCODE) cv::destroyAllWindows();
                 
                 // Reset tracker array and received row count for next frame
-                std::fill(is_received_row_indeces.begin(), is_received_row_indeces.end(), false); 
+                std::fill(is_received_row_indeces.begin(), is_received_row_indeces.end(), false);
                 n_rows_received = 0;
             }
             // END CAM CODE
