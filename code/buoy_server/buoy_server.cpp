@@ -27,6 +27,7 @@ void handle_TCP_from_controller()
         {
             //std::cout << "[Server] Controller TCP → Submarine TCP: " << std::string(buffer, bytes) << "\n";
             send(tcp_sub, buffer, bytes, 0);
+            //std::cout << "hello\n";
         }
     }
     close(tcp_controller);
@@ -40,11 +41,15 @@ void handle_TCP_from_sub()
     {
         memset(buffer, 0, BUFFER_SIZE);
         ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
-        if (bytes <= 0)break;
+        std::cout<< buffer << std::endl;
+        if (bytes <= 0){
+            close(tcp_sub);
+            tcp_sub = -1;
+            pthread_exit(NULL);
+        }
         if (udp_controller_ready)
         {
-            sendto(udp_sock, buffer, bytes, 0,
-                   (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));
+            sendto(udp_sock, buffer, bytes, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));        
         }
     }
     close(tcp_sub);
@@ -74,9 +79,10 @@ int main()
         int client_sock = accept(server_fd, (sockaddr *)&client_addr, &addr_len);
 
         char buffer[BUFFER_SIZE]{};
-        recv(client_sock, buffer, BUFFER_SIZE, 0);
+        recv(client_sock, buffer, BUFFER_SIZE-1, 0);
 
         std::string msg(buffer);
+        //std::cout << msg << '\n';
         std::lock_guard<std::mutex> lock(conn_mutex);
 
         if (msg.rfind("controller", 0) == 0)
@@ -94,7 +100,7 @@ int main()
 
             std::thread(handle_TCP_from_controller).detach();
         }
-        else if (msg == "submarine")
+        else if (msg.rfind("submarine", 0) == 0)
         {
             tcp_sub = client_sock;
             std::cout << "Submarine connected from "

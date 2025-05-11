@@ -10,7 +10,7 @@
 #include "/home/devin/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
 
 #define PORT 1234
-#define SERVER_IP "169.233.114.31"
+#define SERVER_IP "192.168.50.1"
 #define BUFFER_SIZE 4096
 
 #define TOP_SERVO 21
