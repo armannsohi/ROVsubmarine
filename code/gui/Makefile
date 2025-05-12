@@ -37,7 +37,7 @@ MOVE          = mv -f
 TAR           = tar -cf
 COMPRESS      = gzip -9f
 DISTNAME      = test_main1.0.0
-DISTDIR = /mnt/c/users/devhu/downloads/cse123rov/code/gui/.tmp/test_main1.0.0
+DISTDIR = /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/.tmp/test_main1.0.0
 LINK          = g++
 LFLAGS        = -Wl,-O1 -Wl,-rpath-link,/usr/lib/x86_64-linux-gnu
 LIBS          = $(SUBLIBS) /usr/lib/x86_64-linux-gnu/libQt6Widgets.so /usr/lib/x86_64-linux-gnu/libQt6Gui.so /usr/lib/x86_64-linux-gnu/libGLX.so /usr/lib/x86_64-linux-gnu/libOpenGL.so /usr/lib/x86_64-linux-gnu/libQt6Core.so -lpthread -lGLX -lOpenGL   
@@ -53,9 +53,13 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = test_main.cpp \
-		custom-widgets/ReactiveLabel.cpp moc_ReactiveLabel.cpp
+		custom-widgets/ReactiveLabel.cpp \
+		custom-widgets/StylesheetUtils.cpp qrc_resources.cpp \
+		moc_ReactiveLabel.cpp
 OBJECTS       = test_main.o \
 		ReactiveLabel.o \
+		StylesheetUtils.o \
+		qrc_resources.o \
 		moc_ReactiveLabel.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/common/unix.conf \
@@ -127,8 +131,10 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/exceptions.prf \
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/yacc.prf \
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/lex.prf \
-		test_main.pro custom-widgets/ReactiveLabel.h test_main.cpp \
-		custom-widgets/ReactiveLabel.cpp
+		test_main.pro custom-widgets/ReactiveLabel.h \
+		custom-widgets/StylesheetUtils.h test_main.cpp \
+		custom-widgets/ReactiveLabel.cpp \
+		custom-widgets/StylesheetUtils.cpp
 QMAKE_TARGET  = test_main
 DESTDIR       = 
 TARGET        = test_main
@@ -211,6 +217,7 @@ Makefile: test_main.pro /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++/qmake.co
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/yacc.prf \
 		/usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/lex.prf \
 		test_main.pro \
+		resources/resources.qrc \
 		/usr/lib/x86_64-linux-gnu/libQt6Widgets.prl \
 		/usr/lib/x86_64-linux-gnu/libQt6Gui.prl \
 		/usr/lib/x86_64-linux-gnu/libQt6Core.prl
@@ -286,6 +293,7 @@ Makefile: test_main.pro /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++/qmake.co
 /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/yacc.prf:
 /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/lex.prf:
 test_main.pro:
+resources/resources.qrc:
 /usr/lib/x86_64-linux-gnu/libQt6Widgets.prl:
 /usr/lib/x86_64-linux-gnu/libQt6Gui.prl:
 /usr/lib/x86_64-linux-gnu/libQt6Core.prl:
@@ -303,9 +311,10 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
+	$(COPY_FILE) --parents resources/resources.qrc $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents custom-widgets/ReactiveLabel.h $(DISTDIR)/
-	$(COPY_FILE) --parents test_main.cpp custom-widgets/ReactiveLabel.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents custom-widgets/ReactiveLabel.h custom-widgets/StylesheetUtils.h $(DISTDIR)/
+	$(COPY_FILE) --parents test_main.cpp custom-widgets/ReactiveLabel.cpp custom-widgets/StylesheetUtils.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -329,8 +338,14 @@ check: first
 
 benchmark: first
 
-compiler_rcc_make_all:
+compiler_rcc_make_all: qrc_resources.cpp
 compiler_rcc_clean:
+	-$(DEL_FILE) qrc_resources.cpp
+qrc_resources.cpp: resources/resources.qrc \
+		/usr/lib/qt6/libexec/rcc \
+		resources/main_styles.qss
+	/usr/lib/qt6/libexec/rcc -name resources resources/resources.qrc -o qrc_resources.cpp
+
 compiler_moc_predefs_make_all: moc_predefs.h
 compiler_moc_predefs_clean:
 	-$(DEL_FILE) moc_predefs.h
@@ -341,9 +356,10 @@ compiler_moc_header_make_all: moc_ReactiveLabel.cpp
 compiler_moc_header_clean:
 	-$(DEL_FILE) moc_ReactiveLabel.cpp
 moc_ReactiveLabel.cpp: custom-widgets/ReactiveLabel.h \
+		custom-widgets/StylesheetUtils.h \
 		moc_predefs.h \
 		/usr/lib/qt6/libexec/moc
-	/usr/lib/qt6/libexec/moc $(DEFINES) --include /mnt/c/users/devhu/downloads/cse123rov/code/gui/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -I/mnt/c/users/devhu/downloads/cse123rov/code/gui -I/mnt/c/users/devhu/downloads/cse123rov/code/gui/custom-widgets -I/usr/include/x86_64-linux-gnu/qt6 -I/usr/include/x86_64-linux-gnu/qt6/QtWidgets -I/usr/include/x86_64-linux-gnu/qt6/QtGui -I/usr/include/x86_64-linux-gnu/qt6/QtCore -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include custom-widgets/ReactiveLabel.h -o moc_ReactiveLabel.cpp
+	/usr/lib/qt6/libexec/moc $(DEFINES) --include /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -I/mnt/c/Users/devhu/Downloads/cse123rov/code/gui -I/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets -I/usr/include/x86_64-linux-gnu/qt6 -I/usr/include/x86_64-linux-gnu/qt6/QtWidgets -I/usr/include/x86_64-linux-gnu/qt6/QtGui -I/usr/include/x86_64-linux-gnu/qt6/QtCore -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include custom-widgets/ReactiveLabel.h -o moc_ReactiveLabel.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -357,15 +373,23 @@ compiler_yacc_impl_make_all:
 compiler_yacc_impl_clean:
 compiler_lex_make_all:
 compiler_lex_clean:
-compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean 
+compiler_clean: compiler_rcc_clean compiler_moc_predefs_clean compiler_moc_header_clean 
 
 ####### Compile
 
-test_main.o: test_main.cpp custom-widgets/ReactiveLabel.h
+test_main.o: test_main.cpp custom-widgets/ReactiveLabel.h \
+		custom-widgets/StylesheetUtils.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o test_main.o test_main.cpp
 
-ReactiveLabel.o: custom-widgets/ReactiveLabel.cpp custom-widgets/ReactiveLabel.h
+ReactiveLabel.o: custom-widgets/ReactiveLabel.cpp custom-widgets/ReactiveLabel.h \
+		custom-widgets/StylesheetUtils.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ReactiveLabel.o custom-widgets/ReactiveLabel.cpp
+
+StylesheetUtils.o: custom-widgets/StylesheetUtils.cpp custom-widgets/StylesheetUtils.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o StylesheetUtils.o custom-widgets/StylesheetUtils.cpp
+
+qrc_resources.o: qrc_resources.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qrc_resources.o qrc_resources.cpp
 
 moc_ReactiveLabel.o: moc_ReactiveLabel.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_ReactiveLabel.o moc_ReactiveLabel.cpp

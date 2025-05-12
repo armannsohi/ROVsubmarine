@@ -2,6 +2,7 @@
 #include<QLabel>
 #include<QKeyEvent>
 #include<QApplication>
+#include "StylesheetUtils.h"
 
 class ReactiveLabel : public QLabel {
     Q_OBJECT

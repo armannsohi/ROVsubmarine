@@ -3,9 +3,11 @@
 #include<QMainWindow>
 
 #include "custom-widgets/ReactiveLabel.h"
+#include "custom-widgets/StylesheetUtils.h"
 
 int main(int argc, char *argv[]){
 	QApplication app(argc,argv);
+	StyleSheetUtils::load_stylesheet(app,":/main_styles.qss");
 
 	QMainWindow main_window;
 	main_window.resize(600,400);
