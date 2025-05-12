@@ -1,6 +1,6 @@
-#include "StylesheetUtils.h"
+#include "StylesheetLoader.h"
 
-void StyleSheetUtils::load_stylesheet(QApplication &app, const QString &file_name){
+void StylesheetLoader::load_stylesheet(QApplication &app, const QString &file_name){
 
     QFile file(file_name);
 
@@ -14,7 +14,7 @@ void StyleSheetUtils::load_stylesheet(QApplication &app, const QString &file_nam
     }
 }
 
-void StyleSheetUtils::load_stylesheet(QWidget &widget, const QString &file_name){
+void StylesheetLoader::load_stylesheet(QWidget &widget, const QString &file_name){
 
     QFile file(file_name);
 
