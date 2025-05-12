@@ -26,7 +26,8 @@
 #define BNO055_EULER_R_MSB_ADDR  0X1D
 #define BNO055_EULER_P_LSB_ADDR  0X1E
 #define BNO055_EULER_P_MSB_ADDR  0X1F
-#define BNO055_TEMP_ADDR = 0X34
+/* Address of the temperature sensor */
+#define BNO055_TEMP_ADDR 0X34
 /* Sleep in miliseconds. To facilitate copy-pasting the setup part from
  * the Adafruit library. */
 #define delay(A) (usleep(1000*A))
