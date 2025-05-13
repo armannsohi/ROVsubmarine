@@ -14,7 +14,7 @@
 
 
 #define PORT "1234"
-#define IP "169.233.120.250" 
+#define IP "169.233.117.146" 
 #define SUBMARINE_ID "submarine"
 int main(int argc, char** argv){
     // ***OpenCV Code
@@ -49,16 +49,18 @@ int main(int argc, char** argv){
     Camera_TCP_TX sender = Camera_TCP_TX(context,observer);
 
     ip::tcp::endpoint ep({ip::address::from_string(IP),1234});
+
+    std::cout << "CAMERA SETUP DONE" << std::endl;
     sender.connect(ep); // IP:PORT
     std::cout << "START";
     //sender.send_tcp_msg(SUBMARINE_ID, sizeof("submarine"));
     sender.send_tcp_msg("submarine",sizeof(SUBMARINE_ID));
-    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
-    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
-    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
-    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    //std::this_thread::sleep_for(std::chrono::seconds(2));
 
     utils->show_camera([utils,&sender]{
         cv::Mat* current_frame = utils->get_current_frame();
@@ -73,9 +75,10 @@ int main(int argc, char** argv){
 
             // Insert row array
             datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
-            std::cout << current_frame->rows << "\n";
+            std::cout << i << "\n";
             //cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
-            sender.send_tcp_msg((const char*)datagram.data(),datagram.size());
+            //sender.send_tcp_msg((const char*)datagram.data(),datagram.size());
+            sender.send_tcp_msg("Sending message from devin's laptop.\n",std::strlen("Sending message from devin's laptop.\n"));
         }
     });
         

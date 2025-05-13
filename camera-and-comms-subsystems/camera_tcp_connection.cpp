@@ -26,32 +26,55 @@ void Camera_TCP_Connection::exec_recv(void){
     });
 }
 
-void Camera_TCP_Connection::exec_send(void){
-    is_sending = true;
-    //auto ref = shared_from_this();
+// void Camera_TCP_Connection::exec_send(void){
+//     is_sending = true;
+//     //auto ref = shared_from_this();
 
-    //tcp_socket.async_write_some(send_buf.data(),[this](auto &err, size_t num_bytes_sent){
-        boost::system::error_code err;
-        std::size_t num_bytes_sent = tcp_socket.write_some(send_buf.data(), err);
-        std::cout << "WRITING SOME" << std::endl;
-        if(err){
+//     tcp_socket.async_write_some(send_buf.data(),[this](auto &err, size_t num_bytes_sent){
+//         //boost::system::error_code err;
+//         //std::size_t num_bytes_sent = tcp_socket.write_some(send_buf.data(), err);
+
+//         std::cout << "WRITING SOME" << std::endl;
+//         if(err){
+//             std::cerr << "Error: Unable to send message to TCP socket; " << err.message() << "\n";
+//             return cleanup();
+//         }
+
+//         auto guard = std::lock_guard<std::mutex>(send_mutex);
+//         std::cout << "[send] Consumed " << num_bytes_sent << ", remaining: " << send_buf.size() << std::endl;
+//         send_buf.consume(num_bytes_sent);
+
+//         if(send_buf.size() == 0){
+//             std::cout << "0 SIZE BUFFER";
+//             is_sending = false;
+//             return;
+//         }
+    
+//         exec_send();
+//     });
+// }
+void Camera_TCP_Connection::exec_send(void) {
+    is_sending = true;
+
+    boost::asio::async_write(tcp_socket, send_buf.data(), [this](auto err, size_t num_bytes_sent) {
+        if (err) {
             std::cerr << "Error: Unable to send message to TCP socket; " << err.message() << "\n";
             return cleanup();
         }
 
-        auto guard = std::lock_guard<std::mutex>(send_mutex);
-        std::cout << "[send] Consumed " << num_bytes_sent << ", remaining: " << send_buf.size() << std::endl;
+        std::lock_guard<std::mutex> guard(send_mutex);
         send_buf.consume(num_bytes_sent);
 
-        if(send_buf.size() == 0){
-            std::cout << "0 SIZE BUFFER";
+        if (send_buf.size() == 0) {
             is_sending = false;
             return;
         }
-    
-        exec_send();
-    //});
+
+        exec_send();  // Only if you have more queued after
+    });
 }
+
+
 
 
 // The two functions below are abstract and intended to be overwritten
@@ -98,8 +121,15 @@ void Camera_TCP_Connection::send_tcp_msg(const char *data, size_t n) {
 
     if (should_start_send) exec_send();
 }
-
-
+// void Camera_TCP_Connection::send_tcp_msg(const char *data, size_t n) {
+//     boost::system::error_code ec;
+//     boost::asio::write(tcp_socket, boost::asio::buffer(data, n), ec);
+//     if (ec) {
+//         std::cerr << "[send_tcp_msg] Send error: " << ec.message() << "\n";
+//         cleanup();
+//         throw std::runtime_error("TCP send failed"); // <--- Force exit
+//     }
+// }
 
 void Camera_TCP_Connection::cleanup(void){
     try {

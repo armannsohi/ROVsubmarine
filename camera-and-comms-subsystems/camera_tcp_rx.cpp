@@ -21,7 +21,7 @@ void Camera_TCP_RX::accept_new_connection(void){
             is_accepting = false;
             return;
         } else {
-            Camera_TCP_Connection* tcp_connection = Camera_TCP_Connection::get_instance(socket,*this,num_connections);
+            Camera_TCP_Connection* tcp_connection = Camera_TCP_Connection::get_instance();
             tcp_connection->start_receiving();
 
             std::pair<int,Camera_TCP_Connection*> tagged_connection(num_connections,std::move(tcp_connection));
@@ -51,7 +51,7 @@ void Camera_TCP_RX::on_close_conn(int conn_id)
     }
 }
 
-bool Camera_TCP_RX::listen(ip::tcp &protocol, uint16_t port){
+bool Camera_TCP_RX::listen(const ip::tcp &protocol, uint16_t port){
     try {
         // Open socket and set 
         tcp_acceptor.open(protocol);
