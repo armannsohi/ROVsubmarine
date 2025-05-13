@@ -8,6 +8,7 @@
 
 #define SERVER_PORT 1234
 #define BUFFER_SIZE 65536
+#define RESOLUTION_WIDTH 640
 
 std::mutex conn_mutex;
 int tcp_controller = -1, tcp_sub = -1;
@@ -36,22 +37,42 @@ void handle_TCP_from_controller()
 
 void handle_TCP_from_sub()
 {
-    char buffer[BUFFER_SIZE];
+    constexpr size_t row_size = 2 + RESOLUTION_WIDTH * 3; // 2 bytes header + 3 bytes per pixel (assuming RGB)
+    std::vector<uint8_t> recv_buffer(BUFFER_SIZE); // reserve space
+    size_t buffer_data_len = 0;
+
     while (true)
     {
-        memset(buffer, 0, BUFFER_SIZE);
-        ssize_t bytes = recv(tcp_sub, buffer, BUFFER_SIZE-1, 0);
-        std::cout<< buffer << std::endl;
-        if (bytes <= 0){
+        ssize_t bytes = recv(tcp_sub, recv_buffer.data() + buffer_data_len, BUFFER_SIZE - buffer_data_len, 0);
+        if (bytes <= 0) {
             close(tcp_sub);
             tcp_sub = -1;
             pthread_exit(NULL);
         }
-        if (udp_controller_ready)
+
+        buffer_data_len += bytes;
+
+        // Process complete rows
+        while (buffer_data_len >= row_size)
         {
-            sendto(udp_sock, buffer, bytes, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));        
+            // We have at least one full row
+            const uint8_t* row_ptr = recv_buffer.data();
+
+            uint16_t row_index = row_ptr[0] | (row_ptr[1] << 8);
+
+            const uint8_t* pixel_data = row_ptr + 2;
+
+            // You can forward this row via UDP
+            if (udp_controller_ready) {
+                sendto(udp_sock, row_ptr, row_size, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));
+            }
+
+            // Shift remaining bytes left
+            memmove(recv_buffer.data(), recv_buffer.data() + row_size, buffer_data_len - row_size);
+            buffer_data_len -= row_size;
         }
     }
+
     close(tcp_sub);
     tcp_sub = -1;
 }
