@@ -98,7 +98,7 @@ void setup(void){
 	return;
 }
 
-int main(void){
+string sensor_query(void){
 	
 	/* Initialize the register, set the operation mode. */
 	setup();
@@ -114,6 +114,7 @@ int main(void){
 	int16_t H, R, P;
 	/* Heading, roll and pitch in degrees. */
 	double Heading, Roll, Pitch;
+	string out;
 	
 	while (1){
 		
@@ -148,8 +149,10 @@ int main(void){
 		cout << "Roll: " << Roll << endl;
 		cout << "Pitch: " << Pitch << endl << endl;
 		cout << "Temp: " << Temp << endl << endl;
+
+		out = "Sensor" + Heading.str() + " " + Roll.str() + " " + Pitch.str() + " " + Temp.str();
 	
-		usleep(10000);
+		return out;
 }
 	
 }
