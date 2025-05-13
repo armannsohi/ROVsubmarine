@@ -109,7 +109,7 @@ int main(void){
 	/* R: Roll. */
 	int16_t R_LSB, R_MSB;
 	/* P: Pitch. */
-	int16_t P_LSB, P_MSB, P_TMP;
+	int16_t P_LSB, P_MSB, Temp;
 	/* Heading, roll and pitch, before conversion to degrees. */
 	int16_t H, R, P;
 	/* Heading, roll and pitch in degrees. */
@@ -130,7 +130,11 @@ int main(void){
 		P_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_LSB_ADDR);
 		P_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_MSB_ADDR);
 
-		P_TMP = wiringPiI2CReadReg8(fd, BNO055_TEMP_ADDR);
+		Temp = wiringPiI2CReadReg8(fd, BNO055_TEMP_ADDR);
+
+		if(Temp <= 128){
+			Temp = Temp - 128;
+		}
 	
 		H =  H_LSB | (H_MSB << 8);
 		R =  R_LSB | (R_MSB << 8);
@@ -143,7 +147,7 @@ int main(void){
 		cout << "\nHeading: " << Heading << endl;
 		cout << "Roll: " << Roll << endl;
 		cout << "Pitch: " << Pitch << endl << endl;
-		cout << "Temp: " << P_TMP << endl << endl;
+		cout << "Temp: " << Temp << endl << endl;
 	
 		usleep(10000);
 }
