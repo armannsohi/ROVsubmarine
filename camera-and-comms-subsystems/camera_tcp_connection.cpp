@@ -3,7 +3,7 @@
 #define MAX_BUF_SZ 65536
 
 Camera_TCP_Connection::Camera_TCP_Connection(ip::tcp::socket &&socket, Observer &observer, int conn_id) : 
-tcp_socket(std::move(socket)), recv_buf(), send_buf(), send_mutex(), observer(observer), is_receiving(false), is_sending(false), id()
+tcp_socket(std::move(socket)), recv_buf(), send_buf(), send_mutex(), observer(observer), is_receiving(false), is_sending(false), id(conn_id)
 {}
 
 void Camera_TCP_Connection::exec_recv(void){
