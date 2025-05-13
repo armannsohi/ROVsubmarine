@@ -2,7 +2,7 @@
 
 ReactiveLabel::ReactiveLabel(const QString &text, QWidget *parent)
 : QLabel(text,parent), default_text(text) {
-    StyleSheetUtils::load_stylesheet(*this,":/main_styles.qss");
+    StylesheetLoader::load_stylesheet(*this,":/main_styles.qss");
     setAlignment(Qt::AlignCenter);
     setFocusPolicy(Qt::StrongFocus);
 }
