@@ -61,6 +61,7 @@ void handle_TCP_from_sub()
             const uint8_t* row_ptr = recv_buffer.data();
 
             uint16_t row_index = row_ptr[0] | (row_ptr[1] << 8);
+            std::cout << row_index << std::endl;
 
             const uint8_t* pixel_data = row_ptr + 2;
 
