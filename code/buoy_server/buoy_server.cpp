@@ -105,7 +105,7 @@ int main()
         recv(client_sock, buffer, BUFFER_SIZE-1, 0);
 
         std::string msg(buffer);
-        //std::cout << msg << '\n';
+        std::cout << msg << '\n';
         std::lock_guard<std::mutex> lock(conn_mutex);
 
         if (msg.rfind("controller", 0) == 0)
