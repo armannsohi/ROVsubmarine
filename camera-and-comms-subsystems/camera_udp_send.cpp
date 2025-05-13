@@ -49,17 +49,9 @@ int main(int argc, char** argv){
 
             // Insert row array
             datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
-            std::cout << current_frame->rows << "\n";
-            //std::stringstream os;
-            //os << current_row;
-            //std::string row_as_str = os.str();
-            //row_as_str.push_back('\0');
-            //const char* row_as_c_str = row_as_str.c_str();
-            //cam_udp_tx->send_udp_msg(send_sock_fd,(char*)row_as_c_str,(sockaddr_in*)&controller_addr);
+            std::cout << i << "\n";
+
             cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
-            //Vec3b pixel = current_frame->at<Vec3b>(1,1);
-            //cam_udp_tx->send_udp_msg(send_sock_fd,(char*)std::to_string(pixel[1]).c_str(),(sockaddr_in*)&controller_addr);
-            //cam_udp_tx->send_udp_msg(send_sock_fd,"broooo",(sockaddr_in*)&controller_addr);
         }
     });
 
