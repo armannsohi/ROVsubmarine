@@ -55,7 +55,7 @@ int main(int argc, char** argv){
     std::cout << "START";
     //sender.send_tcp_msg(SUBMARINE_ID, sizeof("submarine"));
     sender.send_tcp_msg("submarine",sizeof(SUBMARINE_ID));
-    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    sender.send_tcp_msg("Sending message from devin's laptop.\n",sizeof("Sending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
