@@ -3,6 +3,7 @@
 #include <mutex>
 #include <cstring>
 #include <unistd.h>
+#include <vector>
 #include <arpa/inet.h>
 #include <netinet/in.h>
 
