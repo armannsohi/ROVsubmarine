@@ -55,32 +55,32 @@ int main(int argc, char** argv){
     std::cout << "START";
     //sender.send_tcp_msg(SUBMARINE_ID, sizeof("submarine"));
     sender.send_tcp_msg("submarine",sizeof(SUBMARINE_ID));
-    // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
+    sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     
     //std::this_thread::sleep_for(std::chrono::seconds(2));
 
-    utils->show_camera([utils,&sender]{
-        cv::Mat* current_frame = utils->get_current_frame();
-        for(int i=0;i<current_frame->rows;i++){
-            //cv::Mat current_row = current_frame->row(i);
-            const uchar* row_ptr = current_frame->ptr<uchar>(i); // Get row i of the current Mat frame as a uchar byte array 
-            std::vector<uint8_t> datagram;
+    // utils->show_camera([utils,&sender]{
+    //     cv::Mat* current_frame = utils->get_current_frame();
+    //     for(int i=0;i<current_frame->rows;i++){
+    //         //cv::Mat current_row = current_frame->row(i);
+    //         const uchar* row_ptr = current_frame->ptr<uchar>(i); // Get row i of the current Mat frame as a uchar byte array 
+    //         std::vector<uint8_t> datagram;
 
-            // Insert index header, Note the header is sent in little endian
-            datagram.push_back((i & 0xff));
-            datagram.push_back((i >> 8) & 0xff);
+    //         // Insert index header, Note the header is sent in little endian
+    //         datagram.push_back((i & 0xff));
+    //         datagram.push_back((i >> 8) & 0xff);
 
-            // Insert row array
-            datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
-            std::cout << i << "\n";
-            //cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
-            //sender.send_tcp_msg((const char*)datagram.data(),datagram.size());
-            sender.send_tcp_msg("Sending message from devin's laptop.\n",std::strlen("Sending message from devin's laptop.\n"));
-        }
-    });
+    //         // Insert row array
+    //         datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
+    //         std::cout << i << "\n";
+    //         //cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
+    //         //sender.send_tcp_msg((const char*)datagram.data(),datagram.size());
+    //         sender.send_tcp_msg("Sending message from devin's laptop.\n",std::strlen("Sending message from devin's laptop.\n"));
+    //     }
+    // });
         
     thread.join();
     utils->cleanup();

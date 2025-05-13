@@ -20,8 +20,10 @@ class Camera_TCP_Connection {
         void send_tcp_msg(const char* data, size_t n);
         void cleanup(void);
 
-    private:
         Camera_TCP_Connection(ip::tcp::socket &&socket, Observer &observer, int conn_id=0);
+
+    private:
+        //Camera_TCP_Connection(ip::tcp::socket &&socket, Observer &observer, int conn_id=0);
         ip::tcp::socket tcp_socket;
         streambuf send_buf, recv_buf;
         std::mutex send_mutex;
