@@ -132,7 +132,7 @@ int main(void){
 
 		Temp = wiringPiI2CReadReg8(fd, BNO055_TEMP_ADDR);
 
-		if(Temp <= 128){
+		if(Temp >= 128){
 			Temp = Temp - 128;
 		}
 	
