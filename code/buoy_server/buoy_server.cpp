@@ -45,6 +45,7 @@ void handle_TCP_from_sub()
     while (true)
     {
         ssize_t bytes = recv(tcp_sub, recv_buffer.data() + buffer_data_len, BUFFER_SIZE - buffer_data_len, 0);
+        std::cout << "\n";
         if (bytes <= 0) {
             close(tcp_sub);
             tcp_sub = -1;
