@@ -74,22 +74,22 @@ int main(int argc, char** argv){
 
 
 
-        void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override 
-{
+        void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
+            std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
 constexpr int COLS = 640;
 constexpr int ROWS = 480;
 constexpr int ROW_LEN = COLS * 3;
 constexpr int HEADER = sizeof(int16_t);
 
 
-int row =  static_cast<uint8_t>(data[0]) |
-         (static_cast<uint8_t>(data[1]) << 8);
-if (row < 0 || row >= ROWS) return;              
+           
 
 
-const uchar* row_bytes =
-   reinterpret_cast<const uchar*>(data + HEADER);
-std::memcpy(current_frame.ptr(row), row_bytes, ROW_LEN);
+int16_t row =  static_cast<uint8_t>(data[0]) | (static_cast<uint8_t>(data[1]) << 8);
+
+const uchar* row_bytes = reinterpret_cast<const uchar*>(data + sizeof(int16_t));
+std::memcpy(current_frame.ptr(row), row_bytes, 640 * 3);
+
 
 if (!is_received_row_indeces[row]) {
    is_received_row_indeces[row] = true;

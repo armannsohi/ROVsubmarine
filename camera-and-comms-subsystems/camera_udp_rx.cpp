@@ -138,20 +138,16 @@ void Camera_UDP_RX::recv_udp_msg()
     boost::system::error_code err;
 
     while (true) {
-        auto buf = recv_buf.prepare(MAX_BUF_SZ);
-
+        auto buf = recv_buf.prepare(MAX_BUF_SZ);             
         std::size_t n = recv_sock.receive_from(buf, remote_endpoint, 0, err);
-        if (err) {
-            std::cerr << "receive_from: " << err.message() << '\n';
-            break;
-        }
-
-        recv_buf.commit(n);
-
-        const char* data = boost::asio::buffer_cast<const char*>(recv_buf.data());
-        observer.on_recvfrom(data, n, remote_endpoint);
-
-        recv_buf.consume(n);
+        if (err) break;
+    
+        recv_buf.commit(n);                                  
+    
+        const char* pk = buffer_cast<const char*>(recv_buf.data());
+        observer.on_recvfrom(pk, n, remote_endpoint);
+    
+        recv_buf.consume(n);                                 
     }
 }
 
