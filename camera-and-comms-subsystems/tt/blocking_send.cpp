@@ -57,7 +57,8 @@ int main()
         // uint32_t zero = 0; // Sending 0 allows for receiver to exit
         // asio::write(socket, asio::buffer(&zero, 4));
     }
-    catch (const std::exception& err) std::cerr << "sender: " << err.what() << '\n';
-
+    catch (const std::exception& err) {
+        std::cerr << "sender: " << err.what() << '\n';
+    }
     return EXIT_SUCCESS;
 }

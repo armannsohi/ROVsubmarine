@@ -75,7 +75,8 @@ int main(int argc, char** argv)
             cv::waitKey(1);                                 
         }
     }
-    catch (const std::exception& ex) std::cerr << "receiver: " << ex.what() << '\n';
-
+    catch (const std::exception& ex) {
+        std::cerr << "receiver: " << ex.what() << '\n';
+    }
     return EXIT_SUCCESS;
 }
