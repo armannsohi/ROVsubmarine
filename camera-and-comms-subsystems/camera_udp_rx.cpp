@@ -54,7 +54,6 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
     fflush(stdout);
 
    // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
-    recv_sock.set_option(boost::asio::socket_base::reuse_address(true), err);
     recv_sock.bind({ip::udp::v4(),port}, err);
 
     
@@ -91,76 +90,45 @@ void Camera_UDP_RX::start_receiving(void){
 }
 
 // TODO: Implement
-// void Camera_UDP_RX::recv_udp_msg(void){
-//     std::cout << "Begin receiving packets " << std::endl;
-//     is_receiving = true;
-
-//     auto buf = recv_buf.prepare(MAX_BUF_SZ);
-//     boost::system::error_code err;
-
-//     while(true){
-//         size_t num_bytes_received = recv_sock.receive_from(buf,remote_endpoint,0,err);
-//         if(err) {
-//             printf("Error: %s.\n",err.message().c_str());
-//             fflush(stdout);
-//             break;
-//         }
-//         else {
-//             observer.on_recvfrom((const char*)buf.data(),num_bytes_received,remote_endpoint);
-//             printf("Success: received msg.\n");
-//             fflush(stdout);
-//             std::cout << recv_buf.data().data() << std::endl;
-//         }
-//     }
-// //     [this](const boost::system::error_code &err, size_t num_bytes_sent){
-// //         if(err){
-// //             printf("Error receiving datagrams: %s.\n",err.message().c_str());
-// //             return close_sock();
-// //         }
-
-// //         recv_buf.commit(num_bytes_sent); // Write
-
-// //         observer.on_recvfrom((const char*)(recv_buf.data().data()),num_bytes_sent,remote_endpoint);
-
-// //         recv_buf.consume(num_bytes_sent); // Clear
-// //         recv_udp_msg();
-// //         std::cout << "Success: Received message " << std::endl;
-// //     }
-// // );    
-// }
-
-
-void Camera_UDP_RX::recv_udp_msg()
-{
-    std::cout << "Begin receiving packets\n";
+void Camera_UDP_RX::recv_udp_msg(void){
+    std::cout << "Begin receiving packets " << std::endl;
     is_receiving = true;
 
-    boost::system::error_code ec;
+    auto buf = recv_buf.prepare(MAX_BUF_SZ);
+    boost::system::error_code err;
 
-    while (true)
-    {
-        // 1. reserve fresh writable space for *this* datagram
-        auto buf = recv_buf.prepare(MAX_BUF_SZ);
-
-        std::size_t n = recv_sock.receive_from(buf, remote_endpoint, 0, ec);
-        if (ec) {
-            std::cerr << "receive_from error: " << ec.message() << '\n';
+    while(true){
+        size_t num_bytes_received = recv_sock.receive_from(buf,remote_endpoint,0,err);
+        if(err) {
+            printf("Error: %s.\n",err.message().c_str());
+            fflush(stdout);
             break;
         }
-
-        // 2. mark the bytes that were actually written
-        recv_buf.commit(n);
-
-        // 3. access them
-        const char* data =
-            boost::asio::buffer_cast<const char*>(recv_buf.data());
-
-        observer.on_recvfrom(data, n, remote_endpoint);
-
-        // 4. recycle the buffer for the next packet
-        recv_buf.consume(n);
+        else {
+            observer.on_recvfrom((const char*)buf.data(),num_bytes_received,remote_endpoint);
+            printf("Success: received msg.\n");
+            fflush(stdout);
+            std::cout << recv_buf.data().data() << std::endl;
+        }
     }
+//     [this](const boost::system::error_code &err, size_t num_bytes_sent){
+//         if(err){
+//             printf("Error receiving datagrams: %s.\n",err.message().c_str());
+//             return close_sock();
+//         }
+
+//         recv_buf.commit(num_bytes_sent); // Write
+
+//         observer.on_recvfrom((const char*)(recv_buf.data().data()),num_bytes_sent,remote_endpoint);
+
+//         recv_buf.consume(num_bytes_sent); // Clear
+//         recv_udp_msg();
+//         std::cout << "Success: Received message " << std::endl;
+//     }
+// );    
 }
+
+
 
 
 
