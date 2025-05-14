@@ -100,8 +100,6 @@ void setup(void){
 
 string sensor_query(void){
 	
-	/* Initialize the register, set the operation mode. */
-	setup();
 	/* H: Heading. 
 	 * Why not call it Yaw? To emphasize that we're using magnetometer
 	 * to obtain this angle (and is therefore unreliable). */
@@ -116,47 +114,50 @@ string sensor_query(void){
 	double Heading, Roll, Pitch;
 	string out;
 	
-	while (1){
 		
-		/* Self-explanatory: Read the most and the least siginificant
-		 * bytes, concatenate to create the entire number, and convert
-		 * the resulting integer to degrees. */
-	
-		H_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_H_LSB_ADDR);
-		H_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_H_MSB_ADDR);
-	
-		R_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_R_LSB_ADDR);
-		R_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_R_MSB_ADDR);
-	
-		P_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_LSB_ADDR);
-		P_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_MSB_ADDR);
+	/* Self-explanatory: Read the most and the least siginificant
+	* bytes, concatenate to create the entire number, and convert
+	* the resulting integer to degrees. */
 
-		Temp = wiringPiI2CReadReg8(fd, BNO055_TEMP_ADDR);
+	H_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_H_LSB_ADDR);
+	H_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_H_MSB_ADDR);
 
-		if(Temp >= 128){
-			Temp = Temp - 128;
-		}
-	
-		H =  H_LSB | (H_MSB << 8);
-		R =  R_LSB | (R_MSB << 8);
-		P =  P_LSB | (P_MSB << 8);
-	
-		Heading = (double)H/16.0;
-		Roll    = (double)R/16.0;
-		Pitch   = (double)P/16.0;
-	
-		cout << "\nHeading: " << Heading << endl;
-		cout << "Roll: " << Roll << endl;
-		cout << "Pitch: " << Pitch << endl << endl;
-		cout << "Temp: " << Temp << endl << endl;
+	R_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_R_LSB_ADDR);
+	R_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_R_MSB_ADDR);
 
-		out = "Sensor" + to_string(Heading) + " " + to_string(Roll) + " " + to_string(Pitch) + " " + to_string(Temp);
+	P_LSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_LSB_ADDR);
+	P_MSB = wiringPiI2CReadReg8(fd, BNO055_EULER_P_MSB_ADDR);
+
+	Temp = wiringPiI2CReadReg8(fd, BNO055_TEMP_ADDR);
+
+	if(Temp >= 128){
+		Temp = Temp - 128;
+	}
+
+	H =  H_LSB | (H_MSB << 8);
+	R =  R_LSB | (R_MSB << 8);
+	P =  P_LSB | (P_MSB << 8);
+
+	Heading = (double)H/16.0;
+	Roll    = (double)R/16.0;
+	Pitch   = (double)P/16.0;
+
+	cout << "\nHeading: " << Heading << endl;
+	cout << "Roll: " << Roll << endl;
+	cout << "Pitch: " << Pitch << endl << endl;
+	cout << "Temp: " << Temp << endl << endl;
+
+	out = "Sensor" + to_string(Heading) + " " + to_string(Roll) + " " + to_string(Pitch) + " " + to_string(Temp);
 	
-		return out;
+
 }
 	
 }
 
-
-
-
+int main(){
+	/* Initialize the register, set the operation mode. */
+	setup();
+	while(true){
+		sensor_query();
+	}
+}
