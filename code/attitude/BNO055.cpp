@@ -134,6 +134,7 @@ string sensor_query(void){
 		Temp = Temp - 128;
 	}
 
+
 	H =  H_LSB | (H_MSB << 8);
 	R =  R_LSB | (R_MSB << 8);
 	P =  P_LSB | (P_MSB << 8);
@@ -141,6 +142,11 @@ string sensor_query(void){
 	Heading = (double)H/16.0;
 	Roll    = (double)R/16.0;
 	Pitch   = (double)P/16.0;
+
+	Pitch = -Pitch
+	if(Pitch >= 2044.0 ){
+		Pitch -= 2044.0;
+	}
 
 	cout << "\nHeading: " << Heading << endl;
 	cout << "Roll: " << Roll << endl;
