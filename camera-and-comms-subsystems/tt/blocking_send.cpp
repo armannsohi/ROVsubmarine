@@ -1,63 +1,109 @@
+#include <boost/asio.hpp>
+#include <opencv2/opencv.hpp>
 
-asio::io_context ctx;
-tcp::socket      sock(ctx);
-sock.connect(tcp::endpoint(asio::ip::make_address(IP), PORT));
-sock.set_option(tcp::no_delay(true));
+#include <deque>
+#include <vector>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+#include <atomic>
+#include <iostream>
+
+using boost::asio::ip::tcp;
+namespace asio = boost::asio;
 
 
-std::queue<std::vector<uchar>> out_q;
-std::mutex                     q_mtx;
-std::condition_variable        q_cv;
-bool                           finished = false;
+constexpr char   DEST_IP[] = "169.233.120.103";
+constexpr uint16_t DEST_PORT = 1234;
+constexpr char   VIDEO_FILE[] = "test_video2.mp4";
+constexpr int    JPEG_QUALITY = 80;
 
-std::thread sender([&]{
-    try {
-        for (;;) {
-            std::vector<uchar> pkt;
+class FrameQueue {
+    std::deque<cv::Mat>            q_;
+    std::mutex                     m_;
+    std::condition_variable        cv_;
+    const std::size_t              MAX_DEPTH_ = 4;   
 
-           
-            {
-                std::unique_lock<std::mutex> lk(q_mtx);
-                q_cv.wait(lk, [&]{ return finished || !out_q.empty(); });
-                if (finished && out_q.empty()) break;
-                pkt = std::move(out_q.front());
-                out_q.pop();
-            }
-
-           
-            uint32_t sz_be = htonl(static_cast<uint32_t>(pkt.size()));
-            asio::write(sock, asio::buffer(&sz_be, sizeof(sz_be)));
-            asio::write(sock, asio::buffer(pkt));
-        }
+public:
+    void push(cv::Mat f) {
+        std::lock_guard lk(m_);
+        if (q_.size() >= MAX_DEPTH_)
+            q_.pop_front();                          
+        q_.push_back(std::move(f));
+        cv_.notify_one();
     }
-    catch (const std::exception& e) {
-        std::cerr << "sender thread: " << e.what() << '\n';
+
+    bool pop(cv::Mat &out) {                         
+        std::unique_lock lk(m_);
+        cv_.wait(lk, [&]{ return !q_.empty(); });
+        if (q_.front().empty()) return false;        
+        out = std::move(q_.front());
+        q_.pop_front();
+        return true;
     }
-});
 
+    void close() { push(cv::Mat()); }               
+};
 
-cv::Mat frame;
-std::vector<uchar> jpeg;
-
-while (true) {
-    if (!cam.read(frame)) break;                 
-
-    cv::imshow(WIN_NAME, frame);
-    if (cv::waitKey(1) == 27) break;           
-
-    cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, 80});
-
-    {
-        std::lock_guard<std::mutex> lk(q_mtx);
-        out_q.push(jpeg);                      
-    }
-    q_cv.notify_one();                          
-}
-
+int main()
 {
-    std::lock_guard<std::mutex> lk(q_mtx);
-    finished = true;
+    try {
+        
+        cv::VideoCapture cam(VIDEO_FILE);
+        if (!cam.isOpened()) {
+            std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
+            return EXIT_FAILURE;
+        }
+ 
+        const std::string WIN = "Sender preview";
+        cv::namedWindow(WIN, cv::WINDOW_NORMAL);
+        cv::startWindowThread();
+
+        asio::io_context ctx;
+        tcp::socket sock(ctx);
+        sock.connect({asio::ip::make_address(DEST_IP), DEST_PORT});
+        sock.set_option(tcp::no_delay(true));
+        std::cout << "[Sender] Connected to " << DEST_IP << ':' << DEST_PORT << '\n';
+
+        FrameQueue q;
+        std::atomic<bool> sender_error{false};
+
+        std::thread sender([&]{
+            try {
+                cv::Mat              frame;
+                std::vector<uchar>   jpeg;
+                while (q.pop(frame)) {
+        
+                    cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, JPEG_QUALITY});
+
+                   
+                    uint32_t sz_be = htonl(static_cast<uint32_t>(jpeg.size()));
+                    asio::write(sock, asio::buffer(&sz_be, sizeof sz_be));
+                    asio::write(sock, asio::buffer(jpeg));
+                }
+            }
+            catch (const std::exception& e) {
+                std::cerr << "sender thread: " << e.what() << '\n';
+                sender_error = true;
+            }
+        });
+
+
+        cv::Mat frame;
+        while (cam.read(frame)) {
+            cv::imshow(WIN, frame);                     
+            q.push(frame.clone());                       
+            if (cv::waitKey(1) == 27) break;            
+            if (sender_error)       break;
+        }
+
+      
+        q.close();             
+        sender.join();
+        cv::destroyAllWindows();
+    }
+    catch (const std::exception& err) {
+        std::cerr << "sender: " << err.what() << '\n';
+    }
+    return EXIT_SUCCESS;
 }
-q_cv.notify_one();
-sender.join();
-cv::destroyAllWindows();
