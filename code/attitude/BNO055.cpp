@@ -144,7 +144,7 @@ string sensor_query(void){
 	Pitch   = (double)P/16.0;
 
 	Pitch = -Pitch;
-	if(Pitch >= 2044.0 ){
+	if(Pitch >= 90 ){
 		Pitch -= 2044.0;
 	}
 
