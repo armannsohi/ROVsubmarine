@@ -22,6 +22,10 @@ int main()
             return EXIT_FAILURE;
         }
 
+        const std::string WIN_NAME = "Sender preview";
+        cv::namedWindow(WIN_NAME, cv::WINDOW_NORMAL);
+        cv::startWindowThread();  // lets GUI run on its own thread
+
         // Connect to TCP buoy receiver
         asio::io_context ctx;
         tcp::socket send_socket(ctx);
@@ -39,9 +43,11 @@ int main()
         std::vector<uchar> jpeg;
 
         while(true) {
-            if (!cam.read(frame)) break; // End of camera stream/final frame in video           
-
-            cv::imshow("Send Stream", img);
+            if (!cam.read(frame)) break; // End of camera stream/final frame in video    
+            
+            cv::imshow(WIN_NAME, frame);
+            if (cv::waitKey(1) == 27) break;
+            
             cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, 80});
 
             uint32_t compressed_size = htonl(static_cast<uint32_t>(jpeg.size())); // Big endian 
