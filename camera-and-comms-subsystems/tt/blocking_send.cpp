@@ -41,9 +41,11 @@ int main()
         while(true) {
             if (!cam.read(frame)) break; // End of camera stream/final frame in video           
 
+            cv::imshow("Send Stream", img);
             cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, 80});
 
             uint32_t compressed_size = htonl(static_cast<uint32_t>(jpeg.size())); // Big endian 
+            
             
             // Blocking calls
             asio::write(send_socket, asio::buffer(&compressed_size, sizeof(uint32_t)));   // Send size jpeg size as bytes 
