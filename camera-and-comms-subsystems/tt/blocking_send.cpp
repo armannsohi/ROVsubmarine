@@ -57,7 +57,7 @@ int main()
             asio::write(send_socket, asio::buffer(&compressed_size, sizeof(uint32_t)));   // Send size jpeg size as bytes 
             asio::write(send_socket, asio::buffer(jpeg));         // Send encoded/compressed frame
 
-            std::cout << "[Sender] frame " << jpeg.size() << " bytes\n";
+            //std::cout << "[Sender] frame " << jpeg.size() << " bytes\n";
             
             //std::this_thread::sleep_for(std::chrono::milliseconds(20));
             if (cv::waitKey(1) == 27) break;
