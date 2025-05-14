@@ -9,7 +9,7 @@
 using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
-#define PORT 1235
+#define PORT 1234
 
 int main(int argc, char** argv)
 {
