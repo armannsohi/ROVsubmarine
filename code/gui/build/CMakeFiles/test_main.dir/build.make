@@ -171,10 +171,15 @@ test_main: CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.o
 test_main: CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o
 test_main: CMakeFiles/test_main.dir/build.make
 test_main: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
+test_main: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
 test_main: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
 test_main: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 test_main: /usr/lib/x86_64-linux-gnu/libGLX.so
 test_main: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+test_main: /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.6.0
+test_main: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
+test_main: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
+test_main: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 test_main: CMakeFiles/test_main.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable test_main"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_main.dir/link.txt --verbose=$(VERBOSE)
