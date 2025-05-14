@@ -21,7 +21,7 @@ private:
     void on_recv(int conn_id, char* data, size_t n) override;
     void on_close_conn(int conn_id) override;
 
-    Camera_TCP_Connection * tcp_connection;
+    std::shared_ptr<Camera_TCP_Connection> tcp_connection;
     Observer &observer;
     io_context &context; 
 };

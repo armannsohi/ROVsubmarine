@@ -14,7 +14,7 @@
 
 
 #define PORT "1234"
-#define IP "169.233.117.146" 
+#define IP "127.0.0.1" 
 #define SUBMARINE_ID "submarine"
 int main(int argc, char** argv){
     // ***OpenCV Code
@@ -31,7 +31,17 @@ int main(int argc, char** argv){
     io_context context;
     std::thread thread([&context](){context.run();});
     struct : Camera_TCP_TX::Observer {
+        Camera_TCP_TX* sender = nullptr;
         void on_conn_success(){
+            if (sender) {
+                std::cout << "Sending submarine..." << std::endl;
+                sender->send_tcp_msg(SUBMARINE_ID, strlen(SUBMARINE_ID));
+                
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+        
+                std::cout << "Sending message from devin's laptop..." << std::endl;
+                sender->send_tcp_msg("Sending message from devin's laptop.\n", strlen("Sending message from devin's laptop.\n"));
+            }
             std::cout << "ROV Pi connected to camera TCP sender." << std::endl;
         }
     
@@ -46,7 +56,9 @@ int main(int argc, char** argv){
         }
     } observer;
 
-    Camera_TCP_TX sender = Camera_TCP_TX(context,observer);
+    Camera_TCP_TX sender(context, observer);
+    observer.sender = &sender; 
+    //Camera_TCP_TX sender = Camera_TCP_TX(context,observer);
 
     ip::tcp::endpoint ep({ip::address::from_string(IP),1234});
 
@@ -54,13 +66,13 @@ int main(int argc, char** argv){
     sender.connect(ep); // IP:PORT
     std::cout << "START";
     //sender.send_tcp_msg(SUBMARINE_ID, sizeof("submarine"));
-    sender.send_tcp_msg("submarine",sizeof(SUBMARINE_ID));
-    sender.send_tcp_msg("Sending message from devin's laptop.\n",sizeof("Sending message from devin's laptop.\n"));
+    //sender.send_tcp_msg("submarine",sizeof(SUBMARINE_ID));
+    //sender.send_tcp_msg("Sending message from devin's laptop.\n",sizeof("Sending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     // sender.send_tcp_msg("submarineSending message from devin's laptop.\n",std::strlen("submarineSending message from devin's laptop.\n"));
     
-    //std::this_thread::sleep_for(std::chrono::seconds(2));
+    std::this_thread::sleep_for(std::chrono::seconds(2));
 
     // utils->show_camera([utils,&sender]{
     //     cv::Mat* current_frame = utils->get_current_frame();
@@ -81,7 +93,9 @@ int main(int argc, char** argv){
     //         sender.send_tcp_msg("Sending message from devin's laptop.\n",std::strlen("Sending message from devin's laptop.\n"));
     //     }
     // });
-        
+    
+    std::cin.get(); // wait for keypress before exit
+
     thread.join();
     utils->cleanup();
     return EXIT_SUCCESS;

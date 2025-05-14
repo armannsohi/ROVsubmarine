@@ -25,11 +25,7 @@ void Camera_TCP_TX::connect(ip::tcp::endpoint &ep) {
         return;
     }
 
-    tcp_connection = Camera_TCP_Connection::get_instance(
-        std::move(tcp_socket),
-        (Camera_TCP_Connection::Observer&)observer,
-        0
-    );
+    tcp_connection = Camera_TCP_Connection::create(std::move(tcp_socket), (Camera_TCP_Connection::Observer&)observer,0);
 
     tcp_connection->start_receiving();
 
@@ -54,7 +50,7 @@ void Camera_TCP_TX::on_recv(int conn_id, char* data, size_t n){
 }
 void Camera_TCP_TX::on_close_conn(int conn_id){
     if(!tcp_connection) return;
-    delete Camera_TCP_Connection::get_instance();
+    //delete Camera_TCP_Connection::get_instance();
     std::cout << "Disconnected from TCP Camera frame sender." << std::endl;
     observer.on_disconnect();
 }
