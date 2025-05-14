@@ -21,7 +21,8 @@ void Camera_TCP_RX::accept_new_connection(void){
             is_accepting = false;
             return;
         } else {
-            Camera_TCP_Connection* tcp_connection = new Camera_TCP_Connection(std::move(socket),*this,num_connections);
+            
+            Camera_TCP_Connection* tcp_connection = Camera_TCP_Connection(std::move(socket),*this,num_connections);
             
             tcp_connection->start_receiving();
 
