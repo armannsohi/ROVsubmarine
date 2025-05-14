@@ -39,9 +39,9 @@ int main(int argc, char** argv){
         void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
             //std::thread temp_thread([this,data,n,endpoint]{
             // Override print information
-            //std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
+            std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
             //std::cout << endpoint.port() << "\n";
-            std::cout.write(data, n);
+            //std::cout.write(data, n);
             //std::cout << std::endl;
             
             // Constants
