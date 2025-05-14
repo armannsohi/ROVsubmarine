@@ -49,7 +49,7 @@ int main()
 {
     try {
         
-        cv::VideoCapture cam("/dev/video0");
+        cv::VideoCapture cam(VIDEO_FILE);
         if (!cam.isOpened()) {
             std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
             return EXIT_FAILURE;
