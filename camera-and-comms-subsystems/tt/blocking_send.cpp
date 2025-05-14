@@ -46,7 +46,7 @@ int main()
             if (!cam.read(frame)) break; // End of camera stream/final frame in video    
             
             cv::imshow(WIN_NAME, frame);
-            if (cv::waitKey(1) == 27) break;
+            //if (cv::waitKey(1) == 27) break;
             
             cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, 80});
 
@@ -59,7 +59,8 @@ int main()
 
             std::cout << "[Sender] frame " << jpeg.size() << " bytes\n";
             
-            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            //std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            if (cv::waitKey(1) == 27) break;
         }
 
         //uint32_t zero = 0; // Sending 0 allows for receiver to exit
