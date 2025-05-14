@@ -42,7 +42,7 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
 
     // Open socket and handle errors
     boost::system::error_code err;
-    recv_sock.open(protocol,err);
+    recv_sock.open(ip::udp::v4(),err);
 
     if(err) {
         printf("Error: %s.\n",err.message().c_str());
