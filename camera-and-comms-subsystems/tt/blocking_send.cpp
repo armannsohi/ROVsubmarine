@@ -13,7 +13,7 @@ using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
 
-constexpr char   DEST_IP[] = "169.233.120.103";
+constexpr char   DEST_IP[] = "169.233.113.131";
 constexpr uint16_t DEST_PORT = 1234;
 constexpr char   VIDEO_FILE[] = "test_video2.mp4";
 constexpr int    JPEG_QUALITY = 80;
