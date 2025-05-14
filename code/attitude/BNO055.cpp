@@ -150,7 +150,7 @@ string sensor_query(void){
 		cout << "Pitch: " << Pitch << endl << endl;
 		cout << "Temp: " << Temp << endl << endl;
 
-		out = "Sensor" + str(Heading)+ " " + str(Roll) + " " + Pitch.str() + " " + Temp.str();
+		out = "Sensor" + to_string(Heading) + " " + to_string(Roll) + " " + to_string(Pitch) + " " + to_string(Temp);
 	
 		return out;
 }
