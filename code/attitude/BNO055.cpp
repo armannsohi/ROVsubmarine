@@ -149,7 +149,7 @@ string sensor_query(void){
 
 	out = "Sensor" + to_string(Heading) + " " + to_string(Roll) + " " + to_string(Pitch) + " " + to_string(Temp);
 	
-
+	return out;
 }
 
 int main(){
