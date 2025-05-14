@@ -143,7 +143,7 @@ string sensor_query(void){
 	Roll    = (double)R/16.0;
 	Pitch   = (double)P/16.0;
 
-	Pitch = -Pitch
+	Pitch = -Pitch;
 	if(Pitch >= 2044.0 ){
 		Pitch -= 2044.0;
 	}
