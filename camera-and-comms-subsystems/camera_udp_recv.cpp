@@ -41,7 +41,7 @@ int main(int argc, char** argv){
             // Override print information
             //std::cout << "Data from EP message: " << endpoint.address().to_string() << ":";
             //std::cout << endpoint.port() << "\n";
-            //std::cout.write(data, n);
+            std::cout.write(data, n);
             //std::cout << std::endl;
             
             // Constants
