@@ -1,0 +1,5 @@
+/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/test_main.dir
+/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/test_main_autogen_timestamp_deps.dir
+/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/test_main_autogen.dir
