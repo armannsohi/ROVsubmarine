@@ -54,7 +54,7 @@ int main(int argc, char** argv)
                 std::cerr << "decode failed (size " << len << ")\n";
                 continue;
             }
-            //cv::imshow("Stream", img);
+            cv::imshow("Stream", current_frame);
 
             // Send decoded frame over UDP
             for(int i=0;i<current_frame.rows;i++){
