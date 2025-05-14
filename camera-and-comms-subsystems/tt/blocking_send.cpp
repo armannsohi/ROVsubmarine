@@ -9,7 +9,7 @@ using boost::asio::ip::tcp;
 
 namespace asio = boost::asio;
 
-#define IP "169.233.120.103"
+#define IP "127.0.0.1"
 #define PORT 1234
 
 int main()

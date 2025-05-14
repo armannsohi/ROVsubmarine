@@ -54,7 +54,7 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
     fflush(stdout);
 
    // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
-    recv_sock.bind({ip::make_address_v4("169.233.123.0"),port}, err);
+    recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port}, err);
 
     
     if(err) {
