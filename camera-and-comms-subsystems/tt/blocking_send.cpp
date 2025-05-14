@@ -46,16 +46,16 @@ int main()
             uint32_t compressed_size = htonl(static_cast<uint32_t>(jpeg.size())); // Big endian 
             
             // Blocking calls
-            asio::write(socket, asio::buffer(&compressed_size, sizeof(uint32_t)));   // Send size jpeg size as bytes 
-            asio::write(socket, asio::buffer(jpeg));         // Send encoded/compressed frame
+            asio::write(send_socket, asio::buffer(&compressed_size, sizeof(uint32_t)));   // Send size jpeg size as bytes 
+            asio::write(send_socket, asio::buffer(jpeg));         // Send encoded/compressed frame
 
             std::cout << "[Sender] frame " << jpeg.size() << " bytes\n";
             
             std::this_thread::sleep_for(std::chrono::milliseconds(20));
         }
 
-        // uint32_t zero = 0; // Sending 0 allows for receiver to exit
-        // asio::write(socket, asio::buffer(&zero, 4));
+        //uint32_t zero = 0; // Sending 0 allows for receiver to exit
+        //asio::write(send_socket, asio::buffer(&zero, 4));
     }
     catch (const std::exception& err) {
         std::cerr << "sender: " << err.what() << '\n';
