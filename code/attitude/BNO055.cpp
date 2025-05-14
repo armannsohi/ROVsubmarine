@@ -151,8 +151,6 @@ string sensor_query(void){
 	
 
 }
-	
-}
 
 int main(){
 	/* Initialize the register, set the operation mode. */
