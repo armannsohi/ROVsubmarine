@@ -64,6 +64,7 @@ int main() {
     address.sin_port = htons(PORT);
     inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
     setup();
+    light_setup();
 
     if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
     {
@@ -89,6 +90,14 @@ int main() {
         float X_input = extractFloatValue(msg, "Right Stick X:");
         float Y_input = extractFloatValue(msg, "Right Stick Y:");
         float P_input = extractFloatValue(msg, "Left Stick Y:");
+        float RB_LIGHT_ON = extractFloatValue(msg, "Right Trigger:");
+        float LB_LIGHT_ON = extractFloatValue(msg, "Left Trigger:");
+        if (RB_LIGHT_ON > 0){
+            light_on();
+        }
+        if (LB_LIGHT_ON > 0){
+            light_off();
+        }
 
         int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
         int X_pulse_width_opp = servo_input_to_pulse(X_input);
