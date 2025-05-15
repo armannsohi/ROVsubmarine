@@ -95,15 +95,15 @@ int main() {
         int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
 
         gpioServo(TOP_SERVO, X_pulse_width);
-        gpioServo(DOWN_SERVO, X_pulse_width);
+        gpioServo(DOWN_SERVO, X_pulse_width*-1);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
         
-        gpioServo(LEFT_SERVO, Y_pulse_width);
+        gpioServo(LEFT_SERVO, Y_pulse_width*-1);
         gpioServo(MOTOR, P_pulse_width);
-        //std::string query;
-        //query = sensor_query();
-        //send(server_fd, query.c_str(), query.size(), 0);
-        //send(server_fd, "hi", 2, 0);
+        std::string query;
+        query = sensor_query();
+        send(server_fd, query.c_str(), query.size(), 0);
+        send(server_fd, "hi", 2, 0);
     }
     close(server_fd);
     return 0;
