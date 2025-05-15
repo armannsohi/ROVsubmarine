@@ -148,13 +148,13 @@ int main(int argc, char** argv) {
         
 
         // Main control loop (optional: display frame if you want)
-        cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
-        cv::startWindowThread();
+        //cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
+        //cv::startWindowThread();
         cv::Mat last_frame;
 
         while (!stop_flag) {
             if (decoded_frame_queue.pop(last_frame)) {
-                cv::imshow(RECEIVER_WINDOW_NAME, last_frame);
+                //cv::imshow(RECEIVER_WINDOW_NAME, last_frame);
                 if (cv::waitKey(1) == 27) { // ESC to exit
                     stop_flag = true;
                     break;
