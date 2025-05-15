@@ -97,7 +97,7 @@ int main() {
         return 1;
     }
     // Read and display incoming data
-    setup();
+    //setup();
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
         float input = 0.0f;
@@ -120,7 +120,7 @@ int main() {
         gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
         std::string query = sensor_query();
-        send(server_fd, query.c_str(), query.size(), 0);
+        //send(server_fd, query.c_str(), query.size(), 0);
 
 
         // Camera TCP Sender CODE
