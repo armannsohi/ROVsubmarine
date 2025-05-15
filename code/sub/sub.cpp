@@ -91,14 +91,16 @@ int main() {
         float P_input = extractFloatValue(msg, "Left Stick Y:");
 
         int X_pulse_width = servo_input_to_pulse(X_input * -1.0f);
+        int X_pulse_width_opp = servo_input_to_pulse(X_input);
         int Y_pulse_width = servo_input_to_pulse(Y_input * -1.0f);
+        int Y_pulse_width_opp = servo_input_to_pulse(Y_input);
         int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
 
         gpioServo(TOP_SERVO, X_pulse_width);
-        gpioServo(DOWN_SERVO, X_pulse_width*-1);
+        gpioServo(DOWN_SERVO, X_pulse_width_opp);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
         
-        gpioServo(LEFT_SERVO, Y_pulse_width*-1);
+        gpioServo(LEFT_SERVO, Y_pulse_width_opp);
         gpioServo(MOTOR, P_pulse_width);
         std::string query;
         query = sensor_query();
