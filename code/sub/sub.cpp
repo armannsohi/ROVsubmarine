@@ -10,7 +10,7 @@
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
 
 
-#define PORT 1234
+#define PORT 1239
 #define SERVER_IP "169.233.116.98"
 #define BUFFER_SIZE 4096
 

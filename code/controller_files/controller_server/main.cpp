@@ -16,8 +16,8 @@
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
 #define SERVER_IP   "169.233.116.98"  // <--- CHANGE THIS to your Pi's IP!
-#define SERVER_PORT 1234
-#define UDP_PORT 1235
+#define SERVER_PORT 1239
+#define UDP_PORT 1234
 #define ESC_KEYCODE 27
 using boost::asio::ip::tcp;
 using boost::asio::ip::udp;
@@ -252,7 +252,7 @@ int main(int argc, char *argv[])
         ss.str("");
         ss.clear();
         boost::asio::read(socket, boost::asio::buffer(sensor_data));
-        std::cout << sensor_data <<std::endl;
+        //std::cout << sensor_data <<std::endl;
         //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }

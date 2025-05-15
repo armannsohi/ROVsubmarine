@@ -6,7 +6,7 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 
-#define SERVER_PORT 1234
+#define SERVER_PORT 1239
 #define BUFFER_SIZE 65536
 
 std::mutex conn_mutex;
