@@ -31,6 +31,7 @@ constexpr char DEST_IP[] = "127.0.0.1";
 constexpr char VIDEO_FILE[] = "test_video2.mp4";
 #define JPEG_QUALITY = 80;
 
+
 class FrameQueue {
     std::deque<cv::Mat>            q_;
     std::mutex                     m_;
