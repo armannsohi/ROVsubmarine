@@ -86,18 +86,57 @@ int main(int argc, char** argv) {
         });
 
      
-        std::thread udp_sender_thread([&]() { //udp send class
+        // std::thread udp_sender_thread([&]() { //udp send class
+        //     cv::Mat frame;
+        //     while (!stop_flag) {
+        //         if (decoded_frame_queue.pop(frame)) {
+        //             for (int i = 0; i < frame.rows; ++i) {
+        //                 const uchar* row_ptr = frame.ptr<uchar>(i);
+
+        //                 std::vector<uint8_t> datagram;
+        //                 datagram.push_back((i & 0xff));
+        //                 datagram.push_back((i >> 8) & 0xff);
+        //                 datagram.insert(datagram.end(), row_ptr, row_ptr + frame.cols * frame.channels());
+
+        //                 cam_udp_tx->send_udp_msg(send_sock_fd, (char*)datagram.data(), datagram.size(), (sockaddr_in*)&controller_addr);
+        //             }
+        //         }
+        //         else {
+        //             std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        //         }
+        //     }
+        // });
+        std::thread udp_sender_thread([&]() {
             cv::Mat frame;
             while (!stop_flag) {
                 if (decoded_frame_queue.pop(frame)) {
-                    for (int i = 0; i < frame.rows; ++i) {
-                        const uchar* row_ptr = frame.ptr<uchar>(i);
-
+                    // Re-encode frame as lower quality JPEG
+                    std::vector<uchar> compressed_jpeg;
+                    std::vector<int> compression_params = {cv::IMWRITE_JPEG_QUALITY, 50}; // Lower JPEG quality to shrink size
+                    cv::imencode(".jpg", frame, compressed_jpeg, compression_params);
+        
+                    // Split compressed JPEG into chunks
+                    const size_t MAX_UDP_PAYLOAD = 1300; // Max size per UDP packet
+                    size_t total_size = compressed_jpeg.size();
+                    size_t num_packets = (total_size + MAX_UDP_PAYLOAD - 1) / MAX_UDP_PAYLOAD;
+        
+                    for (size_t packet_idx = 0; packet_idx < num_packets; ++packet_idx) {
+                        size_t start = packet_idx * MAX_UDP_PAYLOAD;
+                        size_t end = std::min(start + MAX_UDP_PAYLOAD, total_size);
+                        size_t packet_size = end - start;
+        
                         std::vector<uint8_t> datagram;
-                        datagram.push_back((i & 0xff));
-                        datagram.push_back((i >> 8) & 0xff);
-                        datagram.insert(datagram.end(), row_ptr, row_ptr + frame.cols * frame.channels());
-
+        
+                        // Insert packet header (2 bytes for index, 2 bytes for total packets)
+                        datagram.push_back(packet_idx & 0xFF);
+                        datagram.push_back((packet_idx >> 8) & 0xFF);
+                        datagram.push_back(num_packets & 0xFF);
+                        datagram.push_back((num_packets >> 8) & 0xFF);
+        
+                        // Insert JPEG chunk
+                        datagram.insert(datagram.end(), compressed_jpeg.begin() + start, compressed_jpeg.begin() + end);
+        
+                        // Send over UDP
                         cam_udp_tx->send_udp_msg(send_sock_fd, (char*)datagram.data(), datagram.size(), (sockaddr_in*)&controller_addr);
                     }
                 }
@@ -106,6 +145,7 @@ int main(int argc, char** argv) {
                 }
             }
         });
+        
 
         // Main control loop (optional: display frame if you want)
         cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
