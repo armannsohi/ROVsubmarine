@@ -145,7 +145,10 @@ string sensor_query(void){
 
 	Pitch = -Pitch;
 	if(Pitch >= 90 ){
-		Pitch -= 2044.0;
+		Pitch -= 2048.0;
+	}
+	if(Heading < 0 ){
+		Heading += 2048.0;
 	}
 
 	cout << "\nHeading: " << Heading << endl;
