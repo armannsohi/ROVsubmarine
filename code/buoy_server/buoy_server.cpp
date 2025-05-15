@@ -95,12 +95,19 @@ void handle_TCP_from_sub(){
                 while (!stop_flag) {
                     uint32_t len_be = 0;
                     asio::read(socket, asio::buffer(&len_be, 4));
+
                     uint32_t len = ntohl(len_be);
 
                     if (len == 0) break; // No more frames, exit cleanly
 
                     std::vector<uchar> jpeg(len);
-                    asio::read(socket, asio::buffer(jpeg));
+                    size_t bytes_read_from_sub = asio::read(socket, asio::buffer(jpeg));
+                    if (jpeg.rfind("Sensor", 0)){
+                        if (udp_controller_ready){
+                            send(tcp_controller, jpeg, bytes_read_from_sub);
+                        }
+                        continue;
+                    }
 
                     cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
                     if (decoded_frame.empty()) {
