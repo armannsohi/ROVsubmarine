@@ -8,7 +8,7 @@
 #include <atomic>
 #include <condition_variable>
 
-#include "camera_udp_tx.h"  
+#include "../camera_udp_tx.h"  
 
 using boost::asio::ip::tcp;
 namespace asio = boost::asio;
