@@ -60,14 +60,14 @@ struct CustomObserver : Camera_UDP_RX::Observer {
     CustomObserver(ThreadSafeQueue &queue) : frame_queue(queue) {}
 
     void on_recvfrom(const char* data, size_t n, const boost::asio::ip::udp::endpoint& endpoint) override {
-        std::cout << "hello" << "\n";
+
         const int row_len = 640 * 3;
         const int header_len = 2; // 2 bytes for int16_t header
         if(n < header_len + row_len) return; // safeguard
 
         int16_t index_header = (uint8_t)(data[0]) | ((uint8_t)(data[1]) << 8);
         if (index_header < 0 || index_header >= 480) return; // safety check
-
+        std::cout << index_header << "\n";
         const uchar* row_byte_arr = reinterpret_cast<const uchar*>(data + header_len);
         memcpy(current_frame.ptr(index_header), row_byte_arr, row_len);
 
