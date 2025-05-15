@@ -43,6 +43,8 @@ if (SDL3_FOUND)
     message(STATUS "Found SDL ${SDL3_VERSION}")
 endif()
 
+find_package(Qt6 REQUIRED COMPONENTS Svg)
+
 # ---------------------------------------------------------------------------
 # 3.  Sources
 # ---------------------------------------------------------------------------
@@ -55,12 +57,17 @@ set(SOURCES
     # headers containing Q_OBJECT
     custom-widgets/ReactiveLabel.h
     custom-widgets/StylesheetLoader.h
+
+    # Add QFlightControls sources
+    custom-widgets/QFlightControls/qfi_AI.cpp
+    custom-widgets/QFlightControls/qfi_HI.cpp
 )
 
 add_executable(test_main ${SOURCES})
 
 target_include_directories(test_main PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets
+    ${CMAKE_CURRENT_SOURCE_DIR}/QFlightControls
     ${Boost_INCLUDE_DIRS}
 )
 
@@ -80,6 +87,8 @@ endif()
 if (SDL3_FOUND)
     target_link_libraries(test_main PRIVATE SDL3::SDL3)
 endif()
+
+target_link_libraries(test_main PRIVATE Qt6::Svg)
 
 # ---------------------------------------------------------------------------
 # 5.  (Optional) print a summary at configure time

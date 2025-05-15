@@ -139,10 +139,38 @@ CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/StylesheetLoader.cpp -o CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.s
 
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o: CMakeFiles/test_main.dir/flags.make
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o: /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o: CMakeFiles/test_main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o -MF CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o.d -o CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o -c /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp
+
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp > CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.i
+
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp -o CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.s
+
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o: CMakeFiles/test_main.dir/flags.make
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o: /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o: CMakeFiles/test_main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o -MF CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o.d -o CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o -c /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp
+
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp > CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.i
+
+CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp -o CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.s
+
 CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o: CMakeFiles/test_main.dir/flags.make
 CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o: test_main_autogen/3YJK5W5UP7/qrc_resources.cpp
 CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o: CMakeFiles/test_main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o -MF CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o.d -o CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o -c /mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp
 
 CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.i: cmake_force
@@ -159,6 +187,8 @@ test_main_OBJECTS = \
 "CMakeFiles/test_main.dir/test_main.cpp.o" \
 "CMakeFiles/test_main.dir/custom-widgets/ReactiveLabel.cpp.o" \
 "CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.o" \
+"CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o" \
+"CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o" \
 "CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
 
 # External object files for target test_main
@@ -168,20 +198,23 @@ test_main: CMakeFiles/test_main.dir/test_main_autogen/mocs_compilation.cpp.o
 test_main: CMakeFiles/test_main.dir/test_main.cpp.o
 test_main: CMakeFiles/test_main.dir/custom-widgets/ReactiveLabel.cpp.o
 test_main: CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.o
+test_main: CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o
+test_main: CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o
 test_main: CMakeFiles/test_main.dir/test_main_autogen/3YJK5W5UP7/qrc_resources.cpp.o
 test_main: CMakeFiles/test_main.dir/build.make
 test_main: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 test_main: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
-test_main: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
-test_main: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
-test_main: /usr/lib/x86_64-linux-gnu/libGLX.so
-test_main: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+test_main: /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.4.2
 test_main: /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.6.0
 test_main: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
 test_main: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
 test_main: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
+test_main: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
+test_main: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
+test_main: /usr/lib/x86_64-linux-gnu/libGLX.so
+test_main: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 test_main: CMakeFiles/test_main.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable test_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable test_main"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_main.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

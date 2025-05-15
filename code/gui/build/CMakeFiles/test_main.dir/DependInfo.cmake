@@ -9,6 +9,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "" "test_main_autogen/timestamp" "custom" "test_main_autogen/deps"
+  "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp" "CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o" "gcc" "CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o.d"
+  "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp" "CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o" "gcc" "CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o.d"
   "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/ReactiveLabel.cpp" "CMakeFiles/test_main.dir/custom-widgets/ReactiveLabel.cpp.o" "gcc" "CMakeFiles/test_main.dir/custom-widgets/ReactiveLabel.cpp.o.d"
   "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/StylesheetLoader.cpp" "CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.o" "gcc" "CMakeFiles/test_main.dir/custom-widgets/StylesheetLoader.cpp.o.d"
   "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/test_main.cpp" "CMakeFiles/test_main.dir/test_main.cpp.o" "gcc" "CMakeFiles/test_main.dir/test_main.cpp.o.d"

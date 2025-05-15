@@ -98,6 +98,7 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     fflush(stdout);
 }
 
+
 void Camera_UDP_TX::cleanup_send(int sock_fd)
 {
     int ret = close(sock_fd);

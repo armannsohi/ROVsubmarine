@@ -1,6 +1,7 @@
 #include<QApplication>
 #include<QLabel>
 #include<QMainWindow>
+#include <QGraphicsSvgItem>
 
 #include "custom-widgets/ReactiveLabel.h"
 #include "custom-widgets/StylesheetLoader.h"

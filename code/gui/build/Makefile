@@ -155,6 +155,54 @@ test_main_autogen/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main_autogen.dir/build.make CMakeFiles/test_main_autogen.dir/build
 .PHONY : test_main_autogen/fast
 
+custom-widgets/QFlightControls/qfi_AI.o: custom-widgets/QFlightControls/qfi_AI.cpp.o
+.PHONY : custom-widgets/QFlightControls/qfi_AI.o
+
+# target to build an object file
+custom-widgets/QFlightControls/qfi_AI.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.o
+.PHONY : custom-widgets/QFlightControls/qfi_AI.cpp.o
+
+custom-widgets/QFlightControls/qfi_AI.i: custom-widgets/QFlightControls/qfi_AI.cpp.i
+.PHONY : custom-widgets/QFlightControls/qfi_AI.i
+
+# target to preprocess a source file
+custom-widgets/QFlightControls/qfi_AI.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.i
+.PHONY : custom-widgets/QFlightControls/qfi_AI.cpp.i
+
+custom-widgets/QFlightControls/qfi_AI.s: custom-widgets/QFlightControls/qfi_AI.cpp.s
+.PHONY : custom-widgets/QFlightControls/qfi_AI.s
+
+# target to generate assembly for a file
+custom-widgets/QFlightControls/qfi_AI.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_AI.cpp.s
+.PHONY : custom-widgets/QFlightControls/qfi_AI.cpp.s
+
+custom-widgets/QFlightControls/qfi_HI.o: custom-widgets/QFlightControls/qfi_HI.cpp.o
+.PHONY : custom-widgets/QFlightControls/qfi_HI.o
+
+# target to build an object file
+custom-widgets/QFlightControls/qfi_HI.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.o
+.PHONY : custom-widgets/QFlightControls/qfi_HI.cpp.o
+
+custom-widgets/QFlightControls/qfi_HI.i: custom-widgets/QFlightControls/qfi_HI.cpp.i
+.PHONY : custom-widgets/QFlightControls/qfi_HI.i
+
+# target to preprocess a source file
+custom-widgets/QFlightControls/qfi_HI.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.i
+.PHONY : custom-widgets/QFlightControls/qfi_HI.cpp.i
+
+custom-widgets/QFlightControls/qfi_HI.s: custom-widgets/QFlightControls/qfi_HI.cpp.s
+.PHONY : custom-widgets/QFlightControls/qfi_HI.s
+
+# target to generate assembly for a file
+custom-widgets/QFlightControls/qfi_HI.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_main.dir/build.make CMakeFiles/test_main.dir/custom-widgets/QFlightControls/qfi_HI.cpp.s
+.PHONY : custom-widgets/QFlightControls/qfi_HI.cpp.s
+
 custom-widgets/ReactiveLabel.o: custom-widgets/ReactiveLabel.cpp.o
 .PHONY : custom-widgets/ReactiveLabel.o
 
@@ -286,6 +334,12 @@ help:
 	@echo "... test_main_autogen"
 	@echo "... test_main_autogen_timestamp_deps"
 	@echo "... test_main"
+	@echo "... custom-widgets/QFlightControls/qfi_AI.o"
+	@echo "... custom-widgets/QFlightControls/qfi_AI.i"
+	@echo "... custom-widgets/QFlightControls/qfi_AI.s"
+	@echo "... custom-widgets/QFlightControls/qfi_HI.o"
+	@echo "... custom-widgets/QFlightControls/qfi_HI.i"
+	@echo "... custom-widgets/QFlightControls/qfi_HI.s"
 	@echo "... custom-widgets/ReactiveLabel.o"
 	@echo "... custom-widgets/ReactiveLabel.i"
 	@echo "... custom-widgets/ReactiveLabel.s"
