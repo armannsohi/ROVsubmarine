@@ -151,10 +151,10 @@ string sensor_query(void){
 		Heading += 2048.0;
 	}
 
-	cout << "\nHeading: " << Heading << endl;
-	cout << "Roll: " << Roll << endl;
-	cout << "Pitch: " << Pitch << endl;
-	cout << "Temp: " << Temp << endl << endl;
+	// cout << "\nHeading: " << Heading << endl;
+	// cout << "Roll: " << Roll << endl;
+	// cout << "Pitch: " << Pitch << endl;
+	// cout << "Temp: " << Temp << endl << endl;
 
 	out = "Sensor" + to_string(Heading) + " " + to_string(Roll) + " " + to_string(Pitch) + " " + to_string(Temp);
 	
@@ -165,6 +165,6 @@ int main(){
 	/* Initialize the register, set the operation mode. */
 	setup();
 	while(true){
-		sensor_query();
+		printf(sensor_query());
 	}
 }
