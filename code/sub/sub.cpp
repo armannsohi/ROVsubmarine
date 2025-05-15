@@ -103,7 +103,7 @@ int main() {
         std::string query;
         query = sensor_query();
         send(server_fd, query.c_str(), query.size(), 0);
-        send(server_fd, "hi", 2, 0);
+        //send(server_fd, "hi", 2, 0);
     }
     close(server_fd);
     return 0;
