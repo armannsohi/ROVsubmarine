@@ -63,7 +63,7 @@ int main() {
     address.sin_family = AF_INET;
     address.sin_port = htons(PORT);
     inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
-    //setup();
+    setup();
 
     if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
     {
