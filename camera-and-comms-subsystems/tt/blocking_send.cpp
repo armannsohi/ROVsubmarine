@@ -54,6 +54,9 @@ int main()
             std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
             return EXIT_FAILURE;
         }
+
+        cam.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+        cam.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
  
         const std::string WIN = "Sender preview";
         cv::namedWindow(WIN, cv::WINDOW_NORMAL);
