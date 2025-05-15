@@ -238,6 +238,7 @@ int main(int argc, char *argv[])
     tcp::socket socket(io_context);
     SDL_Gamepad* gamepad = nullptr;
     std::stringstream ss;
+    std::string sensor_data;
     initialize_SDL(gamepad);
     if(TCP_To_Buoy(socket) == false){
         return 1;
@@ -250,6 +251,7 @@ int main(int argc, char *argv[])
         boost::asio::write(socket, boost::asio::buffer(ss.str()));
         ss.str("");
         ss.clear();
+        boost::asio::read(socket, boost::asio::buffer(sensor_data));
         //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }
