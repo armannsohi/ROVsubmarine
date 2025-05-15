@@ -14,6 +14,7 @@
 #include <boost/asio.hpp>
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
+#include <chrono>
 
 #define SERVER_IP   "169.233.116.98"  // <--- CHANGE THIS to your Pi's IP!
 #define SERVER_PORT 1239
@@ -258,7 +259,7 @@ int main(int argc, char *argv[])
         std::string sensor_data(buf, len);
         std::cout << "Sensor data: " << sensor_data << std::endl;
         //std::cout << ss.str() << std::endl;
-        QThread::msleep(100);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
     return 0;
 }
