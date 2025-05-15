@@ -39,12 +39,6 @@ if (Boost_FOUND)
     message(STATUS "Found Boost ${Boost_VERSION}")
 endif()
 
-## 2c. SDL 3 ---------------------------------------------------------------
-# The official CMake config file installs a target called SDL3::SDL3
-find_package(SDL3 QUIET)
-if (SDL3_FOUND)
-    message(STATUS "Found SDL ${SDL3_VERSION}")
-endif()
 
 # ---------------------------------------------------------------------------
 # 3.  Sources
@@ -64,6 +58,8 @@ set(SOURCES
     # Add QFlightControls sources
     custom-widgets/QFlightControls/qfi/qfi_AI.cpp
     custom-widgets/QFlightControls/qfi/qfi_HI.cpp
+
+    ../controller_files/controller.cpp
 )
 
 add_executable(test_main ${SOURCES})
@@ -71,11 +67,16 @@ add_executable(test_main ${SOURCES})
 target_include_directories(test_main PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets
     ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets/QFlightControls
+    ${CMAKE_CURRENT_SOURCE_DIR}/vendored/SDL/include 
     ${Boost_INCLUDE_DIRS}
     /usr/include/qt6
     /usr/include/qt6/QtSvg
+    ${OpenCV_INCLUDE_DIRS}
 )
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 
 # ---------------------------------------------------------------------------
 # 4.  Link everything we actually found
@@ -86,14 +87,11 @@ target_link_libraries(test_main
         ${QT_SVG_LIB}
         ${QT_SVGW_LIB}
         Boost::boost
+        SDL3::SDL3-shared
 )
 
 if (OpenCV_FOUND)
     target_link_libraries(test_main PRIVATE ${OpenCV_LIBS})
-endif()
-
-if (SDL3_FOUND)
-    target_link_libraries(test_main PRIVATE SDL3::SDL3)
 endif()
 
 # ---------------------------------------------------------------------------
