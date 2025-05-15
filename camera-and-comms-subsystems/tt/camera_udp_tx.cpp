@@ -121,8 +121,8 @@ void Camera_UDP_TX::send_udp_msg(int sock_fd, char* msg, size_t n,struct sockadd
         //cleanup_send(sock_fd);
         //exit(EXIT_FAILURE);
     } else {
-        printf("Success: Sent message - \"%s\" to %s:%d.\n",msg,RX_IP_ADDR,PORT);
-        fflush(stdout);
+        //printf("Success: Sent message - \"%s\" to %s:%d.\n",msg,RX_IP_ADDR,PORT);
+        //fflush(stdout);
         //cleanup_send(sock_fd);
     }
 }

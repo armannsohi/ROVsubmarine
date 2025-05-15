@@ -13,7 +13,7 @@ using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
 
-constexpr char   DEST_IP[] = "169.233.121.120";
+constexpr char   DEST_IP[] = "127.0.0.1";
 constexpr uint16_t DEST_PORT = 1234;
 constexpr char   VIDEO_FILE[] = "test_video2.mp4";
 constexpr int    JPEG_QUALITY = 80;
@@ -49,14 +49,18 @@ int main()
 {
     try {
         
-        cv::VideoCapture cam(VIDEO_FILE);
+        cv::VideoCapture cam(0);
         if (!cam.isOpened()) {
             std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
             return EXIT_FAILURE;
         }
+
+        cam.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+        cam.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
  
         const std::string WIN = "Sender preview";
         cv::namedWindow(WIN, cv::WINDOW_NORMAL);
+        cv::resizeWindow(WIN,640,480);
         cv::startWindowThread();
 
         asio::io_context ctx;
@@ -93,7 +97,7 @@ int main()
         while (cam.read(frame)) {
             cv::imshow(WIN, frame);                     
             q.push(frame.clone());                       
-            if (cv::waitKey(1) == 27) break;            
+            if (cv::waitKey(33) == 27) break;            
             if (sender_error)       break;
         }
 

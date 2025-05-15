@@ -53,7 +53,8 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
     printf("Success: Created buoy receiver socket on the controller.\n");
     fflush(stdout);
 
-   // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
+    recv_sock.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
+    // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
     recv_sock.bind({ip::udp::v4(),port}, err);
 
     

@@ -1,39 +1,92 @@
-cmake_minimum_required(VERSION 3.16)           # Qt5 needs ≥3.16 for qt5_wrap_cpp
+cmake_minimum_required(VERSION 3.16)
 project(test_main LANGUAGES CXX)
 
-# Run moc / rcc / uic automatically 
-set(CMAKE_AUTOMOC ON)
+# ---------------------------------------------------------------------------
+# 0.  C++ flags and Qt auto-tools
+# ---------------------------------------------------------------------------
+set(CMAKE_AUTOMOC  ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# locate qt
+# ---------------------------------------------------------------------------
+# 1.  Qt 5/6 Widgets (whichever is found first)
+# ---------------------------------------------------------------------------
 find_package(Qt6 COMPONENTS Widgets QUIET)
-if (NOT Qt6_FOUND)                   
+if (NOT Qt6_FOUND)
     find_package(Qt5 REQUIRED COMPONENTS Widgets)
     set(QT_LIB Qt5::Widgets)
 else()
     set(QT_LIB Qt6::Widgets)
 endif()
 
+# ---------------------------------------------------------------------------
+# 2.  Optional third-party libraries
+# ---------------------------------------------------------------------------
+## 2a. OpenCV ---------------------------------------------------------------
+find_package(OpenCV QUIET COMPONENTS core imgproc highgui)
+if (OpenCV_FOUND)
+    message(STATUS "Found OpenCV ${OpenCV_VERSION}")
+endif()
 
-set(SOURCES # Sources list
+## 2b. Boost (header-only parts work without explicit components) ----------
+find_package(Boost QUIET)   # add COMPONENTS filesystem program_options … if you need them
+if (Boost_FOUND)
+    message(STATUS "Found Boost ${Boost_VERSION}")
+endif()
+
+## 2c. SDL 3 ---------------------------------------------------------------
+# The official CMake config file installs a target called SDL3::SDL3
+find_package(SDL3 QUIET)
+if (SDL3_FOUND)
+    message(STATUS "Found SDL ${SDL3_VERSION}")
+endif()
+
+# ---------------------------------------------------------------------------
+# 3.  Sources
+# ---------------------------------------------------------------------------
+set(SOURCES
     test_main.cpp
     custom-widgets/ReactiveLabel.cpp
     custom-widgets/StylesheetLoader.cpp
     resources/resources.qrc
-    
-    # Include headers w/ QOBJECT
+
+    # headers containing Q_OBJECT
     custom-widgets/ReactiveLabel.h
     custom-widgets/StylesheetLoader.h
 )
 
 add_executable(test_main ${SOURCES})
 
-# Include path + cflags
-target_compile_features(test_main PRIVATE cxx_std_17)
 target_include_directories(test_main PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets
+    ${Boost_INCLUDE_DIRS}
 )
 
-# Link Qt library
-target_link_libraries(test_main PRIVATE ${QT_LIB})
+# ---------------------------------------------------------------------------
+# 4.  Link everything we actually found
+# ---------------------------------------------------------------------------
+target_link_libraries(test_main
+    PRIVATE
+        ${QT_LIB}
+        Boost::boost          # header-only target is always present when Boost is found
+)
+
+if (OpenCV_FOUND)
+    target_link_libraries(test_main PRIVATE ${OpenCV_LIBS})
+endif()
+
+if (SDL3_FOUND)
+    target_link_libraries(test_main PRIVATE SDL3::SDL3)
+endif()
+
+# ---------------------------------------------------------------------------
+# 5.  (Optional) print a summary at configure time
+# ---------------------------------------------------------------------------
+message(STATUS "------------------------------------------------------------")
+message(STATUS "Qt library      : ${QT_LIB}")
+message(STATUS "OpenCV found    : ${OpenCV_FOUND}")
+message(STATUS "Boost found     : ${Boost_FOUND}")
+message(STATUS "SDL3 found      : ${SDL3_FOUND}")
+message(STATUS "------------------------------------------------------------")

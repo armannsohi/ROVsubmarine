@@ -16,7 +16,7 @@ find_package(OpenCV REQUIRED)
 include_directories(C:/Users/arman/cse123/cse123rov/code/controller_files)
 include_directories(C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems)
 include_directories(C:/Users/arman/source/boost_1_88_0/boost_1_88_0)
-add_executable(controller_server main.cpp C:/Users/arman/cse123/cse123rov/code/controller_files/controller.cpp)
+add_executable(controller_server main.cpp C:/Users/arman/cse123/cse123rov/code/controller_files/controller.cpp C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.cpp)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network)
 

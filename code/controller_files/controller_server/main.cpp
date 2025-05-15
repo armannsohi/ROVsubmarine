@@ -15,10 +15,11 @@
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
-#define SERVER_IP   "169.233.117.146"  // <--- CHANGE THIS to your Pi's IP!
-#define SERVER_PORT 1234
-#define UDP_PORT 1235
+#define SERVER_IP   "169.233.121.120"  // <--- CHANGE THIS to your Pi's IP!
+// #define SERVER_PORT 123
+// #define UDP_PORT 1234
 #define ESC_KEYCODE 27
+#define PORT 1234
 using boost::asio::ip::tcp;
 
 #define DEVICE_ID 0
@@ -85,29 +86,28 @@ struct CustomObserver : Camera_UDP_RX::Observer {
 
 
 
-bool TCP_To_Buoy(tcp::socket& socket){
-    try{
-        // Resolve the IP address and port number to an endpoint
-        tcp::endpoint endpoint(boost::asio::ip::make_address(SERVER_IP), SERVER_PORT);
-        socket.connect(endpoint);
-        return true;
-    } catch (const boost::system::system_error& e) {
-        std::cerr << "Connection error: " << e.what() << std::endl;
-        return false;
-    }
-}
+// bool TCP_To_Buoy(tcp::socket& socket){
+//     try{
+//         // Resolve the IP address and port number to an endpoint
+//         tcp::endpoint endpoint(boost::asio::ip::make_address(SERVER_IP), SERVER_PORT);
+//         socket.connect(endpoint);
+//         return true;
+//     } catch (const boost::system::system_error& e) {
+//         std::cerr << "Connection error: " << e.what() << std::endl;
+//         return false;
+//     }
+// }
 
-void start_udp_listener(boost::asio::io_context& io_context) {
-    io_context recv_context;
+void start_udp_listener(boost::asio::io_context& io_context, int argc, char *argv[]) {
     cv::namedWindow(RECEIVER_CAMERA_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
 
     ThreadSafeQueue frame_queue;
     CustomObserver observer(frame_queue);
 
-    Camera_UDP_RX receiver(recv_context, observer);
+    Camera_UDP_RX receiver(io_context, observer);
     receiver.setup_recv_sock(argc, argv, ip::udp::v4(), PORT);
 
-    std::thread recv_thread([&recv_context](){ recv_context.run(); });
+    std::thread recv_thread([&io_context](){ io_context.run(); });
     std::thread udp_thread([&receiver](){ receiver.start_receiving(); });
 
     cv::Mat frame;
@@ -121,7 +121,7 @@ void start_udp_listener(boost::asio::io_context& io_context) {
         }
     }
 
-    recv_context.stop();
+    io_context.stop();
     receiver.close_sock();
     recv_thread.join();
     udp_thread.join();
@@ -132,22 +132,22 @@ void start_udp_listener(boost::asio::io_context& io_context) {
 int main(int argc, char *argv[])
 {
     boost::asio::io_context io_context;
-    std::thread udp_thread(start_udp_listener, std::ref(io_context));
+    std::thread udp_thread(start_udp_listener, std::ref(io_context), argc, argv);
 
     QCoreApplication app(argc, argv);
-    tcp::socket socket(io_context);
+    //tcp::socket socket(io_context);
     SDL_Gamepad* gamepad = nullptr;
     std::stringstream ss;
     initialize_SDL(gamepad);
-    if(TCP_To_Buoy(socket) == false){
-        return 1;
-    }
+    // if(TCP_To_Buoy(socket) == false){
+    //     return 1;
+    // }
     std::string ID = "controller:1235";
-    boost::asio::write(socket, boost::asio::buffer(ID));
+    //boost::asio::write(socket, boost::asio::buffer(ID));
     while(true){
         SDL_PumpEvents();
         GetInput_Packed(gamepad, ss);
-        boost::asio::write(socket, boost::asio::buffer(ss.str()));
+        //boost::asio::write(socket, boost::asio::buffer(ss.str()));
         ss.str("");
         ss.clear();
         //std::cout << ss.str() << std::endl;
