@@ -15,6 +15,7 @@
 #include <atomic>
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
+#include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_tx.h"
 
 constexpr uint16_t PORT = 1234;
 constexpr const char* SERVER_IP = "169.233.116.98";
