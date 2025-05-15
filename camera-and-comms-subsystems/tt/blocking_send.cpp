@@ -57,6 +57,7 @@ int main()
  
         const std::string WIN = "Sender preview";
         cv::namedWindow(WIN, cv::WINDOW_NORMAL);
+        cv::resizeWindow(WIN,640,480);
         cv::startWindowThread();
 
         asio::io_context ctx;
