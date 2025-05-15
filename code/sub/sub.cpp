@@ -10,7 +10,8 @@
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
-
+using boost::asio::ip::udp;
+namespace asio = boost::asio;
 #define PORT 1234
 #define SERVER_IP "169.233.116.98"
 #define BUFFER_SIZE 4096
@@ -24,7 +25,6 @@
 
 #define RECEIVER_WINDOW_NAME "UDP Receiver Display"
 #define MAX_UDP_PACKET 1500
-#define PORT 1234
 
 struct FrameAssembler {
     std::map<int, std::vector<uchar>> chunks;
