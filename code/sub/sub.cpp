@@ -5,6 +5,7 @@
 #include <optional>
 #include <netinet/in.h>
 #include <sstream>
+#include <opencv2/opencv.hpp>
 #include <arpa/inet.h>
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
