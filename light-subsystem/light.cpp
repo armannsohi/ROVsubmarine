@@ -1,4 +1,4 @@
-#include "light.h"
+// #include "light.h"
 #include <stdio.h>
 #include <pigpio.h>
 
