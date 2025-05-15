@@ -15,16 +15,19 @@
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
-#define SERVER_IP   "169.233.121.120"  // <--- CHANGE THIS to your Pi's IP!
-// #define SERVER_PORT 123
-// #define UDP_PORT 1234
+#define SERVER_IP   "169.233.116.98"  // <--- CHANGE THIS to your Pi's IP!
+#define SERVER_PORT 1234
+#define UDP_PORT 1235
 #define ESC_KEYCODE 27
-#define PORT 1234
 using boost::asio::ip::tcp;
+using boost::asio::ip::udp;
 
 #define DEVICE_ID 0
 #define ESC_KEYCODE 27
 #define RECEIVER_CAMERA_WINDOW_NAME "Cam Display Recv"
+#define RECEIVER_WINDOW_NAME "UDP Receiver Display"
+#define MAX_UDP_PACKET 1500
+
 
 using namespace cv;
 using namespace boost::asio;
@@ -52,6 +55,19 @@ public:
     }
 };
 
+struct FrameAssembler {
+    std::map<int, std::vector<uchar>> chunks;
+    int total_packets = -1;
+    int packets_received = 0;
+    std::mutex mtx;
+
+    void reset() {
+        chunks.clear();
+        total_packets = -1;
+        packets_received = 0;
+    }
+};
+
 struct CustomObserver : Camera_UDP_RX::Observer {
     cv::Mat current_frame = cv::Mat(480,640,CV_8UC3);
     std::array<bool,480> is_received_row_indices = {{false}};
@@ -67,6 +83,8 @@ struct CustomObserver : Camera_UDP_RX::Observer {
 
         int16_t index_header = (uint8_t)(data[0]) | ((uint8_t)(data[1]) << 8);
         if (index_header < 0 || index_header >= 480) return; // safety check
+
+        //std::cout << index_header << "\n";
 
         const uchar* row_byte_arr = reinterpret_cast<const uchar*>(data + header_len);
         memcpy(current_frame.ptr(index_header), row_byte_arr, row_len);
@@ -86,70 +104,154 @@ struct CustomObserver : Camera_UDP_RX::Observer {
 
 
 
+bool TCP_To_Buoy(tcp::socket& socket){
+    try{
+        // Resolve the IP address and port number to an endpoint
+        tcp::endpoint endpoint(boost::asio::ip::make_address(SERVER_IP), SERVER_PORT);
+        socket.connect(endpoint);
+        return true;
+    } catch (const boost::system::system_error& e) {
+        std::cerr << "Connection error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
 // bool TCP_To_Buoy(tcp::socket& socket){
-//     try{
-//         // Resolve the IP address and port number to an endpoint
-//         tcp::endpoint endpoint(boost::asio::ip::make_address(SERVER_IP), SERVER_PORT);
-//         socket.connect(endpoint);
+//     try {
+//         boost::system::error_code ec;
+
+//         // Parse IPv6 address (handle scope ID with %interface for link-local addresses)
+//         boost::asio::ip::address server_address = boost::asio::ip::make_address(SERVER_IP, ec);
+//         if (ec) {
+//             std::cerr << "Invalid IPv6 address: " << ec.message() << std::endl;
+//             return false;
+//         }
+
+//         tcp::endpoint endpoint(server_address, SERVER_PORT);
+//         socket.open(tcp::v6(), ec);
+//         if (ec) {
+//             std::cerr << "Failed to open socket: " << ec.message() << std::endl;
+//             return false;
+//         }
+
+//         socket.connect(endpoint, ec);
+//         if (ec) {
+//             std::cerr << "Connection error: " << ec.message() << std::endl;
+//             return false;
+//         }
+
+//         std::cout << "Connected to " << SERVER_IP << " on port " << SERVER_PORT << std::endl;
 //         return true;
-//     } catch (const boost::system::system_error& e) {
-//         std::cerr << "Connection error: " << e.what() << std::endl;
+
+//     } catch (const std::exception& e) {
+//         std::cerr << "TCP exception: " << e.what() << std::endl;
 //         return false;
 //     }
 // }
 
-void start_udp_listener(boost::asio::io_context& io_context, int argc, char *argv[]) {
-    cv::namedWindow(RECEIVER_CAMERA_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
+void start_udp_listener(boost::asio::io_context& io_context) {
+    try {
+        udp::socket socket(io_context, udp::endpoint(udp::v4(), 1235));
+        socket.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
 
-    ThreadSafeQueue frame_queue;
-    CustomObserver observer(frame_queue);
+        cv::startWindowThread();
+        cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_NORMAL);
 
-    Camera_UDP_RX receiver(io_context, observer);
-    receiver.setup_recv_sock(argc, argv, ip::udp::v4(), PORT);
+        cv::resizeWindow(RECEIVER_WINDOW_NAME, 640, 480);
 
-    std::thread recv_thread([&io_context](){ io_context.run(); });
-    std::thread udp_thread([&receiver](){ receiver.start_receiving(); });
+        FrameAssembler assembler;
 
-    cv::Mat frame;
-    while(true) {
-        if(frame_queue.pop(frame)) {
-            cv::imshow(RECEIVER_CAMERA_WINDOW_NAME, frame);
-            if(cv::waitKey(1) == ESC_KEYCODE) break;
+        while (true) {
+            std::vector<char> buf(MAX_UDP_PACKET);
+            udp::endpoint sender_endpoint;
+            boost::system::error_code err;
+
+            size_t bytes_received = socket.receive_from(boost::asio::buffer(buf), sender_endpoint, 0, err);
+
+            if (err) {
+                std::cerr << "[UDP Receiver Error]: " << err.message() << std::endl;
+                continue;
+            }
+
+            if (bytes_received < 4) continue;
+
+            // Header parsing
+            int packet_idx = (uint8_t)buf[0] | ((uint8_t)buf[1] << 8);
+            int num_packets = (uint8_t)buf[2] | ((uint8_t)buf[3] << 8);
+
+            if (num_packets <= 0) continue;
+
+            {
+                std::lock_guard<std::mutex> lock(assembler.mtx);
+
+                if (assembler.total_packets == -1) assembler.total_packets = num_packets;
+                if (num_packets != assembler.total_packets) {
+                    assembler.reset();
+                    assembler.total_packets = num_packets;
+                }
+
+                // Store packet chunk
+                std::vector<uchar> chunk(buf.begin() + 4, buf.begin() + bytes_received);
+                assembler.chunks[packet_idx] = chunk;
+                assembler.packets_received++;
+
+                if (assembler.packets_received == assembler.total_packets) {
+                    std::vector<uchar> full_jpeg;
+                    for (int i = 0; i < assembler.total_packets; ++i) {
+                        auto it = assembler.chunks.find(i);
+                        if (it != assembler.chunks.end()) {
+                            full_jpeg.insert(full_jpeg.end(), it->second.begin(), it->second.end());
+                        } else {
+                            std::cerr << "[UDP Receiver] Missing packet " << i << "!" << std::endl;
+                        }
+                    }
+
+                    cv::Mat decoded_frame = cv::imdecode(full_jpeg, cv::IMREAD_COLOR);
+                    if (!decoded_frame.empty()) {
+                        cv::imshow(RECEIVER_WINDOW_NAME, decoded_frame);
+                        if (cv::waitKey(1) == ESC_KEYCODE) {
+                            break;
+                        }
+                    } else {
+                        std::cerr << "[UDP Receiver] JPEG decode failed!" << std::endl;
+                    }
+
+                    assembler.reset();
+                }
+            }
         }
-        else {
-            std::this_thread::sleep_for(std::chrono::milliseconds(5));
-        }
+
+        socket.close();
+    } catch (const std::exception& ex) {
+        std::cerr << "[Main Error]: " << ex.what() << std::endl;
     }
-
-    io_context.stop();
-    receiver.close_sock();
-    recv_thread.join();
-    udp_thread.join();
-    //cv::destroyAllWindows();
 }
+
 
 
 int main(int argc, char *argv[])
 {
     boost::asio::io_context io_context;
-    std::thread udp_thread(start_udp_listener, std::ref(io_context), argc, argv);
+    std::thread udp_thread(start_udp_listener, std::ref(io_context));
 
     QCoreApplication app(argc, argv);
-    //tcp::socket socket(io_context);
+    tcp::socket socket(io_context);
     SDL_Gamepad* gamepad = nullptr;
     std::stringstream ss;
+    std::string sensor_data;
     initialize_SDL(gamepad);
-    // if(TCP_To_Buoy(socket) == false){
-    //     return 1;
-    // }
+    if(TCP_To_Buoy(socket) == false){
+        return 1;
+    }
     std::string ID = "controller:1235";
-    //boost::asio::write(socket, boost::asio::buffer(ID));
+    boost::asio::write(socket, boost::asio::buffer(ID));
     while(true){
         SDL_PumpEvents();
         GetInput_Packed(gamepad, ss);
-        //boost::asio::write(socket, boost::asio::buffer(ss.str()));
+        boost::asio::write(socket, boost::asio::buffer(ss.str()));
         ss.str("");
         ss.clear();
+        boost::asio::read(socket, boost::asio::buffer(sensor_data));
         //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }

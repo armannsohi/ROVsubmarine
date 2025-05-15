@@ -6,18 +6,19 @@
 #include <netinet/in.h>
 #include <sstream>
 #include <arpa/inet.h>
-#include "/home/devin/cse123rov/servo-control/servo.h"
-#include "/home/devin/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
+#include "/home/devin2/cse123rov/servo-control/servo.h"
+#include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
+#include "home/devin2/cse123rov/code/attitude/BNO055/h"
 
 #define PORT 1234
-#define SERVER_IP "192.168.50.1"
+#define SERVER_IP "169.233.116.98"
 #define BUFFER_SIZE 4096
 
-#define TOP_SERVO 21
-#define DOWN_SERVO
-#define RIGHT_SERVO
-#define LEFT_SERVO 
-#define MOTOR 4
+#define TOP_SERVO 18
+#define DOWN_SERVO 24
+#define RIGHT_SERVO 1
+#define LEFT_SERVO 12
+#define MOTOR 14
 
 
 #define RECEIVER_WINDOW_NAME "UDP Receiver Display"
@@ -95,6 +96,7 @@ int main() {
         return 1;
     }
     // Read and display incoming data
+    setup();
     while (true) {
         memset(buffer, 0, BUFFER_SIZE);
         float input = 0.0f;
@@ -112,12 +114,11 @@ int main() {
         int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
 
         gpioServo(TOP_SERVO, X_pulse_width);
-        /*
         gpioServo(DOWN_SERVO, X_pulse_width);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
-        */
-        //gpioServo(LEFT_SERVO, Y_pulse_width);
+        gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
+        send(server_fd, sensor_query());
 
 
         // Camera TCP Sender CODE
