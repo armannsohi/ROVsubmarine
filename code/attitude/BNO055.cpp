@@ -1,5 +1,5 @@
 #include <wiringPiI2C.h>
-
+#include "BNO055.h"
 #include <string.h>
 #include <errno.h>
 /* For cout etc. */
