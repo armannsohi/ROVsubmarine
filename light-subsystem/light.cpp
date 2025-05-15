@@ -18,13 +18,13 @@ void light_off(){
     gpioWrite(LIGHT_GPIO_ADDR, 0);
 }
 
-int main(){
-    light_setup();
-    while(true){
-        light_on();
-        time_sleep(1);
-        light_off();
-        time_sleep(1);
-    }
+// int main(){
+//     light_setup();
+//     while(true){
+//         light_on();
+//         time_sleep(1);
+//         light_off();
+//         time_sleep(1);
+//     }
 
-}
+// }
