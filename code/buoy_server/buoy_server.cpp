@@ -20,6 +20,7 @@
 #define UDP_DEST_PORT 8009
 
 using boost::asio::ip::tcp;
+using boost::asio::ip::udp;
 namespace asio = boost::asio;
 
 std::mutex conn_mutex;

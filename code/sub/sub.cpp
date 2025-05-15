@@ -11,6 +11,7 @@
 #include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
 using boost::asio::ip::udp;
+using boost::asio::ip::udp;
 namespace asio = boost::asio;
 #define PORT 1234
 #define SERVER_IP "169.233.116.98"
