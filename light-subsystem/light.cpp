@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <pigpio.h>
 
-#define unsigned LIGHT_GPIO_ADDR
+#define unsigned LIGHT_GPIO_ADDR 16
 
 bool light_setup(){
     gpioInitialise();
@@ -19,7 +19,7 @@ void light_off(){
 }
 
 int main(){
-    setup();
+    light_setup();
     while(true){
         light_on();
         time_sleep(1);
