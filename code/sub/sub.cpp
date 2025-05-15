@@ -19,6 +19,24 @@
 #define LEFT_SERVO 
 #define MOTOR 4
 
+
+#define RECEIVER_WINDOW_NAME "UDP Receiver Display"
+#define MAX_UDP_PACKET 1500
+#define PORT 1234
+
+struct FrameAssembler {
+    std::map<int, std::vector<uchar>> chunks;
+    int total_packets = -1;
+    int packets_received = 0;
+    std::mutex mtx;
+
+    void reset() {
+        chunks.clear();
+        total_packets = -1;
+        packets_received = 0;
+    }
+};
+
 // Parses a float value from a line in the format: "Key:Value"
 // Returns `defaultValue` if parsing fails or the key isn't found
 float extractFloatValue(const std::string& msg, const std::string& key, float defaultValue = 0.0f) {
