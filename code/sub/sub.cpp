@@ -105,6 +105,7 @@ int main() {
         if (bytesReceived <= 0) {
             std::cerr << "Connection closed or error occurred.\n";
         }
+        std::cout << buffer << "\n";
         std::string msg(buffer);
         float X_input = extractFloatValue(msg, "Right Stick X:");
         float Y_input = extractFloatValue(msg, "Right Stick Y:");
