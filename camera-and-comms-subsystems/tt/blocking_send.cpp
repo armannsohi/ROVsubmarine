@@ -13,7 +13,7 @@ using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
 
-constexpr char   DEST_IP[] = "169.233.121.120";
+constexpr char   DEST_IP[] = "169.233.113.131";
 constexpr uint16_t DEST_PORT = 1234;
 constexpr char   VIDEO_FILE[] = "test_video2.mp4";
 constexpr int    JPEG_QUALITY = 80;
@@ -93,7 +93,7 @@ int main()
         while (cam.read(frame)) {
             cv::imshow(WIN, frame);                     
             q.push(frame.clone());                       
-            if (cv::waitKey(1) == 27) break;            
+            if (cv::waitKey(33) == 27) break;            
             if (sender_error)       break;
         }
 

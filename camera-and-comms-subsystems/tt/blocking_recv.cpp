@@ -54,7 +54,7 @@ int main(int argc, char** argv)
                 std::cerr << "decode failed (size " << len << ")\n";
                 continue;
             }
-            cv::imshow("Stream", current_frame);
+            //cv::imshow("Stream", current_frame);
 
             // Send decoded frame over UDP
             for(int i=0;i<current_frame.rows;i++){
@@ -72,7 +72,7 @@ int main(int argc, char** argv)
 
                 cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
             }
-            cv::waitKey(1);                                 
+            //cv::waitKey(1);                                 
         }
     }
     catch (const std::exception& ex) {
