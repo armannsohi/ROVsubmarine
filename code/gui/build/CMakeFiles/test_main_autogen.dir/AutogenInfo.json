@@ -240,6 +240,24 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsVersionlessTargets.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsMacros.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfig.cmake",
+		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgVersionlessTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfig.cmake",
+		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsVersionlessTargets.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/opencv4/OpenCVConfig-version.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/opencv4/OpenCVConfig.cmake",
 		"/usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake",
@@ -253,37 +271,6 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/boost_headers-1.83.0/boost_headers-config-version.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/boost_headers-1.83.0/boost_headers-config.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersion.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Config.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigExtras.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Targets.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6VersionlessTargets.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeature.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeatureCommon.cmake",
-		"/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicAppleHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFinalizerHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicPluginHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTargetHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFindPackageHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicDependencyHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTestHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicToolHelpers.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeHelpers.cmake",
-		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Dependencies.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfigVersion.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfigVersionImpl.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgConfig.cmake",
-		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgDependencies.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets-none.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgAdditionalTargetInfo.cmake",
-		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgVersionlessTargets.cmake",
 		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/resources.qrc"
 	],
 	"CMAKE_SOURCE_DIR" : "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui",
@@ -292,15 +279,15 @@
 	"HEADERS" : 
 	[
 		[
-			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.h",
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_AI.h",
 			"MU",
-			"TAO6M5APFN/moc_qfi_AI.cpp",
+			"GMD2T2NTPS/moc_qfi_AI.cpp",
 			null
 		],
 		[
-			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.h",
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_HI.h",
 			"MU",
-			"TAO6M5APFN/moc_qfi_HI.cpp",
+			"GMD2T2NTPS/moc_qfi_HI.cpp",
 			null
 		],
 		[
@@ -314,6 +301,12 @@
 			"MU",
 			"JMZ4PDOXZP/moc_StylesheetLoader.cpp",
 			null
+		],
+		[
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/TempBarWidget.h",
+			"MU",
+			"JMZ4PDOXZP/moc_TempBarWidget.cpp",
+			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
@@ -324,6 +317,7 @@
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
+		"QT_SVGWIDGETS_LIB",
 		"QT_SVG_LIB",
 		"QT_WIDGETS_LIB"
 	],
@@ -337,14 +331,17 @@
 	"MOC_INCLUDES" : 
 	[
 		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets",
-		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/QFlightControls",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls",
+		"/usr/include/qt6",
+		"/usr/include/qt6/QtSvg",
 		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
 		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
 		"/usr/include/x86_64-linux-gnu/qt6/QtGui",
-		"/usr/include/opencv4",
 		"/usr/include/x86_64-linux-gnu/qt6/QtSvg",
+		"/usr/include/x86_64-linux-gnu/qt6/QtSvgWidgets",
+		"/usr/include/opencv4",
 		"/usr/include",
 		"/usr/include/c++/13",
 		"/usr/include/x86_64-linux-gnu/c++/13",
@@ -386,12 +383,12 @@
 	"SOURCES" : 
 	[
 		[
-			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp",
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_AI.cpp",
 			"MU",
 			null
 		],
 		[
-			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp",
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_HI.cpp",
 			"MU",
 			null
 		],
@@ -402,6 +399,11 @@
 		],
 		[
 			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/StylesheetLoader.cpp",
+			"MU",
+			null
+		],
+		[
+			"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/TempBarWidget.cpp",
 			"MU",
 			null
 		],

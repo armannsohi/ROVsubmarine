@@ -13,12 +13,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # ---------------------------------------------------------------------------
 # 1.  Qt 5/6 Widgets (whichever is found first)
 # ---------------------------------------------------------------------------
-find_package(Qt6 COMPONENTS Widgets QUIET)
+find_package(Qt6 COMPONENTS Widgets Svg SvgWidgets QUIET)
 if (NOT Qt6_FOUND)
-    find_package(Qt5 REQUIRED COMPONENTS Widgets)
+    find_package(Qt5 REQUIRED COMPONENTS Widgets Svg)
     set(QT_LIB Qt5::Widgets)
+    set(QT_SVG_LIB Qt5::Svg)
 else()
     set(QT_LIB Qt6::Widgets)
+    set(QT_SVG_LIB Qt6::Svg)
+    set(QT_SVGW_LIB Qt6::SvgWidgets)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -43,8 +46,6 @@ if (SDL3_FOUND)
     message(STATUS "Found SDL ${SDL3_VERSION}")
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Svg)
-
 # ---------------------------------------------------------------------------
 # 3.  Sources
 # ---------------------------------------------------------------------------
@@ -52,24 +53,29 @@ set(SOURCES
     test_main.cpp
     custom-widgets/ReactiveLabel.cpp
     custom-widgets/StylesheetLoader.cpp
+    custom-widgets/TempBarWidget.cpp
     resources/resources.qrc
 
     # headers containing Q_OBJECT
     custom-widgets/ReactiveLabel.h
     custom-widgets/StylesheetLoader.h
+    custom-widgets/TempBarWidget.h
 
     # Add QFlightControls sources
-    custom-widgets/QFlightControls/qfi_AI.cpp
-    custom-widgets/QFlightControls/qfi_HI.cpp
+    custom-widgets/QFlightControls/qfi/qfi_AI.cpp
+    custom-widgets/QFlightControls/qfi/qfi_HI.cpp
 )
 
 add_executable(test_main ${SOURCES})
 
 target_include_directories(test_main PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets
-    ${CMAKE_CURRENT_SOURCE_DIR}/QFlightControls
+    ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets/QFlightControls
     ${Boost_INCLUDE_DIRS}
+    /usr/include/qt6
+    /usr/include/qt6/QtSvg
 )
+
 
 # ---------------------------------------------------------------------------
 # 4.  Link everything we actually found
@@ -77,7 +83,9 @@ target_include_directories(test_main PRIVATE
 target_link_libraries(test_main
     PRIVATE
         ${QT_LIB}
-        Boost::boost          # header-only target is always present when Boost is found
+        ${QT_SVG_LIB}
+        ${QT_SVGW_LIB}
+        Boost::boost
 )
 
 if (OpenCV_FOUND)
@@ -87,8 +95,6 @@ endif()
 if (SDL3_FOUND)
     target_link_libraries(test_main PRIVATE SDL3::SDL3)
 endif()
-
-target_link_libraries(test_main PRIVATE Qt6::Svg)
 
 # ---------------------------------------------------------------------------
 # 5.  (Optional) print a summary at configure time

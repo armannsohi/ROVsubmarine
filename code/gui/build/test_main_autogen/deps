@@ -3,14 +3,17 @@ test_main_autogen/timestamp: \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/3.28.3/CMakeSystem.cmake \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/test_main_autogen/moc_predefs.h \
-	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.cpp \
-	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_AI.h \
-	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.cpp \
-	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi_HI.h \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_AI.cpp \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_AI.h \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_HI.cpp \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_HI.h \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/QFlightControls/qfi/qfi_defs.h \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/ReactiveLabel.cpp \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/ReactiveLabel.h \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/StylesheetLoader.cpp \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/StylesheetLoader.h \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/TempBarWidget.cpp \
+	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/custom-widgets/TempBarWidget.h \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/resources.qrc \
 	/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/test_main.cpp \
 	/usr/include/alloca.h \
@@ -438,6 +441,7 @@ test_main_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpainter.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpainterpath.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpalette.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpen.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpicture.h \
@@ -458,6 +462,10 @@ test_main_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvector2d.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvectornd.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtSvgWidgets/QGraphicsSvgItem \
+	/usr/include/x86_64-linux-gnu/qt6/QtSvgWidgets/qgraphicssvgitem.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtSvgWidgets/qtsvgwidgetsexports.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtSvgWidgets/qtsvgwidgetsglobal.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QGraphicsView \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel \
@@ -465,6 +473,7 @@ test_main_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractscrollarea.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qframe.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicsitem.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicsscene.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicsview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlabel.h \
@@ -566,6 +575,14 @@ test_main_autogen/timestamp: \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets-none.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Svg/Qt6SvgVersionlessTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsAdditionalTargetInfo.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfig.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfigVersion.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsConfigVersionImpl.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsDependencies.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsTargets-none.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6SvgWidgets/Qt6SvgWidgetsVersionlessTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \

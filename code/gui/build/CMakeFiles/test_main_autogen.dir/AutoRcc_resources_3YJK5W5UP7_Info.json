@@ -8,7 +8,15 @@
 	"INCLUDE_DIR" : "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/test_main_autogen/include",
 	"INPUTS" : 
 	[
-		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/main_styles.qss"
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/main_styles.qss",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/hi/hi_face.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/hi/hi_case.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/hi/hi.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/ai/ai_case.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/ai/ai_back.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/ai/ai.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/ai/ai_face.svg",
+		"/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/resources/images/ai/ai_ring.svg"
 	],
 	"LOCK_FILE" : "/mnt/c/Users/devhu/Downloads/cse123rov/code/gui/build/CMakeFiles/test_main_autogen.dir/AutoRcc_resources_3YJK5W5UP7_Lock.lock",
 	"MULTI_CONFIG" : false,
