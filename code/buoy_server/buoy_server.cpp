@@ -6,16 +6,44 @@
 #include <vector>
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <condition_variable>
+#include <queue>
+#include <opencv2/opencv.hpp>
 
 #define SERVER_PORT 1234
 #define BUFFER_SIZE 65536
 #define RESOLUTION_WIDTH 640
+
+#define RECEIVER_WINDOW_NAME "TCP Receiver Display"
+#define UDP_DEST_PORT 8009
 
 std::mutex conn_mutex;
 int tcp_controller = -1, tcp_sub = -1;
 sockaddr_in udp_controller_addr{};
 bool udp_controller_ready = false;
 int udp_sock;
+
+class ThreadSafeQueue {
+    std::queue<cv::Mat> q_;
+    std::mutex m_;
+    std::condition_variable cv_;
+public:
+    void push(const cv::Mat &frame) {
+        {
+            std::lock_guard<std::mutex> lock(m_);
+            q_.push(frame.clone());
+        }
+        cv_.notify_one();
+    }
+
+    bool pop(cv::Mat &frame) {
+        std::unique_lock<std::mutex> lock(m_);
+        if (q_.empty()) return false;
+        frame = std::move(q_.front());
+        q_.pop();
+        return true;
+    }
+};
 
 void handle_TCP_from_controller()
 {
@@ -36,48 +64,8 @@ void handle_TCP_from_controller()
     tcp_controller = -1;
 }
 
-void handle_TCP_from_sub()
-{
-    constexpr size_t row_size = 2 + RESOLUTION_WIDTH * 3; // 2 bytes header + 3 bytes per pixel (assuming RGB)
-    std::vector<uint8_t> recv_buffer(BUFFER_SIZE); // reserve space
-    size_t buffer_data_len = 0;
+void handle_TCP_from_sub(){
 
-    while (true)
-    {
-        ssize_t bytes = recv(tcp_sub, recv_buffer.data() + buffer_data_len, BUFFER_SIZE - buffer_data_len, 0);
-        //std::cout << "\n";
-        if (bytes <= 0) {
-            close(tcp_sub);
-            tcp_sub = -1;
-            pthread_exit(NULL);
-        }
-
-        buffer_data_len += bytes;
-
-        // Process complete rows
-        while (buffer_data_len >= row_size)
-        {
-            // We have at least one full row
-            const uint8_t* row_ptr = recv_buffer.data();
-
-            uint16_t row_index = row_ptr[0] | (row_ptr[1] << 8);
-            std::cout << row_index << std::endl;
-
-            const uint8_t* pixel_data = row_ptr + 2;
-
-            // You can forward this row via UDP
-            if (udp_controller_ready) {
-                sendto(udp_sock, row_ptr, row_size, 0, (sockaddr *)&udp_controller_addr, sizeof(udp_controller_addr));
-            }
-
-            // Shift remaining bytes left
-            memmove(recv_buffer.data(), recv_buffer.data() + row_size, buffer_data_len - row_size);
-            buffer_data_len -= row_size;
-        }
-    }
-
-    close(tcp_sub);
-    tcp_sub = -1;
 }
 
 int main()
