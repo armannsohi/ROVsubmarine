@@ -150,6 +150,7 @@ struct CustomObserver : Camera_UDP_RX::Observer {
 
 int main(int argc, char** argv){
     io_context recv_context;
+    cv::startWindowThread();
     cv::namedWindow(RECEIVER_CAMERA_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
 
     ThreadSafeQueue frame_queue;
