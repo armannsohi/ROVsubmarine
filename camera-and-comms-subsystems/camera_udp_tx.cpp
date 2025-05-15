@@ -73,8 +73,8 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     const char* send_buoy_msg = argv[3];
 
     // Setup buoy send socket address
-    struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port), .sin_addr = inet_addr("169.233.123.0")};
-    //send_addr = buoy_addr;
+    struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port), .sin_addr = inet_aton("169.233.123.0")};
+    send_addr = buoy_addr;
 
     // Check if buoy IP address can be converted to binary
     if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr)) <= 0) {
@@ -140,7 +140,7 @@ void Camera_UDP_TX::setup_send_sock(int &sock_fd, sockaddr_in *send_addr){
 
     // Setup buoy send socket address
     struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = send_addr->sin_port, .sin_addr = send_addr->sin_addr};
-    send_addr = buoy_addr;
+    //send_addr = buoy_addr;
 
     // Socket creation
     int send_sock_fd = socket(AF_INET,SOCK_DGRAM,0);
