@@ -147,7 +147,6 @@ int main(int argc, char** argv) {
         });
         
 
-        // Main control loop (optional: display frame if you want)
         //cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
         //cv::startWindowThread();
         cv::Mat last_frame;
