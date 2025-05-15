@@ -161,10 +161,10 @@ string sensor_query(void){
 	return out;
 }
 
-int main(){
-	/* Initialize the register, set the operation mode. */
-	setup();
-	while(true){
-		cout << sensor_query() << endl;
-	}
-}
+// int main(){
+// 	/* Initialize the register, set the operation mode. */
+// 	setup();
+// 	while(true){
+// 		cout << sensor_query() << endl;
+// 	}
+// }
