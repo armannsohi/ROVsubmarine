@@ -103,12 +103,12 @@ void handle_TCP_from_sub(){
 
                     std::vector<uchar> jpeg(len);
                     ssize_t bytes_read_from_sub = asio::read(socket, asio::buffer(jpeg));
-                    if (std::string(jpeg.begin(), jpeg.begin() + std::min<size_t>(6, bytes_read_from_sub)) == "Sensor"){
-                        if (udp_controller_ready){
-                            send(tcp_controller, jpeg.data(), bytes_read_from_sub, 0);
-                        }
-                        continue;
-                    }
+                    // if (std::string(jpeg.begin(), jpeg.begin() + std::min<size_t>(6, bytes_read_from_sub)) == "Sensor"){
+                    //     if (udp_controller_ready){
+                    //         send(tcp_controller, jpeg.data(), bytes_read_from_sub, 0);
+                    //     }
+                    //     continue;
+                    // }
 
                     cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
                     if (decoded_frame.empty()) {
