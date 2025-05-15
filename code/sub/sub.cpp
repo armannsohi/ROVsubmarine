@@ -13,7 +13,7 @@
 using boost::asio::ip::udp;
 namespace asio = boost::asio;
 #define PORT 1234
-#define SERVER_IP "169.233.116.98"
+#define SERVER_IP "127.0.0.1"
 #define BUFFER_SIZE 4096
 
 #define TOP_SERVO 18
