@@ -10,6 +10,7 @@
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
+#include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_tx.h"
 using boost::asio::ip::udp;
 using boost::asio::ip::udp;
 namespace asio = boost::asio;
