@@ -8,6 +8,7 @@
 #include <arpa/inet.h>
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/code/attitude/BNO055.h"
+#include "/home/devin2/cse123rov/light-subsystem/light.h"
 
 
 #define PORT 1239
