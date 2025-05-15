@@ -8,7 +8,7 @@
 #include <arpa/inet.h>
 #include "/home/devin2/cse123rov/servo-control/servo.h"
 #include "/home/devin2/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
-#include "home/devin2/cse123rov/code/attitude/BNO055.h"
+#include "/home/devin2/cse123rov/code/attitude/BNO055.h"
 
 #define PORT 1234
 #define SERVER_IP "169.233.116.98"
