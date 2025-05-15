@@ -151,7 +151,7 @@ bool TCP_To_Buoy(tcp::socket& socket){
 
 void start_udp_listener(boost::asio::io_context& io_context) {
     try {
-        udp::socket socket(io_context, udp::endpoint(udp::v4(), 1235));
+        udp::socket socket(io_context, udp::endpoint(udp::v4(), 1234));
         socket.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
 
         cv::startWindowThread();
@@ -173,6 +173,8 @@ void start_udp_listener(boost::asio::io_context& io_context) {
                 continue;
             }
 
+
+            std::cout << "Camera frame packet received\n";
             if (bytes_received < 4) continue;
 
             // Header parsing
