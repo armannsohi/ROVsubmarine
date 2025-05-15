@@ -118,7 +118,8 @@ int main() {
         gpioServo(RIGHT_SERVO, Y_pulse_width);
         gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
-        send(server_fd, sensor_query());
+        std::string query = sensor_query();
+        send(server_fd, query.c_str(), query.size(), 0);
 
 
         // Camera TCP Sender CODE
