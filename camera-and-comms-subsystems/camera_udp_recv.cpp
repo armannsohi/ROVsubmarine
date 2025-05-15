@@ -67,7 +67,9 @@ struct CustomObserver : Camera_UDP_RX::Observer {
 
         int16_t index_header = (uint8_t)(data[0]) | ((uint8_t)(data[1]) << 8);
         if (index_header < 0 || index_header >= 480) return; // safety check
-        std::cout << index_header << "\n";
+
+        //std::cout << index_header << "\n";
+
         const uchar* row_byte_arr = reinterpret_cast<const uchar*>(data + header_len);
         memcpy(current_frame.ptr(index_header), row_byte_arr, row_len);
 
