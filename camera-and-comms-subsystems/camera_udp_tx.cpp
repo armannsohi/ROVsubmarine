@@ -73,12 +73,11 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     const char* send_buoy_msg = argv[3];
 
     // Setup buoy send socket address
-    //struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port)};
-    send_addr.sin_family = AF_INET;
-    send_addr.sin_port = htons(buoy_port);
+    struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port), .sin_addr = inet_aton("169.233.123.0")};
+    send_addr = buoy_addr;
 
     // Check if buoy IP address can be converted to binary
-    if(inet_pton(AF_INET,buoy_ip, &(send_addr.sin_addr)) <= 0) {
+    if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr)) <= 0) {
         printf("Error: Invalid, but correctly formatted buoy IP address.\n");
         exit(EXIT_FAILURE);
     }
@@ -97,7 +96,6 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     printf("Success: Created buoy sender socket.\n");
     fflush(stdout);
 }
-
 
 void Camera_UDP_TX::cleanup_send(int sock_fd)
 {
@@ -135,26 +133,4 @@ void Camera_UDP_TX::send_udp_frame(void){
 
 void Camera_UDP_TX::cleanup(void){
     if(cam_udp_tx != nullptr) delete cam_udp_tx;
-}
-
-void Camera_UDP_TX::setup_send_sock(int &sock_fd, sockaddr_in *send_addr){
-
-
-    // Setup buoy send socket address
-    struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = send_addr->sin_port, .sin_addr = send_addr->sin_addr};
-    //send_addr = buoy_addr;
-
-    // Socket creation
-    int send_sock_fd = socket(AF_INET,SOCK_DGRAM,0);
-
-    if(send_sock_fd < 0){
-        printf("Error: Unable to create the socket for sending camera frames to the buoy.\n");
-        exit(EXIT_FAILURE);
-    }
-
-    // Save send_sock_fd to caller for cleanup
-    sock_fd = send_sock_fd;
-
-    printf("Success: Created buoy sender socket.\n");
-    fflush(stdout);
 }

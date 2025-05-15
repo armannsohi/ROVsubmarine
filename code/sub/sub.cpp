@@ -6,18 +6,19 @@
 #include <netinet/in.h>
 #include <sstream>
 #include <arpa/inet.h>
-#include "/home/devin/cse123rov/servo-control/servo.h"
-#include "/home/devin/cse123rov/camera-and-comms-subsystems/camera_tcp_connection.h"
+#include "/home/devin2/cse123rov/servo-control/servo.h"
+#include "/home/devin2/cse123rov/code/attitude/BNO055.h"
+
 
 #define PORT 1234
 #define SERVER_IP "192.168.50.1"
 #define BUFFER_SIZE 4096
 
-#define TOP_SERVO 21
-#define DOWN_SERVO
-#define RIGHT_SERVO
-#define LEFT_SERVO 
-#define MOTOR 4
+#define TOP_SERVO 18
+#define DOWN_SERVO 24
+#define RIGHT_SERVO 12
+#define LEFT_SERVO 1
+#define MOTOR 14
 
 // Parses a float value from a line in the format: "Key:Value"
 // Returns `defaultValue` if parsing fails or the key isn't found
@@ -62,7 +63,7 @@ int main() {
     address.sin_family = AF_INET;
     address.sin_port = htons(PORT);
     inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
-
+    setup();
 
     if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
     {
@@ -94,14 +95,14 @@ int main() {
         int P_pulse_width = motor_input_to_pulse(P_input * -1.0f);
 
         gpioServo(TOP_SERVO, X_pulse_width);
-        /*
         gpioServo(DOWN_SERVO, X_pulse_width);
         gpioServo(RIGHT_SERVO, Y_pulse_width);
-        */
-        //gpioServo(LEFT_SERVO, Y_pulse_width);
+        
+        gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
-
-        send(server_fd, "hi", 2, 0);
+        std::string query;
+        query = sensor_query();
+        send(server_fd, query.c_str(), query.size(), 0);
     }
     close(server_fd);
     return 0;
