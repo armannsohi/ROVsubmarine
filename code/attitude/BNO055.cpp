@@ -165,6 +165,6 @@ int main(){
 	/* Initialize the register, set the operation mode. */
 	setup();
 	while(true){
-		printf(sensor_query());
+		cout << sensor_query() << endl;
 	}
 }
