@@ -66,11 +66,13 @@ include CMakeFiles/test_main_autogen_timestamp_deps.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/test_main_autogen_timestamp_deps.dir/progress.make
 
+CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
-CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
-CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
+CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.4.2
+CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6SvgWidgets.so.6.4.2
 CMakeFiles/test_main_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
 
 test_main_autogen_timestamp_deps: CMakeFiles/test_main_autogen_timestamp_deps

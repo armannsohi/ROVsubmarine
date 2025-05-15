@@ -9,7 +9,7 @@
 #include<iostream>
 
 #define PORT 1234 // Port number for connection between Rasperry Pi's
-#define RX_IP_ADDR "169.233.123.0" // IPv4 for the receiver Rasperry Pi
+#define RX_IP_ADDR "169.233.127.210" // IPv4 for the receiver Rasperry Pi
 
 class Camera_UDP_TX{
 public:

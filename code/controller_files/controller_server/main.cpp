@@ -15,9 +15,9 @@
 #include "C:/Users/arman/cse123/cse123rov/code/controller_files/controller.h"
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 
-#define SERVER_IP   "169.233.113.131"  // <--- CHANGE THIS to your Pi's IP!
-#define SERVER_PORT 1234
-#define UDP_PORT 1235
+#define SERVER_IP   "169.233.116.98"  // <--- CHANGE THIS to your Pi's IP!
+#define SERVER_PORT 1239
+#define UDP_PORT 1234
 #define ESC_KEYCODE 27
 using boost::asio::ip::tcp;
 using boost::asio::ip::udp;
@@ -151,7 +151,7 @@ bool TCP_To_Buoy(tcp::socket& socket){
 
 void start_udp_listener(boost::asio::io_context& io_context) {
     try {
-        udp::socket socket(io_context, udp::endpoint(udp::v4(), 1235));
+        udp::socket socket(io_context, udp::endpoint(udp::v4(), 1234));
         socket.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
 
         cv::startWindowThread();
@@ -173,6 +173,8 @@ void start_udp_listener(boost::asio::io_context& io_context) {
                 continue;
             }
 
+
+            std::cout << "Camera frame packet received\n";
             if (bytes_received < 4) continue;
 
             // Header parsing
@@ -252,6 +254,7 @@ int main(int argc, char *argv[])
         ss.str("");
         ss.clear();
         boost::asio::read(socket, boost::asio::buffer(sensor_data));
+        std::cout << sensor_data <<std::endl;
         //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }

@@ -8,7 +8,7 @@
 #include <atomic>
 #include <condition_variable>
 
-#include "camera_udp_tx.h"  
+#include "../camera_udp_tx.h"  
 
 using boost::asio::ip::tcp;
 namespace asio = boost::asio;
@@ -70,6 +70,8 @@ int main(int argc, char** argv) {
 
                     std::vector<uchar> jpeg(len);
                     asio::read(socket, asio::buffer(jpeg));
+
+                    std::cout << "CAM BUOY RECEIVED\n";
 
                     cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
                     if (decoded_frame.empty()) {

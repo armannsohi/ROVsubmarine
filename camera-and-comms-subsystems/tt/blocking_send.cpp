@@ -13,7 +13,7 @@ using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
 
-constexpr char   DEST_IP[] = "127.0.0.1";
+constexpr char   DEST_IP[] = "169.233.116.98";
 constexpr uint16_t DEST_PORT = 1234;
 constexpr char   VIDEO_FILE[] = "test_video2.mp4";
 constexpr int    JPEG_QUALITY = 80;
@@ -49,7 +49,7 @@ int main()
 {
     try {
         
-        cv::VideoCapture cam(0);
+        cv::VideoCapture cam(VIDEO_FILE);
         if (!cam.isOpened()) {
             std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
             return EXIT_FAILURE;
