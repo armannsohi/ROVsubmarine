@@ -73,11 +73,12 @@ void Camera_UDP_TX::setup_send_sock(int argc, char **argv, int &sock_fd, sockadd
     const char* send_buoy_msg = argv[3];
 
     // Setup buoy send socket address
-    struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port), .sin_addr = inet_aton("169.233.123.0")};
-    send_addr = buoy_addr;
+    //struct sockaddr_in buoy_addr = {.sin_family = AF_INET, .sin_port = htons(buoy_port)};
+    send_addr.sin_family = AF_INET;
+    send_addr.sin_port = htons(buoy_port);
 
     // Check if buoy IP address can be converted to binary
-    if(inet_pton(AF_INET,buoy_ip, &(buoy_addr.sin_addr)) <= 0) {
+    if(inet_pton(AF_INET,buoy_ip, &(send_addr.sin_addr)) <= 0) {
         printf("Error: Invalid, but correctly formatted buoy IP address.\n");
         exit(EXIT_FAILURE);
     }
