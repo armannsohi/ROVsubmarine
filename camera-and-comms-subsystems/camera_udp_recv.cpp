@@ -50,19 +50,20 @@ int main(int argc, char** argv) {
                 continue;
             }
 
-            if (bytes_received < 4) continue; // header check
+            if (bytes_received < 4) continue; // must at least have header
 
             // Parse header
             int packet_idx = (uint8_t)buf[0] | ((uint8_t)buf[1] << 8);
             int num_packets = (uint8_t)buf[2] | ((uint8_t)buf[3] << 8);
 
-            if (num_packets <= 0) continue; 
+            if (num_packets <= 0) continue; // invalid
 
             {
                 std::lock_guard<std::mutex> lock(assembler.mtx);
 
-                if (assembler.total_packets == -1) assembler.total_packets = num_packets;
-                
+                if (assembler.total_packets == -1) {
+                    assembler.total_packets = num_packets;
+                }
 
                 if (num_packets != assembler.total_packets) {
                     assembler.reset(); // mismatch! Start over
@@ -75,25 +76,21 @@ int main(int argc, char** argv) {
                 assembler.packets_received++;
 
                 if (assembler.packets_received == assembler.total_packets) {
-                    
+                   
                     std::vector<uchar> full_jpeg;
                     for (int i = 0; i < assembler.total_packets; ++i) {
                         auto it = assembler.chunks.find(i);
-                        if (it != assembler.chunks.end()) {
-                            full_jpeg.insert(full_jpeg.end(), it->second.begin(), it->second.end());
-                        } else {
-                            std::cerr << "[UDP Receiver] Missing packet " << i << "!" << std::endl;
-                        }
+                        if (it != assembler.chunks.end()) full_jpeg.insert(full_jpeg.end(), it->second.begin(), it->second.end());
+                        else std::cerr << "[UDP Receiver] Missing packet " << i << "!" << std::endl;   
                     }
 
                     cv::Mat decoded_frame = cv::imdecode(full_jpeg, cv::IMREAD_COLOR);
                     if (!decoded_frame.empty()) {
                         cv::imshow(RECEIVER_WINDOW_NAME, decoded_frame);
-                        if (cv::waitKey(1) == 27) { break; 
-                    } else {
-                        std::cerr << "[UDP Receiver] JPEG decode failed!" << std::endl;
-                    }
-
+                        if (cv::waitKey(1) == 27) break; 
+                        
+                    } else std::cerr << "[UDP Receiver] JPEG decode failed!" << std::endl;
+                    
                     assembler.reset();
                 }
             }
