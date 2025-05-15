@@ -252,6 +252,7 @@ int main(int argc, char *argv[])
         ss.str("");
         ss.clear();
         boost::asio::read(socket, boost::asio::buffer(sensor_data));
+        std::cout <<sensor_data.str() <<std::endl;
         //std::cout << ss.str() << std::endl;
         QThread::msleep(100);
     }
