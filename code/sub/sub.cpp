@@ -63,7 +63,7 @@ int main() {
     address.sin_family = AF_INET;
     address.sin_port = htons(PORT);
     inet_pton(AF_INET, SERVER_IP, &address.sin_addr);
-    setup();
+    //setup();
 
     if (connect(server_fd, (sockaddr *)&address, addrlen) == -1)
     {
@@ -100,9 +100,9 @@ int main() {
         
         gpioServo(LEFT_SERVO, Y_pulse_width);
         gpioServo(MOTOR, P_pulse_width);
-        std::string query;
-        query = sensor_query();
-        send(server_fd, query.c_str(), query.size(), 0);
+        //std::string query;
+        //query = sensor_query();
+        //send(server_fd, query.c_str(), query.size(), 0);
         //send(server_fd, "hi", 2, 0);
     }
     close(server_fd);
