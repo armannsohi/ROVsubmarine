@@ -26,17 +26,36 @@ namespace asio = boost::asio;
 #define RECEIVER_WINDOW_NAME "UDP Receiver Display"
 #define MAX_UDP_PACKET 1500
 
-struct FrameAssembler {
-    std::map<int, std::vector<uchar>> chunks;
-    int total_packets = -1;
-    int packets_received = 0;
-    std::mutex mtx;
+constexpr char DEST_IP[] = "127.0.0.1";
+#define uint16_t DEST_PORT = 1234;
+constexpr char VIDEO_FILE[] = "test_video2.mp4";
+#define JPEG_QUALITY = 80;
 
-    void reset() {
-        chunks.clear();
-        total_packets = -1;
-        packets_received = 0;
+class FrameQueue {
+    std::deque<cv::Mat>            q_;
+    std::mutex                     m_;
+    std::condition_variable        cv_;
+    const std::size_t              MAX_DEPTH_ = 4;   
+
+public:
+    void push(cv::Mat f) {
+        std::lock_guard lk(m_);
+        if (q_.size() >= MAX_DEPTH_)
+            q_.pop_front();                          
+        q_.push_back(std::move(f));
+        cv_.notify_one();
     }
+
+    bool pop(cv::Mat &out) {                         
+        std::unique_lock lk(m_);
+        cv_.wait(lk, [&]{ return !q_.empty(); });
+        if (q_.front().empty()) return false;        
+        out = std::move(q_.front());
+        q_.pop_front();
+        return true;
+    }
+
+    void close() { push(cv::Mat()); }               
 };
 
 // Parses a float value from a line in the format: "Key:Value"
@@ -126,77 +145,66 @@ int main() {
 
         // Camera TCP Sender CODE
         try {
-            asio::io_context io_context;
-            udp::socket socket(io_context, udp::endpoint(udp::v4(), PORT));
-            socket.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
-    
-            cv::startWindowThread();
-            cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
-    
-            FrameAssembler assembler;
-    
-            while (true) {
-                std::vector<char> buf(MAX_UDP_PACKET);
-                udp::endpoint sender_endpoint;
-                boost::system::error_code err;
-    
-                size_t bytes_received = socket.receive_from(asio::buffer(buf), sender_endpoint, 0, err);
-    
-                if (err) {
-                    std::cerr << "[UDP Receiver Error]: " << err.message() << std::endl;
-                    continue;
-                }
-    
-                if (bytes_received < 4) continue; // must at least have header
-    
-                // Parse header
-                int packet_idx = (uint8_t)buf[0] | ((uint8_t)buf[1] << 8);
-                int num_packets = (uint8_t)buf[2] | ((uint8_t)buf[3] << 8);
-    
-                if (num_packets <= 0) continue; // invalid
-    
-                {
-                    std::lock_guard<std::mutex> lock(assembler.mtx);
-    
-                    if (assembler.total_packets == -1) {
-                        assembler.total_packets = num_packets;
-                    }
-    
-                    if (num_packets != assembler.total_packets) {
-                        assembler.reset(); // mismatch! Start over
-                        assembler.total_packets = num_packets;
-                    }
-    
-                    // Store chunk
-                    std::vector<uchar> chunk(buf.begin() + 4, buf.begin() + bytes_received);
-                    assembler.chunks[packet_idx] = chunk;
-                    assembler.packets_received++;
-    
-                    if (assembler.packets_received == assembler.total_packets) {
-                       
-                        std::vector<uchar> full_jpeg;
-                        for (int i = 0; i < assembler.total_packets; ++i) {
-                            auto it = assembler.chunks.find(i);
-                            if (it != assembler.chunks.end()) full_jpeg.insert(full_jpeg.end(), it->second.begin(), it->second.end());
-                            else std::cerr << "[UDP Receiver] Missing packet " << i << "!" << std::endl;   
-                        }
-    
-                        cv::Mat decoded_frame = cv::imdecode(full_jpeg, cv::IMREAD_COLOR);
-                        if (!decoded_frame.empty()) {
-                            cv::imshow(RECEIVER_WINDOW_NAME, decoded_frame);
-                            if (cv::waitKey(1) == 27) break; 
-                            
-                        } else std::cerr << "[UDP Receiver] JPEG decode failed!" << std::endl;
-                        
-                        assembler.reset();
-                    }
-                }
+        
+            cv::VideoCapture cam(0);
+            if (!cam.isOpened()) {
+                std::cerr << "Cannot open video source: " << VIDEO_FILE << '\n';
+                return EXIT_FAILURE;
             }
     
-            socket.close();
+            cam.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+            cam.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
+     
+            const std::string WIN = "Sender preview";
+            cv::namedWindow(WIN, cv::WINDOW_NORMAL);
+            cv::resizeWindow(WIN,640,480);
+            cv::startWindowThread();
+    
+            asio::io_context ctx;
+            tcp::socket sock(ctx);
+            sock.connect({asio::ip::make_address(DEST_IP), DEST_PORT});
+            sock.set_option(tcp::no_delay(true));
+            std::cout << "[Sender] Connected to " << DEST_IP << ':' << DEST_PORT << '\n';
+    
+            FrameQueue q;
+            std::atomic<bool> sender_error{false};
+    
+            std::thread sender([&]{
+                try {
+                    cv::Mat              frame;
+                    std::vector<uchar>   jpeg;
+                    while (q.pop(frame)) {
+            
+                        cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, JPEG_QUALITY});
+    
+                       
+                        uint32_t sz_be = htonl(static_cast<uint32_t>(jpeg.size()));
+                        asio::write(sock, asio::buffer(&sz_be, sizeof sz_be));
+                        asio::write(sock, asio::buffer(jpeg));
+                    }
+                }
+                catch (const std::exception& e) {
+                    std::cerr << "sender thread: " << e.what() << '\n';
+                    sender_error = true;
+                }
+            });
+    
+    
+            cv::Mat frame;
+            while (cam.read(frame)) {
+                cv::imshow(WIN, frame);                     
+                q.push(frame.clone());                       
+                if (cv::waitKey(33) == 27) break;            
+                if (sender_error)       break;
+            }
+    
+          
+            q.close();             
+            sender.join();
+            cv::destroyAllWindows();
         }
-        catch (const std::exception& ex) {
-            std::cerr << "[Main Error]: " << ex.what() << std::endl;
+        catch (const std::exception& err) {
+            std::cerr << "sender: " << err.what() << '\n';
         }
     }
     close(server_fd);
