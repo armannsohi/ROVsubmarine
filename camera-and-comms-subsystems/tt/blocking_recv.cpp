@@ -71,6 +71,8 @@ int main(int argc, char** argv) {
                     std::vector<uchar> jpeg(len);
                     asio::read(socket, asio::buffer(jpeg));
 
+                    std::cout << "CAM BUOY RECEIVED\n";
+
                     cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
                     if (decoded_frame.empty()) {
                         std::cerr << "[TCP Receiver Thread] Decode failed." << std::endl;
