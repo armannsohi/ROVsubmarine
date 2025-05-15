@@ -2,81 +2,137 @@
 #include <opencv2/opencv.hpp>
 #include <iostream>
 #include <vector>
+#include <thread>
+#include <mutex>
+#include <queue>
+#include <atomic>
+#include <condition_variable>
 
-#include"../camera_udp_tx.h"
-#include "../camera_stream_utils.h"
+#include "camera_udp_tx.h"  
 
 using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
-#define PORT 1234
+#define RECEIVER_WINDOW_NAME "TCP Receiver Display"
+#define UDP_DEST_PORT 8009
 
-int main(int argc, char** argv)
-{
+// Thread-safe queue
+class ThreadSafeQueue {
+    std::queue<cv::Mat> q_;
+    std::mutex m_;
+    std::condition_variable cv_;
+public:
+    void push(const cv::Mat &frame) {
+        {
+            std::lock_guard<std::mutex> lock(m_);
+            q_.push(frame.clone());
+        }
+        cv_.notify_one();
+    }
+
+    bool pop(cv::Mat &frame) {
+        std::unique_lock<std::mutex> lock(m_);
+        if (q_.empty()) return false;
+        frame = std::move(q_.front());
+        q_.pop();
+        return true;
+    }
+};
+
+int main(int argc, char** argv) {
     try {
-        // Setup Camera UDP sender
+  
         Camera_UDP_TX* cam_udp_tx = Camera_UDP_TX::get_instance();
         struct sockaddr_in controller_addr;
         int send_sock_fd;
+        cam_udp_tx->setup_send_sock(argc, argv, send_sock_fd, controller_addr);
 
-        cam_udp_tx->setup_send_sock(argc,argv,send_sock_fd,controller_addr);
-
-        // Setup TCP connection w/ sender
         asio::io_context ctx;
-        tcp::acceptor acceptor(ctx, {tcp::v4(), PORT});
-
-        std::cout << "[Receiver] Waiting for a peer …\n";
+        tcp::acceptor acceptor(ctx, {tcp::v4(), 1234});
+        std::cout << "[TCP Receiver] Waiting for a peer..." << std::endl;
         tcp::socket socket(ctx);
-        acceptor.accept(socket); // Blocking call waiting until sender connection is established                 
-        std::cout << "[Receiver] Connected from "  << socket.remote_endpoint() << '\n';
+        acceptor.accept(socket);
+        std::cout << "[TCP Receiver] Connected from " << socket.remote_endpoint() << std::endl;
+        socket.set_option(tcp::no_delay(true));
 
+        ThreadSafeQueue decoded_frame_queue;
 
-        // Begin Buoy mechanism : TCP receive -> decode -> UDP send; to be modified to put decode after UDP send
-        cv::namedWindow("Stream", cv::WINDOW_AUTOSIZE);
+        std::atomic<bool> stop_flag(false);
 
-        while(true){
-            /*** 1. read 4-byte length field (big-endian) ***/
-            uint32_t len_be = 0;
-            asio::read(socket, asio::buffer(&len_be, 4)); // Blocking call
-            uint32_t len = ntohl(len_be);
+        std::thread tcp_receiver_thread([&]() {
+            try {
+                while (!stop_flag) {
+                    uint32_t len_be = 0;
+                    asio::read(socket, asio::buffer(&len_be, 4));
+                    uint32_t len = ntohl(len_be);
 
-            // Break on empty frame/no frame
-            if (len == 0) break;                            
+                    if (len == 0) break; // No more frames, exit cleanly
 
-            // Read encoded jpeg
-            std::vector<uchar> jpeg(len); 
-            asio::read(socket, asio::buffer(jpeg)); // Blocking call
+                    std::vector<uchar> jpeg(len);
+                    asio::read(socket, asio::buffer(jpeg));
 
-            // Decode jpeg
-            cv::Mat current_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
-
-            if (current_frame.empty()) {
-                std::cerr << "decode failed (size " << len << ")\n";
-                continue;
+                    cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
+                    if (decoded_frame.empty()) {
+                        std::cerr << "[TCP Receiver Thread] Decode failed." << std::endl;
+                        continue;
+                    }
+                    decoded_frame_queue.push(decoded_frame);
+                }
             }
-            //cv::imshow("Stream", current_frame);
-
-            // Send decoded frame over UDP
-            for(int i=0;i<current_frame.rows;i++){
-                //cv::Mat current_row = current_frame->row(i);
-                const uchar* row_ptr = current_frame.ptr<uchar>(i); // Get row i of the current Mat frame as a uchar byte array 
-                std::vector<uint8_t> datagram;
-
-                // Insert index header, Note the header is sent in little endian
-                datagram.push_back((i & 0xff));
-                datagram.push_back((i >> 8) & 0xff);
-
-                // Insert row array
-                datagram.insert(datagram.end(),row_ptr,row_ptr+RESOLUTION_WIDTH*3);
-                //std::cout << i << "\n";
-
-                cam_udp_tx->send_udp_msg(send_sock_fd,(char*) datagram.data(),datagram.size(),(sockaddr_in*)&controller_addr);
+            catch (const std::exception& e) {
+                std::cerr << "[TCP Receiver Thread Error]: " << e.what() << std::endl;
+                stop_flag = true;
             }
-            //cv::waitKey(1);                                 
+        });
+
+     
+        std::thread udp_sender_thread([&]() { //udp send class
+            cv::Mat frame;
+            while (!stop_flag) {
+                if (decoded_frame_queue.pop(frame)) {
+                    for (int i = 0; i < frame.rows; ++i) {
+                        const uchar* row_ptr = frame.ptr<uchar>(i);
+
+                        std::vector<uint8_t> datagram;
+                        datagram.push_back((i & 0xff));
+                        datagram.push_back((i >> 8) & 0xff);
+                        datagram.insert(datagram.end(), row_ptr, row_ptr + frame.cols * frame.channels());
+
+                        cam_udp_tx->send_udp_msg(send_sock_fd, (char*)datagram.data(), datagram.size(), (sockaddr_in*)&controller_addr);
+                    }
+                }
+                else {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                }
+            }
+        });
+
+        // Main control loop (optional: display frame if you want)
+        cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
+        cv::startWindowThread();
+        cv::Mat last_frame;
+
+        while (!stop_flag) {
+            if (decoded_frame_queue.pop(last_frame)) {
+                cv::imshow(RECEIVER_WINDOW_NAME, last_frame);
+                if (cv::waitKey(1) == 27) { // ESC to exit
+                    stop_flag = true;
+                    break;
+                }
+            }
+            else {
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            }
         }
+
+        // Cleanup
+        stop_flag = true;
+        tcp_receiver_thread.join();
+        udp_sender_thread.join();
+        cv::destroyAllWindows();
     }
     catch (const std::exception& ex) {
-        std::cerr << "receiver: " << ex.what() << '\n';
+        std::cerr << "[Main Error]: " << ex.what() << std::endl;
     }
     return EXIT_SUCCESS;
 }
