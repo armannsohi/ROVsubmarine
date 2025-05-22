@@ -1,0 +1,19 @@
+- need to have a kit attachment, and add prototype stuff.
+- make a website maybe with the designs.
+- we need downloads for the buoy 
+- specify what its like
+- extreme: buy a kit with preinstalled stuff.
+- put instructions for how the user can put the kit together. 
+- make it have different kit options??? - idea
+- software isnt complete, what do we need to build for the final project <- describe in design doc
+- include how to get the sub working on the mobile phone.
+- instructions to build, test, and deploy submarine.
+- include test code,  describe
+- what happens if you drop the phone and it falls into the ocean. 
+^ final design doc.
+
+Poster:
+- less text
+- run design doc by prof
+
+
