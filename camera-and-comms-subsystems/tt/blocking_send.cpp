@@ -13,16 +13,17 @@ using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
 
-constexpr char   DEST_IP[] = "169.233.116.98";
-constexpr uint16_t DEST_PORT = 1234;
-constexpr char   VIDEO_FILE[] = "test_video2.mp4";
-constexpr int    JPEG_QUALITY = 80;
+#define DEST_IP "169.233.116.98";
+#define DEST_PORT 1234;
+#define VIDEO_FILE "test_video2.mp4";
+#define JPEG_QUALITY 80;
+#defone ESC_KEY 27
 
 class FrameQueue {
-    std::deque<cv::Mat>            q_;
-    std::mutex                     m_;
-    std::condition_variable        cv_;
-    const std::size_t              MAX_DEPTH_ = 4;   
+    std::deque<cv::Mat> q_;
+    std::mutex m_;
+    std::condition_variable cv_;
+    const std::size_t MAX_DEPTH_ = 4;   
 
 public:
     void push(cv::Mat f) {
@@ -91,12 +92,11 @@ int main()
             }
         });
 
-
         cv::Mat frame;
         while (cam.read(frame)) {
             cv::imshow(WIN, frame);                     
             q.push(frame.clone());                       
-            if (cv::waitKey(33) == 27) break;            
+            if (cv::waitKey(33) == ESC_KEY) break;            
             if (sender_error) break;
         }
    

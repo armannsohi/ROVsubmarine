@@ -34,16 +34,6 @@ int Camera_UDP_TX::check_error(int condition,char *err_msg){
         exit(EXIT_FAILURE);
     }
     return condition;
-
-    /*
-
-    Equivalent example: 
-    if(argc < 4) { 
-        perror("Command %s; Invalid argument count. Expected 4: program_name, buoy_ip, buoy_port, msg\n", argv[0]);
-        exit(EXIT_FAILURE);
-    }
-
-    */
 }
 
 // ***The functions below are defined for setting up and sending messages over UDP sockets***
