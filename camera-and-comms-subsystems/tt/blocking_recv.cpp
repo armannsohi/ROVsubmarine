@@ -15,6 +15,7 @@ namespace asio = boost::asio;
 
 #define RECEIVER_WINDOW_NAME "TCP Receiver Display"
 #define UDP_DEST_PORT 8009
+#define ESC_KEY 27
 
 // Thread-safe queue
 class ThreadSafeQueue {
@@ -66,12 +67,12 @@ int main(int argc, char** argv) {
                     asio::read(socket, asio::buffer(&len_be, 4));
                     uint32_t len = ntohl(len_be);
 
-                    if (len == 0) break; // No more frames, exit cleanly
+                    if (len == 0) break; // Exit if there are empty frames in the camera stream
 
                     std::vector<uchar> jpeg(len);
                     asio::read(socket, asio::buffer(jpeg));
 
-                    std::cout << "CAM BUOY RECEIVED\n";
+                    //std::cout << "CAM BUOY RECEIVED\n";
 
                     cv::Mat decoded_frame = cv::imdecode(jpeg, cv::IMREAD_COLOR);
                     if (decoded_frame.empty()) {
@@ -87,32 +88,11 @@ int main(int argc, char** argv) {
             }
         });
 
-     
-        // std::thread udp_sender_thread([&]() { //udp send class
-        //     cv::Mat frame;
-        //     while (!stop_flag) {
-        //         if (decoded_frame_queue.pop(frame)) {
-        //             for (int i = 0; i < frame.rows; ++i) {
-        //                 const uchar* row_ptr = frame.ptr<uchar>(i);
-
-        //                 std::vector<uint8_t> datagram;
-        //                 datagram.push_back((i & 0xff));
-        //                 datagram.push_back((i >> 8) & 0xff);
-        //                 datagram.insert(datagram.end(), row_ptr, row_ptr + frame.cols * frame.channels());
-
-        //                 cam_udp_tx->send_udp_msg(send_sock_fd, (char*)datagram.data(), datagram.size(), (sockaddr_in*)&controller_addr);
-        //             }
-        //         }
-        //         else {
-        //             std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        //         }
-        //     }
-        // });
         std::thread udp_sender_thread([&]() {
             cv::Mat frame;
             while (!stop_flag) {
                 if (decoded_frame_queue.pop(frame)) {
-                    // Re-encode frame as lower quality JPEG
+                    // Encode frame again as JPEG
                     std::vector<uchar> compressed_jpeg;
                     std::vector<int> compression_params = {cv::IMWRITE_JPEG_QUALITY, 50}; // Lower JPEG quality to shrink size
                     cv::imencode(".jpg", frame, compressed_jpeg, compression_params);
@@ -129,7 +109,7 @@ int main(int argc, char** argv) {
         
                         std::vector<uint8_t> datagram;
         
-                        // Insert packet header (2 bytes for index, 2 bytes for total packets)
+                        // Insert packet header 2 bytes for index, 2 bytes for total num packets
                         datagram.push_back(packet_idx & 0xFF);
                         datagram.push_back((packet_idx >> 8) & 0xFF);
                         datagram.push_back(num_packets & 0xFF);
@@ -148,7 +128,6 @@ int main(int argc, char** argv) {
             }
         });
         
-
         //cv::namedWindow(RECEIVER_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
         //cv::startWindowThread();
         cv::Mat last_frame;
@@ -156,7 +135,7 @@ int main(int argc, char** argv) {
         while (!stop_flag) {
             if (decoded_frame_queue.pop(last_frame)) {
                 //cv::imshow(RECEIVER_WINDOW_NAME, last_frame);
-                if (cv::waitKey(1) == 27) { // ESC to exit
+                if (cv::waitKey(1) == ESC_KEY) { 
                     stop_flag = true;
                     break;
                 }

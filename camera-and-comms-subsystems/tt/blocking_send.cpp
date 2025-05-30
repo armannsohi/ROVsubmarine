@@ -74,13 +74,12 @@ int main()
 
         std::thread sender([&]{
             try {
-                cv::Mat              frame;
-                std::vector<uchar>   jpeg;
+                cv::Mat frame;
+                std::vector<uchar> jpeg;
                 while (q.pop(frame)) {
         
                     cv::imencode(".jpg", frame, jpeg, {cv::IMWRITE_JPEG_QUALITY, JPEG_QUALITY});
 
-                   
                     uint32_t sz_be = htonl(static_cast<uint32_t>(jpeg.size()));
                     asio::write(sock, asio::buffer(&sz_be, sizeof sz_be));
                     asio::write(sock, asio::buffer(jpeg));
@@ -98,10 +97,9 @@ int main()
             cv::imshow(WIN, frame);                     
             q.push(frame.clone());                       
             if (cv::waitKey(33) == 27) break;            
-            if (sender_error)       break;
+            if (sender_error) break;
         }
-
-      
+   
         q.close();             
         sender.join();
         cv::destroyAllWindows();
