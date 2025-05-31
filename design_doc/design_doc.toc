@@ -1,59 +1,59 @@
-\contentsline {section}{\numberline {I}Background}{3}{section.1}%
-\contentsline {subsection}{\numberline {\mbox {I-A}}Personas}{3}{subsection.1.1}%
-\contentsline {section}{\numberline {II}Problem Definition}{5}{section.2}%
-\contentsline {subsection}{\numberline {\mbox {II-A}}Need Statement}{5}{subsection.2.1}%
-\contentsline {subsection}{\numberline {\mbox {II-B}}Goal Statement}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {\mbox {II-C}}Design Objectives}{5}{subsection.2.3}%
-\contentsline {section}{\numberline {III}Concepts Considered}{6}{section.3}%
-\contentsline {section}{\numberline {IV}Concept Selection}{8}{section.4}%
-\contentsline {section}{\numberline {V}Detail of Design}{8}{section.5}%
-\contentsline {section}{\numberline {VI}Detailed Design of Light (Software)}{8}{section.6}%
-\contentsline {section}{\numberline {VII}Economic Analysis}{12}{section.7}%
-\contentsline {subsection}{\numberline {\mbox {VII-A}}Design for Manufacture}{12}{subsection.7.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-A}1}Easily printable}{12}{subsubsection.7.1.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-A}2}Off the shelf parts}{13}{subsubsection.7.1.2}%
-\contentsline {subsection}{\numberline {\mbox {VII-B}}Low-cost components and tools}{14}{subsection.7.2}%
-\contentsline {subsection}{\numberline {\mbox {VII-C}}Design for Assembly}{14}{subsection.7.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}1}Low diversity in screws and nuts}{14}{subsubsection.7.3.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}2}Beginner level soldering:}{14}{subsubsection.7.3.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}3}Easily accessible screw heads:}{14}{subsubsection.7.3.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}4}Nut Cavity}{15}{subsubsection.7.3.4}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}5}Preset and accessible board layout}{15}{subsubsection.7.3.5}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}6}Self aligning parts}{16}{subsubsection.7.3.6}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-C}7}Safety Conscious}{16}{subsubsection.7.3.7}%
-\contentsline {subsection}{\numberline {\mbox {VII-D}}Life Cycle Assessment}{17}{subsection.7.4}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}1}Manufacutring}{17}{subsubsection.7.4.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}2}Assembly}{17}{subsubsection.7.4.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}3}Operation}{17}{subsubsection.7.4.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}4}Longevity}{17}{subsubsection.7.4.4}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}5}Recyclability}{17}{subsubsection.7.4.5}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}6}Safety}{17}{subsubsection.7.4.6}%
-\contentsline {subsubsection}{\numberline {\mbox {VII-D}7}Pollutants}{17}{subsubsection.7.4.7}%
-\contentsline {section}{\numberline {VIII}Appendix}{17}{section.8}%
-\contentsline {subsection}{\numberline {\mbox {VIII-A}}Models and Simulations}{17}{subsection.8.1}%
-\contentsline {subsection}{\numberline {\mbox {VIII-B}}Decision Table Inputs}{18}{subsection.8.2}%
-\contentsline {subsection}{\numberline {\mbox {VIII-C}}Test Plan}{19}{subsection.8.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}1}Salinity Testing}{19}{subsubsection.8.3.1}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}1a}Setup}{19}{paragraph.8.3.1.1}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}1b}Tests}{19}{paragraph.8.3.1.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}2}Ultrasonic Sensor Testing}{19}{subsubsection.8.3.2}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}2a}Setup}{19}{paragraph.8.3.2.1}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}2b}Calibration}{19}{paragraph.8.3.2.2}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}2c}Accuracy}{20}{paragraph.8.3.2.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}3}Servos Water Proofing Test Plan}{20}{subsubsection.8.3.3}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}3a}Setup}{20}{paragraph.8.3.3.1}%
-\contentsline {paragraph}{\numberline {\mbox {VIII-C}3b}Testing}{20}{paragraph.8.3.3.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}4}Lighting System Testing}{20}{subsubsection.8.3.4}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}5}Camera Testing}{20}{subsubsection.8.3.5}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-C}6}Communication System Testing}{20}{subsubsection.8.3.6}%
-\contentsline {subsection}{\numberline {\mbox {VIII-D}}Test Results}{21}{subsection.8.4}%
-\contentsline {subsection}{\numberline {\mbox {VIII-E}}Screw and captive nut test}{21}{subsection.8.5}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-E}1}Test justification}{21}{subsubsection.8.5.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-E}2}Test procedure}{21}{subsubsection.8.5.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-E}3}Test results}{21}{subsubsection.8.5.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-E}4}Test insights}{21}{subsubsection.8.5.4}%
-\contentsline {subsection}{\numberline {\mbox {VIII-F}}Sealant test}{21}{subsection.8.6}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-F}1}Test justification}{21}{subsubsection.8.6.1}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-F}2}Test procedure}{21}{subsubsection.8.6.2}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-F}3}Test results}{22}{subsubsection.8.6.3}%
-\contentsline {subsubsection}{\numberline {\mbox {VIII-F}4}Test insights}{22}{subsubsection.8.6.4}%
+\contentsline {section}{\numberline {1}Background}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Personas}{4}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Problem Definition}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Need Statement}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Goal Statement}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Design Objectives}{6}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Concepts Considered}{7}{section.3}%
+\contentsline {section}{\numberline {4}Concept Selection}{9}{section.4}%
+\contentsline {section}{\numberline {5}Detail of Design}{9}{section.5}%
+\contentsline {section}{\numberline {6}Detailed Design of Light (Software)}{9}{section.6}%
+\contentsline {section}{\numberline {7}Economic Analysis}{13}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Design for Manufacture}{13}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.11}Easily printable}{13}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.12}Off the shelf parts}{14}{subsubsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.2}Low-cost components and tools}{15}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Design for Assembly}{15}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.31}Low diversity in screws and nuts}{15}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {7.32}Beginner level soldering:}{15}{subsubsection.7.3.2}%
+\contentsline {subsubsection}{\numberline {7.33}Easily accessible screw heads:}{15}{subsubsection.7.3.3}%
+\contentsline {subsubsection}{\numberline {7.34}Nut Cavity}{16}{subsubsection.7.3.4}%
+\contentsline {subsubsection}{\numberline {7.35}Preset and accessible board layout}{16}{subsubsection.7.3.5}%
+\contentsline {subsubsection}{\numberline {7.36}Self aligning parts}{17}{subsubsection.7.3.6}%
+\contentsline {subsubsection}{\numberline {7.37}Safety Conscious}{17}{subsubsection.7.3.7}%
+\contentsline {subsection}{\numberline {7.4}Life Cycle Assessment}{18}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.41}Manufacutring}{18}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.42}Assembly}{18}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.43}Operation}{18}{subsubsection.7.4.3}%
+\contentsline {subsubsection}{\numberline {7.44}Longevity}{18}{subsubsection.7.4.4}%
+\contentsline {subsubsection}{\numberline {7.45}Recyclability}{18}{subsubsection.7.4.5}%
+\contentsline {subsubsection}{\numberline {7.46}Safety}{18}{subsubsection.7.4.6}%
+\contentsline {subsubsection}{\numberline {7.47}Pollutants}{18}{subsubsection.7.4.7}%
+\contentsline {section}{Appendix}{19}{section*.32}%
+\contentsline {subsection}{\numberline {A}Models and Simulations}{19}{subsection.Appendix.A.1}%
+\contentsline {subsection}{\numberline {B}Decision Table Inputs}{19}{subsection.Appendix.A.2}%
+\contentsline {subsection}{\numberline {C}Test Plan}{20}{subsection.Appendix.A.3}%
+\contentsline {subsubsection}{\numberline {C1}Salinity Testing}{20}{subsubsection.Appendix.A.3.1}%
+\contentsline {paragraph}{\numberline {C1a}Setup}{20}{paragraph.Appendix.A.3.1.1}%
+\contentsline {paragraph}{\numberline {C1b}Tests}{21}{paragraph.Appendix.A.3.1.2}%
+\contentsline {subsubsection}{\numberline {C2}Ultrasonic Sensor Testing}{21}{subsubsection.Appendix.A.3.2}%
+\contentsline {paragraph}{\numberline {C2a}Setup}{21}{paragraph.Appendix.A.3.2.1}%
+\contentsline {paragraph}{\numberline {C2b}Calibration}{21}{paragraph.Appendix.A.3.2.2}%
+\contentsline {paragraph}{\numberline {C2c}Accuracy}{21}{paragraph.Appendix.A.3.2.3}%
+\contentsline {subsubsection}{\numberline {C3}Servos Water Proofing Test Plan}{21}{subsubsection.Appendix.A.3.3}%
+\contentsline {paragraph}{\numberline {C3a}Setup}{21}{paragraph.Appendix.A.3.3.1}%
+\contentsline {paragraph}{\numberline {C3b}Testing}{21}{paragraph.Appendix.A.3.3.2}%
+\contentsline {subsubsection}{\numberline {C4}Lighting System Testing}{21}{subsubsection.Appendix.A.3.4}%
+\contentsline {subsubsection}{\numberline {C5}Camera Testing}{21}{subsubsection.Appendix.A.3.5}%
+\contentsline {subsubsection}{\numberline {C6}Communication System Testing}{22}{subsubsection.Appendix.A.3.6}%
+\contentsline {subsection}{\numberline {D}Test Results}{22}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}Screw and captive nut test}{22}{subsubsection.Appendix.A.4.1}%
+\contentsline {subsubsection}{\numberline {D2}Test justification}{22}{subsubsection.Appendix.A.4.2}%
+\contentsline {subsubsection}{\numberline {D3}Test procedure}{22}{subsubsection.Appendix.A.4.3}%
+\contentsline {subsubsection}{\numberline {D4}Test results}{22}{subsubsection.Appendix.A.4.4}%
+\contentsline {subsubsection}{\numberline {D5}Test insights}{23}{subsubsection.Appendix.A.4.5}%
+\contentsline {subsubsection}{\numberline {D6}Sealant test}{23}{subsubsection.Appendix.A.4.6}%
+\contentsline {subsubsection}{\numberline {D7}Test justification}{23}{subsubsection.Appendix.A.4.7}%
+\contentsline {subsubsection}{\numberline {D8}Test procedure}{23}{subsubsection.Appendix.A.4.8}%
+\contentsline {subsubsection}{\numberline {D9}Test results}{23}{subsubsection.Appendix.A.4.9}%
+\contentsline {subsubsection}{\numberline {D10}Test insights}{23}{subsubsection.Appendix.A.4.10}%
