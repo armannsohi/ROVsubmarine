@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  31 MAY 2025 15:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  31 MAY 2025 15:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -888,7 +888,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 24--1
 
  []
 
-<../test-results/../test-results/sealant-test.PNG, id=407, 679.94025pt x 396.28
+<../test-results/../test-results/sealant-test.PNG, id=405, 679.94025pt x 396.28
 05pt>
 File: ../test-results/../test-results/sealant-test.PNG Graphic file (type png)
 <use ../test-results/../test-results/sealant-test.PNG>
@@ -927,7 +927,7 @@ ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Arm
 ann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Ar
 mann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/A
 rmann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on design_doc.pdf (24 pages, 6305097 bytes).
+Output written on design_doc.pdf (24 pages, 6305063 bytes).
 PDF statistics:
  497 PDF objects out of 1000 (max. 8388607)
  128 named destinations out of 1000 (max. 500000)
