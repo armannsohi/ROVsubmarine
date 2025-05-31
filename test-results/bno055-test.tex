@@ -1,25 +1,13 @@
-\subsubsection{Attitude Testing}
-\paragraph]{Test justification}
-The BOSCH BNO-055 must be placed inside the submarine in the correct spot. The board must level with the length of central axis submarine. Since the BNO-055 uses a MEMs gyroscope and produces the Euler Angles for us, setting it up with the axis is needed for navigation and orientation positions. 
 
-\paragraph{Attitude Test Procedure}
-In order to test this subsystem, the user will load the BNO-055 I2C code provided in the kit. The Engineer will plug the BNO-055 $V_{dd}$ pin into pin 1 on the submarine's raspberry pi, the SDA pin of the BNO-055 will be plugged into Pin 2, the SCL pin will be plugged into pin 5, and lastly the GND pin will be plugged into Pin 9. \\
 
-Once this is done, run the code and observe the terminal. The perminal will be displaying the 
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\linewidth]{nut-test.PNG}
-\end{figure}
-
-\subsubsection{Test results}
+\paragraph*{Test results}
 The 6-32 nut was a press fit in the .315 in hole and was easily able to fit while also being constrained in the .325 in hole. 
 The 8-32 nut snugly fit in .345 and loosely fit in .355.
 The hole that worked best with the 6-32 bolt was .165 in diameter when the bolt was measured to .135 in diameter, 0.03 more.
 The 8-32 screw did not fit in any of the holes but extrapolating from the 6-32, a hole .03 larger than the screw should suffice. 
 This means at the measurement of .16, the 8-32 bolt holes should be .190 for future 3d prints.
 
-\subsubsection{Test insights}
+\paragraph*{Test insights}
 A .325" cative nut hole is advised for future captive 6-32 nuts.
 A .35" cative nut hole is advised for future captive 8-32 nuts.
 A hole of .165" should be used for 6-32 bolts while a .190" hole should used for 8-32 bolt
