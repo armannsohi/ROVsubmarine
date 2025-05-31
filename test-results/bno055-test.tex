@@ -1,9 +1,11 @@
-\subsection{Attitude Testing}
-\subsubsection{Test justification}
+\subsubsection{Attitude Testing}
+\paragraph]{Test justification}
 The BOSCH BNO-055 must be placed inside the submarine in the correct spot. The board must level with the length of central axis submarine. Since the BNO-055 uses a MEMs gyroscope and produces the Euler Angles for us, setting it up with the axis is needed for navigation and orientation positions. 
 
-\subsubsection{Test procedure}
-In order to test this subsystem, the user will load the BNO-055 I2C code provided in the kit. The Engineer will plug the BNO-055 $V_{dd}$ pin into pin 1 on the submarine's raspberry pi, the SDA pin of the BNO-055 will be plugged into Pin 2, the SCL pin will be plugged into pin 5, and lastly the GND pin will be plugged into the 
+\paragraph{Attitude Test Procedure}
+In order to test this subsystem, the user will load the BNO-055 I2C code provided in the kit. The Engineer will plug the BNO-055 $V_{dd}$ pin into pin 1 on the submarine's raspberry pi, the SDA pin of the BNO-055 will be plugged into Pin 2, the SCL pin will be plugged into pin 5, and lastly the GND pin will be plugged into Pin 9. \\
+
+Once this is done, run the code and observe the terminal. The perminal will be displaying the 
 
 \begin{figure}[H]
 	\centering
