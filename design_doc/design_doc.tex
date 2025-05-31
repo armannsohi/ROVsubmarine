@@ -59,6 +59,14 @@
 % Useful packages 
 \usepackage{changepage,threeparttable} 
 \usepackage{breakurl}
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}[:]
+\titlespacing*{\paragraph}{0pt}{1ex plus .2ex minus .2ex}{1em}
+
+
 
 
 \graphicspath{./images/}
