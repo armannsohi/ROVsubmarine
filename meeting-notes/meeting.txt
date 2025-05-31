@@ -1,0 +1,8 @@
+To Do: 
+
+Add a better background for the design document. 
+
+Testing plan -> finish the testing plans we have for the tests. 
+
+Wants all sections to be on their own page, including front matter
+
