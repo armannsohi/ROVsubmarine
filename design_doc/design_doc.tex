@@ -83,23 +83,36 @@
 
 \fi
 
-	\hyphenation{op-tical net-works semi-conduc-tor}
+	%\hyphenation{op-tical net-works semi-conduc-tor}
 
-	\title{Remote Operated Vehicle Maker Kit}
+	%\title{Remote Operated Vehicle Maker Kit}
 
 	
-	\author{Jacob~Tarango,~Armann~Sohi,~Dev~Huey,~Julian~Chopp,~Matthew~Mosher}
+	%\author{Jacob~Tarango,~Armann~Sohi,~Dev~Huey,~Julian~Chopp,~Matthew~Mosher}
+	
 	
 	
 	\begin{document}
-		\maketitle
-	
+		\begin{titlepage}
+			\centering
+			\vspace*{\fill}
+			{\LARGE\bfseries Remote Operated Vehicle Maker Kit \par}
 
+			{\large Jacob Tarango, Armann Sohi, Dev Huey, Julian Chopp, Matthew Mosher \par}
+			\begin{figure}[!ht]
+				\centering
+				\includegraphics[width=0.5\textwidth]{../models/exploded-view.png}
+			\end{figure}
+			\begin{figure}[!ht]
+				\centering
+				\includegraphics[width=0.5\textwidth]{../logos/BE_Vertical-Lockup_RGB_black.png}
+			\end{figure}
+			\vspace*{\fill}
+		\end{titlepage}
+		
+		\clearpage
 		\section*{Executive Summary}
 		\subfile{executive-summary.tex}
-		\clearpage
-		\section*{Ethics Statement}
-		\subfile{../ethics-statement/ethics-statement.tex}
 		\clearpage
 		\makeatletter
 		\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\quad}
