@@ -1,0 +1,58 @@
+Questions for Dr. Harrison:
+- presentation sickness guidelines -> Julian and <maybe> dev
+- ask about when we can turn in design doc and presentation for feedback
+
+DFM - number of different kits we can buy
+- base: pdf with design
+- all the way to fancy with all the components
+		-> what does each kit need and do
+- wer designing kit 
+- > selling the cad files, this means we need the cad for buoy, can we buy big box
+
+	ASSEMBLly
+		- how do we assemble the different part
+
+	- we designed this for another team to produce it, we need to think of the different issues
+	we need to work on so the user can put it together.
+
+-Instruction set needs to be simple enough for someone to design it. 
+- we are instructing the other team of engineers to assemble it
+We need an example of how to put it in.
+	- > more detail the better
+- state transition is how we designed the buoy, sub, and computer,
+	- how many threads, interrupts from network … 
+Dont send design doc to Harrison
+
+Send presentation to him by noon tomorrow for look over
+- dont let covid boy come in for presentation
+	intro does wrap up -> we can do 3 for this one.
+- part of the design is how it works once the team makes it
+- next part is what is the kit?
+	- how do we differentiate between the two
+	- we choose how the kits look
+- instruction, we would like an image, we need pictograms tell user what to and not to do
+- pictures are good, we would like it to look like xyz, and we need to make different offshoots
+For each example, make a part of the instruction set. 
+- list the other things that need instructions to work < - design area 
+
+
+Ethics statement - in sustainability part of this. how does it find its way home. And why
+Sustainability statement is supposed to be life cycle and … how did we design it sustainably
+-> what to do at end of life. 
+
+Evaluation is about how things work and what doesn’t too. 
+How can we do the fancier ones. 
+
+For code portion, we tell the user the different options for what happens when things happen. 
+State transition table -> how our code works and what happens when like the wifi goes out and other things like that. What did we successfully prototype, what wasn’t done. 
+
+Aesthetic prototype is what we did, it’s not final until it’s in the design doc, because that becomes our design.
+
+Models were not done so we do not need to finish it.
+Simulation could be the control surfaces giving it “sensor signals” it should do things based on the different input signals. 
+- we could generate a noisy network.
+
+Main takeaway:
+Get someone to read it and understand what is being done. 
+Presentation 15 minutes + 5 for questions.
+
