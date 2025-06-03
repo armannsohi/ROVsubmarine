@@ -1,45 +1,45 @@
-\contentsline {section}{\numberline {1}Background}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Personas}{3}{subsection.1.1}%
-\contentsline {section}{\numberline {2}Problem Definition}{5}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Need Statement}{5}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Goal Statement}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Design Objectives}{5}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Concepts Considered}{6}{section.3}%
-\contentsline {section}{\numberline {4}Concept Selection}{8}{section.4}%
-\contentsline {section}{\numberline {5}Detail of Design}{8}{section.5}%
-\contentsline {section}{\numberline {6}Detailed Design of Light (Software)}{8}{section.6}%
-\contentsline {section}{\numberline {7}Economic Analysis}{12}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Design for Manufacture}{12}{subsection.7.1}%
-\contentsline {subsubsection}{\numberline {7.11}Easily printable}{13}{subsubsection.7.1.1}%
-\contentsline {subsubsection}{\numberline {7.12}Off the shelf parts}{14}{subsubsection.7.1.2}%
-\contentsline {subsection}{\numberline {7.2}Low-cost components and tools}{14}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Design for Assembly}{14}{subsection.7.3}%
-\contentsline {subsubsection}{\numberline {7.31}Low diversity in screws and nuts}{14}{subsubsection.7.3.1}%
-\contentsline {subsubsection}{\numberline {7.32}Beginner level soldering:}{15}{subsubsection.7.3.2}%
-\contentsline {subsubsection}{\numberline {7.33}Easily accessible screw heads:}{15}{subsubsection.7.3.3}%
-\contentsline {subsubsection}{\numberline {7.34}Nut Cavity}{15}{subsubsection.7.3.4}%
-\contentsline {subsubsection}{\numberline {7.35}Preset and accessible board layout}{16}{subsubsection.7.3.5}%
-\contentsline {subsubsection}{\numberline {7.36}Self aligning parts}{16}{subsubsection.7.3.6}%
-\contentsline {subsubsection}{\numberline {7.37}Safety Conscious}{17}{subsubsection.7.3.7}%
-\contentsline {subsection}{\numberline {7.4}Life Cycle Assessment}{17}{subsection.7.4}%
-\contentsline {subsubsection}{\numberline {7.41}Manufacutring}{17}{subsubsection.7.4.1}%
-\contentsline {subsubsection}{\numberline {7.42}Assembly}{17}{subsubsection.7.4.2}%
-\contentsline {subsubsection}{\numberline {7.43}Operation}{18}{subsubsection.7.4.3}%
-\contentsline {subsubsection}{\numberline {7.44}Longevity}{18}{subsubsection.7.4.4}%
-\contentsline {subsubsection}{\numberline {7.45}Recyclability}{18}{subsubsection.7.4.5}%
-\contentsline {subsubsection}{\numberline {7.46}Safety}{18}{subsubsection.7.4.6}%
-\contentsline {subsubsection}{\numberline {7.47}Pollutants}{18}{subsubsection.7.4.7}%
-\contentsline {section}{Appendix}{19}{appendix.Appendix.A}%
-\contentsline {subsection}{\numberline {A}Models and Simulations}{19}{subsection.Appendix.A.1}%
-\contentsline {subsection}{\numberline {B}Decision Table Inputs}{19}{subsection.Appendix.A.2}%
-\contentsline {subsection}{\numberline {C}Test Plan}{20}{subsection.Appendix.A.3}%
-\contentsline {subsubsection}{\numberline {C1}Salinity Testing}{20}{subsubsection.Appendix.A.3.1}%
-\contentsline {subsubsection}{\numberline {C2}Ultrasonic Sensor Testing}{21}{subsubsection.Appendix.A.3.2}%
-\contentsline {subsubsection}{\numberline {C3}Servos Water Proofing Test Plan}{21}{subsubsection.Appendix.A.3.3}%
-\contentsline {subsubsection}{\numberline {C4}Lighting System Testing}{21}{subsubsection.Appendix.A.3.4}%
-\contentsline {subsubsection}{\numberline {C5}Camera Testing}{22}{subsubsection.Appendix.A.3.5}%
-\contentsline {subsubsection}{\numberline {C6}Communication System Testing}{22}{subsubsection.Appendix.A.3.6}%
-\contentsline {subsubsection}{\numberline {C7}BNO-055 Test Plan}{22}{subsubsection.Appendix.A.3.7}%
-\contentsline {subsection}{\numberline {D}Test Results}{23}{subsection.Appendix.A.4}%
-\contentsline {subsubsection}{\numberline {D1}Screw and captive nut test}{23}{subsubsection.Appendix.A.4.1}%
-\contentsline {subsubsection}{\numberline {D2}Sealant test}{23}{subsubsection.Appendix.A.4.2}%
+\contentsline {section}{\numberline {1}Problem Definition}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Need Statement}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Goal Statement}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Personas}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Other Products}{4}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Design Objectives}{4}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Concepts Considered}{5}{section.2}%
+\contentsline {section}{\numberline {3}Concept Selection}{7}{section.3}%
+\contentsline {section}{\numberline {4}Detail of Design}{7}{section.4}%
+\contentsline {section}{\numberline {5}Detailed Design of Light (Software)}{7}{section.5}%
+\contentsline {section}{\numberline {6}Economic Analysis}{11}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Design for Manufacture}{11}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.11}Easily printable}{12}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.12}Off the shelf parts}{13}{subsubsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.2}Low-cost components and tools}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Design for Assembly}{13}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.31}Low diversity in screws and nuts}{13}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.32}Beginner level soldering:}{14}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.33}Easily accessible screw heads:}{14}{subsubsection.6.3.3}%
+\contentsline {subsubsection}{\numberline {6.34}Nut Cavity}{14}{subsubsection.6.3.4}%
+\contentsline {subsubsection}{\numberline {6.35}Preset and accessible board layout}{15}{subsubsection.6.3.5}%
+\contentsline {subsubsection}{\numberline {6.36}Self aligning parts}{15}{subsubsection.6.3.6}%
+\contentsline {subsubsection}{\numberline {6.37}Safety Conscious}{16}{subsubsection.6.3.7}%
+\contentsline {subsection}{\numberline {6.4}Life Cycle Assessment}{16}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.41}Manufacutring}{16}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.42}Assembly}{16}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.43}Operation}{17}{subsubsection.6.4.3}%
+\contentsline {subsubsection}{\numberline {6.44}Longevity}{17}{subsubsection.6.4.4}%
+\contentsline {subsubsection}{\numberline {6.45}Recyclability}{17}{subsubsection.6.4.5}%
+\contentsline {subsubsection}{\numberline {6.46}Safety}{17}{subsubsection.6.4.6}%
+\contentsline {subsubsection}{\numberline {6.47}Pollutants}{17}{subsubsection.6.4.7}%
+\contentsline {section}{Appendix}{18}{appendix.Appendix.A}%
+\contentsline {subsection}{\numberline {A}Models and Simulations}{18}{subsection.Appendix.A.1}%
+\contentsline {subsection}{\numberline {B}Decision Table Inputs}{18}{subsection.Appendix.A.2}%
+\contentsline {subsection}{\numberline {C}Test Plan}{19}{subsection.Appendix.A.3}%
+\contentsline {subsubsection}{\numberline {C1}Salinity Testing}{19}{subsubsection.Appendix.A.3.1}%
+\contentsline {subsubsection}{\numberline {C2}Ultrasonic Sensor Testing}{20}{subsubsection.Appendix.A.3.2}%
+\contentsline {subsubsection}{\numberline {C3}Servos Water Proofing Test Plan}{20}{subsubsection.Appendix.A.3.3}%
+\contentsline {subsubsection}{\numberline {C4}Lighting System Testing}{20}{subsubsection.Appendix.A.3.4}%
+\contentsline {subsubsection}{\numberline {C5}Camera Testing}{21}{subsubsection.Appendix.A.3.5}%
+\contentsline {subsubsection}{\numberline {C6}Communication System Testing}{21}{subsubsection.Appendix.A.3.6}%
+\contentsline {subsubsection}{\numberline {C7}BNO-055 Test Plan}{21}{subsubsection.Appendix.A.3.7}%
+\contentsline {subsection}{\numberline {D}Test Results}{22}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}Screw and captive nut test}{22}{subsubsection.Appendix.A.4.1}%
+\contentsline {subsubsection}{\numberline {D2}Sealant test}{22}{subsubsection.Appendix.A.4.2}%
