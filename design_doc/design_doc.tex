@@ -130,20 +130,10 @@
 		%\subfile{../personas/personas.tex}
 		\subsection{Other Products}
 		Researching this project early on we discovered that there is already products out there that either fully cover everything we are doing or partially do. The issue with these products is that they are not meant for everyone rather more for those in research or those with a lot of money to spend. So we aimed to make this ROV much more accessible to those that are not able to afford the higher end products or are not in positions to access such technology. We want to create a product that is more accessible to the users and allows them to have more control over what they are able to see and do.
-		\subsection{Design Objectives}
-		\subfile{../design-objectives/design-objectives.tex}
+		\subsection{Statement of Sustainability}
+		\subfile{../life-cycle-assessment/life-cycle-assessment.tex}
 		
-		\section{Concepts Considered}
-		\begin{figure}[H]
-			\centering
-			\includegraphics[width = 1\textwidth]{..//meeting-notes/0204meeting/mindmap.jpeg}
-			\caption{Brain stormed Mind Map on White Board}
-		\end{figure}
-		\begin{figure}[H]
-			\centering
-			\includegraphics[width = 0.8\textwidth]{..//mindmap/Mindmap1.png}
-			\caption{Converted Mind Map}
-		\end{figure}
+		
 
 		\section{Concept Selection}
 		When deciding on our final design we took what we had considered in our brainstorming sessions and made a morphological chart. Following the chart we created 3 different designs to decide what we feel is most important. You can see the weights we gave each different category on the left and the points we gave to each item with the total weighted scores at the bottom.
@@ -156,8 +146,12 @@
 		\subsection{Life Cycle Assessment}
 		\subfile{../life-cycle-assessment/life-cycle-assessment.tex}
 		
+		
+		
+		
+		
+		
 		\clearpage
-		% Manually reset section counter to 0
 		\appendix
 		\subsection{Models and Simulations}
 		\begin{figure}[!ht]
@@ -171,14 +165,38 @@
 			\caption{Exploded view of ROV}
 		\end{figure}
 		
-		\subsection{Decision Table Inputs}
+		\subsection{Problem Formulation}
+		\section{Concepts Considered}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width = 1\textwidth]{..//meeting-notes/0204meeting/mindmap.jpeg}
+			\caption{Brain stormed Mind Map on White Board}
+		\end{figure}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width = 0.8\textwidth]{..//mindmap/Mindmap1.png}
+			\caption{Converted Mind Map}
+		\end{figure}
 		\subfile{../brainstorming/Morphological_Chart.tex}
-	
-		\subfile{../testing-plan/test_plan_main.tex}
-		\subsection{Test Results}
-		\subfile{../test-results/nut-test.tex}
+		\section{Planning}
+		\subsection{Gantt Chart}
+		\begin{figure}[!ht]
+			\centering
+			\includegraphics[width=0.75\textwidth]{../gantt-chart/gantt-chart.png}
+			\caption{Gantt-Chart for prototype creation}
+		\end{figure}
+		\subsection{Prototype Work}
+		Armann did the communication systems meaning he created the system for sending and receiving data on both sides and making sure the buoy acted as a proper relay system and as a hotspot. Julian worked on the servos and motor controller and had helped with setting up the buoy and getting the sensors and such to work. Jacob had worked on the sensor data and making sure it was properly set up so that it can read data correctly and send data to users properly he also helped finalize the light subsystem. Devin worked on creating the initial light subsystem design and had fully made it so that the camera stream could be sent over the relay system as intended and be reconstructed on the users chosen device. Finally Matthew had worked fully on the mechanical aspects of the prototype such as designing and printing along with modifying accordingly such that the water proofing and sealng worked well and it would not be too much of a hassle to put all of it together.
 		\\
-		\subfile{../test-results/sealant-test.tex}
+		\subsection{Collaboration}
+		When working on the prototype and overall general design we had used the 3D printers provided to us in the lab along with those in Slugworks. We had also used online resources to help set up some of our hardware such as pigpio to get gpio pin functionality and wiringPi to help get sensors to work along with this SDL3 was used to create the controller input code which allows us to work with basically any controller and we used opencv for the camera stream. For the buoy to functionally act as a buoy we had to install AutoHotspot which is provided by RaspberryConnect.\\
+		\indent When it came to actually dividing up the work we all went into different parallels so that all work could be completed independently of anyone else. We had also decided to work on different components that we felt we were much more suited for.  
+		
+		\subfile{../testing-plan/test_plan_main.tex}
+		\section{Review}
+		
+		
+
 		
 		
 	% The paper headers
