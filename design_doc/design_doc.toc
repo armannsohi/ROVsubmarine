@@ -37,16 +37,17 @@
 \contentsline {subsubsection}{\numberline {5.47}Pollutants}{15}{subsubsection.5.4.7}%
 \contentsline {section}{Appendix}{16}{appendix.Appendix.A}%
 \contentsline {subsection}{\numberline {A}Problem Formulation}{16}{subsection.Appendix.A.1}%
-\contentsline {subsection}{\numberline {B}Gantt Chart}{19}{subsection.Appendix.A.2}%
-\contentsline {subsection}{\numberline {C}Prototype Work}{19}{subsection.Appendix.A.3}%
-\contentsline {subsection}{\numberline {D}Collaboration}{20}{subsection.Appendix.A.4}%
-\contentsline {subsection}{\numberline {E}Test Plan \& Results}{20}{subsection.Appendix.A.5}%
-\contentsline {subsubsection}{\numberline {E1}Salinity Testing}{20}{subsubsection.Appendix.A.5.1}%
-\contentsline {subsubsection}{\numberline {E2}Ultrasonic Sensor Testing}{20}{subsubsection.Appendix.A.5.2}%
-\contentsline {subsubsection}{\numberline {E3}Servos Water Proofing Test Plan}{20}{subsubsection.Appendix.A.5.3}%
-\contentsline {subsubsection}{\numberline {E4}Lighting System Testing}{21}{subsubsection.Appendix.A.5.4}%
-\contentsline {subsubsection}{\numberline {E5}Camera Testing}{21}{subsubsection.Appendix.A.5.5}%
-\contentsline {subsubsection}{\numberline {E6}Communication System Testing}{22}{subsubsection.Appendix.A.5.6}%
-\contentsline {subsubsection}{\numberline {E7}BNO-055 Test Plan}{22}{subsubsection.Appendix.A.5.7}%
-\contentsline {subsubsection}{\numberline {E8}Sealant test}{22}{subsubsection.Appendix.A.5.8}%
-\contentsline {subsubsection}{\numberline {E9}Screw and captive nut test}{23}{subsubsection.Appendix.A.5.9}%
+\contentsline {subsubsection}{\numberline {A1}Full Personas}{19}{subsubsection.Appendix.A.1.1}%
+\contentsline {subsection}{\numberline {B}Gantt Chart}{21}{subsection.Appendix.A.2}%
+\contentsline {subsection}{\numberline {C}Prototype Work}{21}{subsection.Appendix.A.3}%
+\contentsline {subsection}{\numberline {D}Collaboration}{21}{subsection.Appendix.A.4}%
+\contentsline {subsection}{\numberline {E}Test Plan \& Results}{22}{subsection.Appendix.A.5}%
+\contentsline {subsubsection}{\numberline {E1}Salinity Testing}{22}{subsubsection.Appendix.A.5.1}%
+\contentsline {subsubsection}{\numberline {E2}Ultrasonic Sensor Testing}{22}{subsubsection.Appendix.A.5.2}%
+\contentsline {subsubsection}{\numberline {E3}Servos Water Proofing Test Plan}{22}{subsubsection.Appendix.A.5.3}%
+\contentsline {subsubsection}{\numberline {E4}Lighting System Testing}{22}{subsubsection.Appendix.A.5.4}%
+\contentsline {subsubsection}{\numberline {E5}Camera Testing}{23}{subsubsection.Appendix.A.5.5}%
+\contentsline {subsubsection}{\numberline {E6}Communication System Testing}{23}{subsubsection.Appendix.A.5.6}%
+\contentsline {subsubsection}{\numberline {E7}BNO-055 Test Plan}{24}{subsubsection.Appendix.A.5.7}%
+\contentsline {subsubsection}{\numberline {E8}Sealant test}{24}{subsubsection.Appendix.A.5.8}%
+\contentsline {subsubsection}{\numberline {E9}Screw and captive nut test}{25}{subsubsection.Appendix.A.5.9}%
