@@ -16,7 +16,7 @@
 #include "C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.h"
 #include <chrono>
 
-#define SERVER_IP   "169.233.116.98"  // <--- CHANGE THIS to your Pi's IP!
+#define SERVER_IP   "10.0.0.5"  // <--- CHANGE THIS to your Pi's IP!
 #define SERVER_PORT 1239
 #define UDP_PORT 1234
 #define ESC_KEYCODE 27
@@ -175,7 +175,7 @@ void start_udp_listener(boost::asio::io_context& io_context) {
             }
 
 
-            std::cout << "Camera frame packet received\n";
+            //std::cout << "Camera frame packet received\n";
             if (bytes_received < 4) continue;
 
             // Header parsing

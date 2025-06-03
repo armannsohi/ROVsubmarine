@@ -17,7 +17,7 @@ void Camera_UDP_RX::Observer::on_recvfrom(const char* data, size_t n, const ip::
 
 void Camera_UDP_RX::check_recv_prog_args(int argc, char **argv){
     // Validate argument count
-    if(argc < 2) { 
+    if(argc < 2) {
         printf("Error: Command %s; Invalid argument count. Expected 2: program_name, controller_port\n", argv[0]);
         exit(EXIT_FAILURE);
     }
@@ -27,7 +27,7 @@ void Camera_UDP_RX::check_recv_prog_args(int argc, char **argv){
 
 }
 
-Camera_UDP_RX::Camera_UDP_RX(io_context &io_context, Observer &observer) : 
+Camera_UDP_RX::Camera_UDP_RX(io_context &io_context, Observer &observer) :
     recv_sock(io_context),remote_endpoint(),recv_buf(),observer(observer),is_receiving(false)
 {
 }
@@ -37,7 +37,7 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
     // Validate program arguments' formatting
     check_recv_prog_args(argc, argv);
 
-    // Validated program args 
+    // Validated program args
     int controller_port =  atoi(argv[1]); // Account for regex parsing
 
     // Open socket and handle errors
@@ -53,11 +53,10 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
     printf("Success: Created buoy receiver socket on the controller.\n");
     fflush(stdout);
 
-    recv_sock.set_option(boost::asio::socket_base::receive_buffer_size(1024*1024));
-    // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
+   // recv_sock.bind({recv_sock.local_endpoint(err).protocol(),port},err);
     recv_sock.bind({ip::udp::v4(),port}, err);
 
-    
+
     if(err) {
         printf("Error: %s.\n",err.message().c_str());
         fflush(stdout);
@@ -73,7 +72,7 @@ bool Camera_UDP_RX::setup_recv_sock(int argc, char **argv, const ip::udp &protoc
 void Camera_UDP_RX::close_sock(void){
     boost::system::error_code err;
     recv_sock.close(err);
-    
+
     if(err) {
         printf("Error: %s.\n",err.message().c_str());
         fflush(stdout);
@@ -126,7 +125,7 @@ void Camera_UDP_RX::start_receiving(void){
 // //         recv_udp_msg();
 // //         std::cout << "Success: Received message " << std::endl;
 // //     }
-// // );    
+// // );
 // }
 
 void Camera_UDP_RX::recv_udp_msg(void){

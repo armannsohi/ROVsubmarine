@@ -1,105 +1,82 @@
 cmake_minimum_required(VERSION 3.16)
-project(test_main LANGUAGES CXX)
 
-# ---------------------------------------------------------------------------
-# 0.  C++ flags and Qt auto-tools
-# ---------------------------------------------------------------------------
-set(CMAKE_AUTOMOC  ON)
-set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
+project(controller_server LANGUAGES CXX)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(SDL3_DIR "C:/Users/arman/Downloads/SDL3-devel-3.2.10-mingw/SDL3-3.2.10/x86_64-w64-mingw32/lib/cmake/SDL3")
+set(OpenCV_DIR "C:/Users/arman/source/build/install")
 
-# ---------------------------------------------------------------------------
-# 1.  Qt 5/6 Widgets (whichever is found first)
-# ---------------------------------------------------------------------------
-find_package(Qt6 COMPONENTS Widgets Svg SvgWidgets QUIET)
-if (NOT Qt6_FOUND)
-    find_package(Qt5 REQUIRED COMPONENTS Widgets Svg)
-    set(QT_LIB Qt5::Widgets)
-    set(QT_SVG_LIB Qt5::Svg)
-else()
-    set(QT_LIB Qt6::Widgets)
-    set(QT_SVG_LIB Qt6::Svg)
-    set(QT_SVGW_LIB Qt6::SvgWidgets)
-endif()
+# Find SDL3
+find_package(SDL3 REQUIRED)
 
-# ---------------------------------------------------------------------------
-# 2.  Optional third-party libraries
-# ---------------------------------------------------------------------------
-## 2a. OpenCV ---------------------------------------------------------------
-find_package(OpenCV QUIET COMPONENTS core imgproc highgui)
-if (OpenCV_FOUND)
-    message(STATUS "Found OpenCV ${OpenCV_VERSION}")
-endif()
+# Find OpenCV
+find_package(OpenCV REQUIRED)
 
-## 2b. Boost (header-only parts work without explicit components) ----------
-find_package(Boost QUIET)   # add COMPONENTS filesystem program_options … if you need them
-if (Boost_FOUND)
-    message(STATUS "Found Boost ${Boost_VERSION}")
-endif()
+# Find Qt6
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network Svg SvgWidgets)
 
+# Find Boost (header-only is OK)
+find_package(Boost REQUIRED)  # Add COMPONENTS if you use any specific
 
-# ---------------------------------------------------------------------------
-# 3.  Sources
-# ---------------------------------------------------------------------------
-set(SOURCES
-    test_main.cpp
-    custom-widgets/ReactiveLabel.cpp
-    custom-widgets/StylesheetLoader.cpp
-    custom-widgets/TempBarWidget.cpp
-    resources/resources.qrc
-
-    # headers containing Q_OBJECT
-    custom-widgets/ReactiveLabel.h
-    custom-widgets/StylesheetLoader.h
-    custom-widgets/TempBarWidget.h
-
-    # Add QFlightControls sources
-    custom-widgets/QFlightControls/qfi/qfi_AI.cpp
-    custom-widgets/QFlightControls/qfi/qfi_HI.cpp
-
-    ../controller_files/controller.cpp
-)
-
-add_executable(test_main ${SOURCES})
-
-target_include_directories(test_main PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets
-    ${CMAKE_CURRENT_SOURCE_DIR}/custom-widgets/QFlightControls
-    ${CMAKE_CURRENT_SOURCE_DIR}/vendored/SDL/include 
-    ${Boost_INCLUDE_DIRS}
-    /usr/include/qt6
-    /usr/include/qt6/QtSvg
+# Project include directories
+include_directories(
+    C:/Users/arman/cse123/cse123rov/code/controller_files
+    C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems
+    C:/Users/arman/source/boost_1_88_0/boost_1_88_0
     ${OpenCV_INCLUDE_DIRS}
+    # Add custom-widgets, QFlightControls if needed, adjust path!
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/QFlightControls
 )
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
-add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
+# Collect all sources (adapt paths as needed!)
+set(SOURCES
+    main.cpp
+    C:/Users/arman/cse123/cse123rov/code/controller_files/controller.cpp
+    C:/Users/arman/cse123/cse123rov/camera-and-comms-subsystems/camera_udp_rx.cpp
 
-# ---------------------------------------------------------------------------
-# 4.  Link everything we actually found
-# ---------------------------------------------------------------------------
-target_link_libraries(test_main
-    PRIVATE
-        ${QT_LIB}
-        ${QT_SVG_LIB}
-        ${QT_SVGW_LIB}
-        Boost::boost
-        SDL3::SDL3-shared
+    # Custom widgets:
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/ReactiveLabel.cpp
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/StylesheetLoader.cpp
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/TempBarWidget.cpp
+
+    # Headers containing Q_OBJECT
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/ReactiveLabel.h
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/StylesheetLoader.h
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/TempBarWidget.h
+
+    # QFlightControls sources (adjust as needed, add .h if using Q_OBJECT/macros)
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/QFlightControls/qfi/qfi_AI.cpp
+    C:/Users/arman/cse123/cse123rov/code/custom-widgets/QFlightControls/qfi/qfi_HI.cpp
+
+    # Add resources file if you have one (update path)
+    C:/Users/arman/cse123/cse123rov/code/resources/resources.qrc
 )
 
-if (OpenCV_FOUND)
-    target_link_libraries(test_main PRIVATE ${OpenCV_LIBS})
-endif()
+add_executable(controller_server ${SOURCES})
 
-# ---------------------------------------------------------------------------
-# 5.  (Optional) print a summary at configure time
-# ---------------------------------------------------------------------------
-message(STATUS "------------------------------------------------------------")
-message(STATUS "Qt library      : ${QT_LIB}")
-message(STATUS "OpenCV found    : ${OpenCV_FOUND}")
-message(STATUS "Boost found     : ${Boost_FOUND}")
-message(STATUS "SDL3 found      : ${SDL3_FOUND}")
-message(STATUS "------------------------------------------------------------")
+# Qt6 MOC/RCC/UIC (needed for Q_OBJECT, .qrc)
+set_target_properties(controller_server PROPERTIES
+    AUTOMOC ON
+    AUTORCC ON
+    AUTOUIC ON
+)
+
+# Link libraries
+target_link_libraries(controller_server
+    PRIVATE Qt6::Core
+    PRIVATE Qt6::Widgets
+    PRIVATE Qt6::Network
+    PRIVATE Qt6::Svg         # ADD THIS for QFlightControls SVG
+    PRIVATE Qt6::SvgWidgets  # And this if you use it
+    PRIVATE SDL3::SDL3
+    PRIVATE ${OpenCV_LIBS}
+    PRIVATE ${Boost_LIBRARIES}
+)
+
+# Optional: install if you want
+install(TARGETS controller_server
+    LIBRARY DESTINATION bin
+    RUNTIME DESTINATION bin
+)
