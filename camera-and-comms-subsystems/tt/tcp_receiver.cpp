@@ -5,11 +5,11 @@
 using boost::asio::ip::tcp;
 namespace asio = boost::asio;
 
-class Receiver : public std::enable_shared_from_this<Receiver>
-{
+
+// Standalone example of an async TCP video stream receiver 
+class Receiver : public std::enable_shared_from_this<Receiver>{
 public:
     explicit Receiver(tcp::socket s) : socket_(std::move(s)) {}
-
     void start() { read_size(); }
 
 private:
@@ -30,9 +30,9 @@ private:
 
     void read_body()
     {
-        asio::async_read(socket_, buffer_, asio::transfer_exactly(expected_),
-            [self = shared_from_this()](boost::system::error_code ec, std::size_t)
-            {
+        asio::async_read(
+            socket_, buffer_, asio::transfer_exactly(expected_),
+            [self = shared_from_this()](boost::system::error_code ec, std::size_t){
                 std::cout << "RECEIVED SOMETHING" << std::endl;
                 if (ec) { std::cerr << "Body err: " << ec.message() << '\n'; return; }
 
@@ -46,51 +46,49 @@ private:
                         std::cout << "there is a received frame\n";
                         cv::imshow("Stream", img);
                         cv::waitKey(1);          
-                    }
-                    
+                    }  
                 }
-
-                self->read_size();                              // next frame
+                self->read_size();                              
             });
     }
 
-    tcp::socket     socket_;
+    tcp::socket socket_;
     asio::streambuf buffer_;
-    std::size_t     expected_{0};
+    std::size_t expected_ = 0;
 };
 
 int main()
 {
+    // Context setup
     asio::io_context ctx;
-    auto work_guard = asio::make_work_guard(ctx);           // keep ctx alive
+    auto work_guard = asio::make_work_guard(ctx); // Prevent ctx.run() from exiting
 
-    // --- HighGUI setup ----------------------------------------------------
-    cv::namedWindow("Stream", cv::WINDOW_AUTOSIZE);         // create once
-    cv::startWindowThread();                                // OpenCV pumps events
-    // ----------------------------------------------------------------------
-
+    // GUI setup
+    cv::namedWindow("Stream", cv::WINDOW_AUTOSIZE);         
+    cv::startWindowThread();                                
+    
+    // keep accepting so that you can restart the sender without restarting receiver
     tcp::acceptor acceptor(ctx, {tcp::v4(), 1234});
 
-    // keep accepting so you can restart the sender without restarting receiver
     std::function<void()> do_accept;
     do_accept = [&]{
-        std::cout << "[Receiver] Waiting for a peer …\n";
-        acceptor.async_accept([&](boost::system::error_code ec, tcp::socket sock)
-{
-    if (ec) {
-        std::cerr << "accept: " << ec.message() << '\n';
-        return do_accept();
-    }
-    std::cout << "[Receiver] Accepted from "
-              << sock.remote_endpoint() << '\n';   //  <<< here
-    std::make_shared<Receiver>(std::move(sock))->start();
-    do_accept();
-});
+        std::cout << "[Receiver] Waiting for a peer\n";
+        acceptor.async_accept([&](boost::system::error_code ec, tcp::socket sock){
+        if (ec) {
+            std::cerr << "accept: " << ec.message() << '\n';
+            return do_accept();
+        }
+
+        // Print connected address and port 
+        std::cout << "[Receiver] Accepted from " << sock.remote_endpoint() << std::endl;  
+        std::make_shared<Receiver>(std::move(sock))->start();
+        do_accept();
+        });
 
     };
     do_accept();
 
-    std::cout << "Receiver listening on 1234 …\n";
-    ctx.run();                                              // runs indefinitely
+    std::cout << "Receiver listening on 1234\n";
+    ctx.run();                                           
 }
 
