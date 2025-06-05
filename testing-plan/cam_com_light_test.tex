@@ -12,6 +12,7 @@
 \usepackage{colortbl, xcolor}
 \usepackage{caption}
 \usepackage{soul}
+\usepackage{gensymb}
 
 \hypersetup{
 colorlinks=true,
@@ -21,6 +22,14 @@ urlcolor=teal
 \begin{document}
 
 \subsubsection{Lighting System Testing}
+
+Test Justification: 
+The Cree XLamp XHP35 LED Star is placed alongside the camera in the nosepiece of the ROV chassis. The brightness range of the LED ranges from 717 lumens to 1712 lumens at 25° C. When the light is on at the same time as the camera stream it is crucial that the light does not obscure the vision of the camera within this brightness range. Furthermore, the light is designed with a user controllable PWM duty cycle. This means that the frequency must not be low enough to cause brightness flickering in the observed camera stream. 
+
+Test Procedure:
+Mount the camera onto the Raspberry Pi CSI input port. Then observe the camera stream using the Raspberry Pi OS built in libcamera tool. Solder jumper wires onto the power rail pads of the 
+
+Test Results: 
 
 The lighting system will be implemented by LED stars,which are small hexagonal shaped panels containing three LEDs per panel. Each LED on the star has its own respective power supply pins. \\
 
