@@ -1,0 +1,32 @@
+\documentclass[../submission-3.tex]{subfile} 
+
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+\usepackage{gensymb}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+
+\subsubsection{Communication System Testing}
+
+The nominal prototype communication system will be done over a wired ethernet connection directly from the ROV in the water to the surface controller. The primary focus for the communication system is the quality of the image stream received by the controller over the tether along with verifying that the cat5 cable is not corroded by salt water over a prolonged time frame. \\
+
+
+To test the resolution of the stream, a sample(s) of frames from the image stream will be counted programmatically. The pixel count across the length and width of the frame can be referenced with the image sensor datasheet's resolution configurations. If the pixel counts differ, then there is an issue with the camera. \\
+
+To test the integrity of the cat5 cable, the covered part of the cable will be submerged in a tub of salt water. From there, the cable will be left inside the tub on a scale of hours. If the cable is corroded or damaged, then a non-corrosive solution is needed because it is expected that the cat5 cable will not break over a long time(\textgreater= ~1yr). 
+\end{document}

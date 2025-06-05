@@ -1,0 +1,37 @@
+\documentclass[../submission-3.tex]{subfile} 
+
+% Useful packages 
+\usepackage{setspace}
+\usepackage{changepage,threeparttable} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{breakurl}
+\usepackage{booktabs, multirow}
+\usepackage{array}
+\usepackage{colortbl, xcolor}
+\usepackage{caption}
+\usepackage{soul}
+\usepackage{gensymb}
+
+\hypersetup{
+colorlinks=true,
+urlcolor=teal
+}
+
+\begin{document}
+
+\subsubsection{Camera Testing}
+\paragraph*{Test Justification} 
+Waterproofing; Stream above and underwater
+\paragraph*{Test Procedure}
+\paragraph*{Test Results} 
+
+
+The camera system will be implemented using a CSI interfaced camera connected to a Raspberry Pi. This allows for strong processing, since the camera would be directly wired to the GPU, bypassing the CPU. \\
+
+For the prototype, the camera will transmit data directly from the ROV to the controller over a wired tether connection. Therefore, in this case, the quality of the image stream will be mostly impeded by high-speed movement and the darkness at varying depths. \\
+
+Therefore, to simulate these conditions, the ROV or an encased camera will be placed into a water tub with the brightness obscured by a colored blanket. A recording of the camera will be taken in the darkness. From there, the stream quality will be visually inspected. 
+
+\end{document}
