@@ -1,23 +1,24 @@
-\subsubsection{Servos Water Proofing Test Plan}
+\subsubsection{Servos Tests}
 
-\paragraph*{Servo Waterproofing Validation}
+\paragraph*{Waterproofing Verification for Servos}
 \paragraph*{Test justification}
-The ROV’s fins are controlled by servos exposed to water. Waterproofing is necessary for reliable, long-term operation.
+Since the ROV servos will be submerged, they must be waterproofed to maintain functionality and avoid failure from water ingress.
 
 \paragraph*{Test procedure}
 \begin{itemize}
-	\item Open the servo and submerge it in mineral oil, ensuring it’s fully filled.
-	\item Reassemble while submerged to avoid air pockets.
-	\item Seal the servo casing with superglue or sealing filament.
-	\item Install an O-ring on the servo shaft.
-	\item Test servo operation out of water.
-	\item Submerge the servo in water for 1 hour.
-	\item Check servo operation every 15 minutes.
+	\item Fill servo casing with mineral oil while submerged.
+	\item Reassemble and seal the servo.
+	\item Add o-ring to servo shaft and seal all openings with superglue.
+	\item Test servo outside of water for normal operation.
+	\item Submerge servo in water for 1 hour, checking functionality every 15 minutes.
 \end{itemize}
 
-\paragraph*{Test results}
-After full submersion, all waterproofed servos maintained full movement. During a 15-minute full ROV test run, all fins operated correctly.
+\paragraph*{Test success}
+If the servo continues to function correctly for the entire hour and throughout real ROV usage, the test is successful.
+
+\paragraph*{Test failure}
+If the servo ceases operation or shows erratic behavior during submersion, the test fails.
 
 \paragraph*{Test insights}
-The waterproofing process is effective for servo reliability in aquatic environments. No additional sealing methods appear necessary at this stage.
+If successful, waterproofing technique is validated. If not, reseal gaps, check o-ring fit, and repeat test.
 \\

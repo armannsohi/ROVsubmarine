@@ -1,21 +1,23 @@
-\subsubsection{Lighting System Testing}
+\subsubsection{Lighting tests}
 
-\paragraph*{Lighting and Camera Compatibility Test}
+\paragraph*{Camera and Lighting Interference Test}
 \paragraph*{Test justification}
-The Cree XLamp XHP35 LED is mounted near the camera. Its brightness must not obscure the camera feed. Additionally, PWM flicker must be avoided within the visible frame to ensure a stable image.
+The Cree XLamp XHP35 LED is placed next to the ROV’s camera and must not obscure vision or introduce PWM flicker into the video stream. The brightness must remain visually tolerable within a specified range, especially during dark underwater operation.
 
 \paragraph*{Test procedure}
 \begin{itemize}
-	\item Connect the camera via CSI port and observe video using `libcamera`.
-	\item Power the LED via a breadboard at 11–12V.
-	\item Use a signal generator to apply a PWM square wave starting at 3kHz.
-	\item Observe for flickering; increase frequency in 500Hz increments if flickering persists.
-	\item Compare results in both lit and dark environments, above water and in a pool.
+	\item Mount the LED near the camera and power it at 11–12V.
+	\item View the camera stream via the Raspberry Pi using `libcamera`.
+	\item Introduce a PWM signal to the LED starting at 3kHz.
+	\item Incrementally increase the PWM frequency by 500Hz if flickering is observed, until the flicker is eliminated.
 \end{itemize}
 
-\paragraph*{Test results}
-The LED output at 11.3V/350mA and 12V/500mA exceeded modern phone flashlight brightness. No visible glare or flicker was observed in the camera stream at 3kHz PWM. The camera could view the entire room in a dark environment.
+\paragraph*{Test success}
+If the video stream shows no perceivable flicker or glare from the LED, especially in dark and bright conditions, the test is a success.
+
+\paragraph*{Test failure}
+If any persistent flicker or overexposure is observed in the video feed during the test, the test fails.
 
 \paragraph*{Test insights}
-The LED can operate alongside the camera without affecting video quality. The PWM frequency is sufficient to eliminate flicker. The camera's night vision capabilities are enhanced by the LED, especially with blue light underwater.
+If successful, use the tested PWM frequency as the standard. If not, adjust PWM frequency higher or consider optical diffusers to reduce glare.
 \\

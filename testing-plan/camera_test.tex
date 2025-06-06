@@ -1,20 +1,23 @@
-\subsubsection{Camera Testing}
+\subsubsection{Camera Tests}
 
-\paragraph*{Camera Communication Quality Test}
+\paragraph*{Camera Stream Smoothness and Reliability Test}
 \paragraph*{Test justification}
-The connection between the camera's video stream from the ROV to the buoy should be reliable—without missing frames, minimal delay, or out-of-order delivery. The ROV sends video via TCP over Ethernet, but the buoy-to-controller link uses UDP wirelessly, introducing potential for frame loss or jitter. This test ensures the resulting stream is tolerable for real-time user control.
+The connection between the camera's video stream from the ROV to the buoy should be reliable; without missing frames, minimal delay, or being out of order due to use of sending compressed frames via TCP protocol over an Ethernet cable. However, the sending of the video stream from buoy to controller laptop is done wirelessly using the UDP protocol where the received frames are missing or out of order. Therefore, it is crucial to ensure that the video stream on the controller's end is visually tolerable.
 
 \paragraph*{Test procedure}
 \begin{itemize}
-	\item Set camera to VGA resolution at 90 fps on the ROV Raspberry Pi.
-	\item Use a C++ program on the controller side to count and reset received frames per second.
-	\item Observe the received frame rate and video smoothness.
-	\item Note any glitching or frame anomalies, especially when manipulating the Ethernet connection.
+	\item Set the ROV camera to VGA resolution at 90 fps.
+	\item Monitor the received frame rate on the controller using an internal counter in the C++ video reception program.
+	\item Observe the video stream's smoothness and compare against nominal frame rates.
+	\item Note any anomalies or glitches during operation.
 \end{itemize}
 
-\paragraph*{Test results}
-The video stream was very smooth at VGA 90 fps, with occasional screen glitches lasting a few seconds. Glitching was associated with movement of a damaged Ethernet port on the ROV’s Raspberry Pi. Real-time video control was confirmed to be functional.
+\paragraph*{Test success}
+If the received frame rate is consistently close to the nominal setting and video stream appears smooth without severe artifacts, the test is a success.
+
+\paragraph*{Test failure}
+If significant frame drops, out-of-order frames, or video artifacts occur frequently or persistently, the test fails.
 
 \paragraph*{Test insights}
-The video feed is generally reliable at lower resolutions like VGA. The Ethernet port's mechanical connection must be reinforced on both the ROV and the buoy to prevent future interruptions.
+If successful, the current communication setup is viable for real-time control. If not, inspect Ethernet cable connection points, replace damaged connectors, or consider buffering improvements to the UDP stream.
 \\

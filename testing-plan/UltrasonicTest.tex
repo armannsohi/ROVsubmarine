@@ -1,17 +1,25 @@
-
-
 \subsubsection{Ultrasonic Sensor Testing}
 
-This test will be for the Ultrasonic Sensor. The sensor uses a high and low signal as a communication protocol. Once it is set up it needs to be calibrated.
+\paragraph*{Ultrasonic Distance Measurement Calibration and Accuracy}
+\paragraph*{Test justification}
+To ensure the ultrasonic sensor outputs accurate distance readings while submerged, calibration and accuracy testing in underwater conditions is essential.
 
-\paragraph*{Setup}
-This part is very easy. Setting up the sensor is just plugging in the Trigger pin to a GPIO pin for sending a pulse to find the time of flight (TOF). 
-The Echo pin needs to also be setup to a GPIO so we can listen for a response from the sensor. 
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the ultrasonic sensor's trigger and echo pins to GPIO ports on a microcontroller or Raspberry Pi.
+	\item Submerge the sensor in a water-filled container or tank.
+	\item Place a flat reflective surface (e.g., a plastic or metal plate) at known distances from the sensor underwater.
+	\item Record time-of-flight (TOF) data for each distance (e.g., every 5 cm from 0 to 100 cm).
+	\item Use MATLAB or another tool to perform linear regression on the TOF data to map it to distance in centimeters.
+	\item Evaluate how well the sensor maintains consistent and accurate distance readings across the tested range.
+\end{itemize}
 
-\paragraph*{Calibration}
-Using a bucket of water, and the Ultrasonic Sensor, I will calibrate the sensor, taking TOF data from the sensor, I can map the outputs to centimeters
-Once this is done, I will use Matlab to implement a linear regression so we can see the output in centimeters.
+\paragraph*{Test success}
+If the regression results in a consistent and accurate mapping of TOF to distance with an error margin within ±3 cm across all distances, the test is successful.
 
-\paragraph*{Accuracy}
-    I will then use the sensor underwater to see how accurately the sensor works. Taking measurements every 2 cm for half a meter.
-    
+\paragraph*{Test failure}
+If the sensor gives inconsistent readings or deviates from expected distances by more than ±3 cm, the test fails.
+
+\paragraph*{Test insights}
+If successful, the calibration curve can be used in software for real-time underwater distance measurements. If the test fails, verify waterproofing integrity, sensor alignment, and consider repeating the test with adjusted sensor mounting or alternative materials for the reflective surface.
+\\
