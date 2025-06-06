@@ -10,24 +10,26 @@
 \contentsline {paragraph}{\numberline {4.01a}Computers}{11}{paragraph.4.0.1.1}%
 \contentsline {paragraph}{\numberline {4.01b}Lighting System}{12}{paragraph.4.0.1.2}%
 \contentsline {section}{\numberline {5}Economic Analysis}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Design for Manufacture}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.1}Design for Manufacture, Assembly, and Maintenance}{12}{subsection.5.1}%
 \contentsline {subsubsection}{\numberline {5.11}Easily printable}{12}{subsubsection.5.1.1}%
 \contentsline {subsubsection}{\numberline {5.12}Minimal part count}{12}{subsubsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.13}Tolerance allowances}{12}{subsubsection.5.1.3}%
 \contentsline {subsection}{\numberline {5.2}Low-cost components and tools}{12}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Design for Assembly and Disassembly}{13}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.31}Self-aligning parts and asymmetrical designs}{13}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.32}Non-permanent sealing system}{14}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.33}External clamping latches}{14}{subsubsection.5.3.3}%
-\contentsline {subsubsection}{\numberline {5.34}Preset and removable board layout}{14}{subsubsection.5.3.4}%
-\contentsline {subsubsection}{\numberline {5.35}Safety Conscious}{15}{subsubsection.5.3.5}%
-\contentsline {subsection}{\numberline {5.4}Life Cycle Assessment}{15}{subsection.5.4}%
-\contentsline {subsubsection}{\numberline {5.41}Manufacutring}{15}{subsubsection.5.4.1}%
-\contentsline {subsubsection}{\numberline {5.42}Assembly}{15}{subsubsection.5.4.2}%
-\contentsline {subsubsection}{\numberline {5.43}Operation}{15}{subsubsection.5.4.3}%
-\contentsline {subsubsection}{\numberline {5.44}Longevity}{15}{subsubsection.5.4.4}%
-\contentsline {subsubsection}{\numberline {5.45}Recyclability}{16}{subsubsection.5.4.5}%
-\contentsline {subsubsection}{\numberline {5.46}Safety}{16}{subsubsection.5.4.6}%
-\contentsline {subsubsection}{\numberline {5.47}Pollutants}{16}{subsubsection.5.4.7}%
+\contentsline {subsubsection}{\numberline {5.21}Self-aligning parts and asymmetrical designs}{13}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.22}Step-by-step assembly guide}{14}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.23}Non-permanent sealing system}{14}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.24}External latches}{14}{subsubsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.25}Preset and removable board layout}{14}{subsubsection.5.2.5}%
+\contentsline {subsubsection}{\numberline {5.26}Clear labeling}{15}{subsubsection.5.2.6}%
+\contentsline {subsubsection}{\numberline {5.27}Safety Conscious}{15}{subsubsection.5.2.7}%
+\contentsline {subsection}{\numberline {5.3}Life Cycle Assessment}{15}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.31}Manufacutring}{15}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.32}Assembly}{15}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.33}Operation}{16}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.34}Longevity}{16}{subsubsection.5.3.4}%
+\contentsline {subsubsection}{\numberline {5.35}Recyclability}{16}{subsubsection.5.3.5}%
+\contentsline {subsubsection}{\numberline {5.36}Safety}{16}{subsubsection.5.3.6}%
+\contentsline {subsubsection}{\numberline {5.37}Pollutants}{16}{subsubsection.5.3.7}%
 \contentsline {section}{\numberline {6}Evaluation}{16}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Functional Prototype}{16}{subsection.6.1}%
 \contentsline {subsubsection}{\numberline {6.11}Chassis}{16}{subsubsection.6.1.1}%
