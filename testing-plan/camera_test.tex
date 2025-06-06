@@ -23,15 +23,12 @@ urlcolor=teal
 
 \subsubsection{Camera Testing}
 \paragraph*{Test Justification} 
-Waterproofing; Stream above and underwater
+The connection between the camera's video stream from the ROV to the buoy should be reliable; without missing frames, minimal delay, or being out of order due to use of sending compressed frames via TCP protocol over an Ethernet cable. However, the sending of the video stream from buoy to controller laptop is done wirelessly using the UDP protocol where the received frames are missing or out of order. Therefore, it is crucial to ensure that the video stream on the controller's end is visually tolerable.
+
 \paragraph*{Test Procedure}
+The set resolution and frame rate of the camera on the ROV Raspberry Pi is to be set as the nominal frame rate of the video stream that the controller sees. A Raspberry Pi Module v1 camera using the OV5647 image sensor can capture image streams at VGA resolution at 90 fps, 720p at 60 fps, and 1080p at 30fps. The C++ program receiving the compressed encoded frames is to have an internal counter that both logs and resets the received frame count every second to determine the frame rate on the received video stream the controller sees. Both the frame rate of the received video stream and its qualitatively smoothness are to be observed relative to the nominal frame rates respectively for judging video stream tolerability for real time user control.  
+
 \paragraph*{Test Results} 
-
-
-The camera system will be implemented using a CSI interfaced camera connected to a Raspberry Pi. This allows for strong processing, since the camera would be directly wired to the GPU, bypassing the CPU. \\
-
-For the prototype, the camera will transmit data directly from the ROV to the controller over a wired tether connection. Therefore, in this case, the quality of the image stream will be mostly impeded by high-speed movement and the darkness at varying depths. \\
-
-Therefore, to simulate these conditions, the ROV or an encased camera will be placed into a water tub with the brightness obscured by a colored blanket. A recording of the camera will be taken in the darkness. From there, the stream quality will be visually inspected. 
+Inside of a swimming pool and on the surface, the ROV camera was set to VGA resolution at 90fps while the received camera stream was observed to be extremely smooth usually, but with screen glitching happening occasionally for a couple seconds. Overall, it appears that the camera stream is very smooth under VGA resolution. The glitching was inferred to be caused by a damaged Ethernet port on the functional prototype's ROV Raspberry Pi. Any strong movement of the ethernet cable near the port resulted in camera stream glitches when viewed from the controller laptop. These results indicate that the camera feed is usable for ROV operation in real time, and that the design should further secure the Ethernet cable on both ROV and buoy. 
 
 \end{document}
