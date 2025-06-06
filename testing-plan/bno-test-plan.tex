@@ -5,13 +5,16 @@ The BOSCH BNO-055 must be placed inside the submarine in the correct spot. The b
 \paragraph*{Attitude Test Procedure}
 In order to test this subsystem, the user will load the BNO-055 I2C code provided in the kit. The Engineer will plug the BNO-055 $V_{dd}$ pin into pin 1 on the submarine's raspberry pi, the SDA pin of the BNO-055 will be plugged into Pin 2, the SCL pin will be plugged into pin 5, and lastly the GND pin will be plugged into Pin 9. \\
 
-Once this is done, run the code and observe the terminal. The terminal will be displaying the pitch, roll, yaw, and heading.  In order to test the accuracy of the BNO-055, the engineer can pull up their phone. Once on their phone, the engineer can use their phone's builtin compass to make sure the heading information is correct. If the data is not correct, the engineer can edit the BNO-055 and adjust the heading to true north. Using a phone's level, the engineer can make sure that the pitch and roll is correct. Incrementing the submarine chasis bu 10 degree increments using a protractor level with the ground will show the accuracy of the BNO-055.
+Once this is done, run the code and observe the terminal. The terminal will be displaying the pitch, roll, yaw, and heading.  In order to test the accuracy of the BNO-055, the engineer can pull up their phone. Once on their phone, the engineer can use their phone's builtin compass to make sure the heading information is correct. If the data is not correct, the engineer can edit the BNO-055 and adjust the heading to true north. Using a phone's level, the engineer can make sure that the pitch and roll is correct. Incrementing the submarine chassis bu 10 degree increments using a protractor level with the ground will show the accuracy of the BNO-055.
 
 \subsubsection{BNO055 Test Results}
-The BNO-055's magnetometer is very accurate for our purpose. This test used an IPhone's compass feature as the control. From here, the BNO-055's heading function was used. There was some errors in the bit shifting as we were getting some erraneous values when nearing 360 degrees. Around this value we were getting values around 2400. \\
+The BNO-055's magnetometer is very accurate for our purpose. This test used an IPhone's compass feature as the control. From here, the BNO-055's heading function was used. There was some errors in the bit shifting as we were getting some erroneous values when nearing 360 degrees. Around this value we were getting values around 2400. \\
 
 The BNO-055 provided important attitude data. The pitch readings had a similar problem to the heading readings. The positive direction provided accurate readings when tilting the sensor upward, but were giving us readings around -2400 in the down direction. The roll data was on point and was giving accurate readings. \\
 
-The readings from the offset sensors were only distorted linearly. The when pitching downward, the sensor data seemed to just have 2400 added to it.
+The readings from the offset sensors were only distorted linearly. The when pitching downward, the sensor data seemed to just have 2400 added to it.\\ 
+
+The readings from the roll calculations were 4\textdegree
+Since the heading was only 1 degree off it had a .2$\%$ error. The pitch had a slightly worse error rate, but only 1.1$\%$ .
 \paragraph*{Test insights}
- These tests provided insight into our sensor systems that gave us scenarios into future issues that could arise with our sensor subsystems. 
+ These tests provided insight into our sensor systems that gave us scenarios into future issues that could arise with our sensor subsystems.
