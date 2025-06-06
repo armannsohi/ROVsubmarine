@@ -2,47 +2,45 @@
 \contentsline {subsection}{\numberline {1.1}Need Statement}{5}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Goal Statement}{5}{subsection.1.2}%
 \contentsline {subsection}{\numberline {1.3}Personas}{5}{subsection.1.3}%
-\contentsline {subsection}{\numberline {1.4}Other Products}{7}{subsection.1.4}%
-\contentsline {section}{\numberline {2}Concept Selection}{7}{section.2}%
-\contentsline {section}{\numberline {3}Detail of Design}{7}{section.3}%
-\contentsline {section}{\numberline {4}Detailed Design of Light (Software)}{7}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Technology}{12}{subsection.4.1}%
-\contentsline {paragraph}{\numberline {4.10a}Computers}{13}{paragraph.4.1.0.1}%
-\contentsline {paragraph}{\numberline {4.10b}Control Surfaces}{13}{paragraph.4.1.0.2}%
-\contentsline {paragraph}{\numberline {4.10c}Lighting}{13}{paragraph.4.1.0.3}%
-\contentsline {section}{\numberline {5}Economic Analysis}{13}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Design for Manufacture}{13}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.11}Easily printable}{13}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.12}Off the shelf parts}{14}{subsubsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.2}Low-cost components and tools}{14}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Design for Assembly}{14}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.31}Low diversity in screws and nuts}{14}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.32}Beginner level soldering:}{15}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.33}Easily accessible screw heads:}{15}{subsubsection.5.3.3}%
-\contentsline {subsubsection}{\numberline {5.34}Nut Cavity}{15}{subsubsection.5.3.4}%
-\contentsline {subsubsection}{\numberline {5.35}Preset and accessible board layout}{16}{subsubsection.5.3.5}%
-\contentsline {subsubsection}{\numberline {5.36}Self aligning parts}{16}{subsubsection.5.3.6}%
-\contentsline {subsubsection}{\numberline {5.37}Safety Conscious}{17}{subsubsection.5.3.7}%
-\contentsline {subsection}{\numberline {5.4}Life Cycle Assessment}{17}{subsection.5.4}%
-\contentsline {subsubsection}{\numberline {5.41}Manufacutring}{17}{subsubsection.5.4.1}%
-\contentsline {subsubsection}{\numberline {5.42}Assembly}{17}{subsubsection.5.4.2}%
-\contentsline {subsubsection}{\numberline {5.43}Operation}{18}{subsubsection.5.4.3}%
-\contentsline {subsubsection}{\numberline {5.44}Longevity}{18}{subsubsection.5.4.4}%
-\contentsline {subsubsection}{\numberline {5.45}Recyclability}{18}{subsubsection.5.4.5}%
-\contentsline {subsubsection}{\numberline {5.46}Safety}{18}{subsubsection.5.4.6}%
-\contentsline {subsubsection}{\numberline {5.47}Pollutants}{18}{subsubsection.5.4.7}%
-\contentsline {section}{\numberline {6}Evaluation}{18}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Functional Prototype}{18}{subsection.6.1}%
-\contentsline {subsubsection}{\numberline {6.11}Chassis}{18}{subsubsection.6.1.1}%
-\contentsline {subsubsection}{\numberline {6.12}Motor and Fins}{18}{subsubsection.6.1.2}%
-\contentsline {subsubsection}{\numberline {6.13}Sensors}{18}{subsubsection.6.1.3}%
-\contentsline {subsubsection}{\numberline {6.14}Communication}{18}{subsubsection.6.1.4}%
-\contentsline {subsubsection}{\numberline {6.15}Wiring Diagram}{18}{subsubsection.6.1.5}%
-\contentsline {subsection}{\numberline {6.2}Testing}{18}{subsection.6.2}%
-\contentsline {section}{Appendix}{19}{appendix.Appendix.A}%
-\contentsline {subsection}{\numberline {A}Problem Formulation}{19}{subsection.Appendix.A.1}%
-\contentsline {subsubsection}{\numberline {A1}Concepts Considered}{19}{subsubsection.Appendix.A.1.1}%
-\contentsline {subsubsection}{\numberline {A2}Concept Selection}{21}{subsubsection.Appendix.A.1.2}%
+\contentsline {subsection}{\numberline {1.4}Other Products}{5}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Concept Selection}{5}{section.2}%
+\contentsline {section}{\numberline {3}Detail of Design}{6}{section.3}%
+\contentsline {section}{\numberline {4}Detailed Design of Light (Software)}{6}{section.4}%
+\contentsline {subsubsection}{\numberline {4.01}Technology}{10}{subsubsection.4.0.1}%
+\contentsline {paragraph}{\numberline {4.01a}Computers}{11}{paragraph.4.0.1.1}%
+\contentsline {paragraph}{\numberline {4.01b}Lighting System}{12}{paragraph.4.0.1.2}%
+\contentsline {section}{\numberline {5}Economic Analysis}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Design for Manufacture}{12}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.11}Easily printable}{12}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.12}Minimal part count}{12}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}Low-cost components and tools}{12}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Design for Assembly and Disassembly}{13}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.31}Self-aligning parts and asymmetrical designs}{13}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.32}Non-permanent sealing system}{14}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.33}External clamping latches}{14}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.34}Preset and removable board layout}{14}{subsubsection.5.3.4}%
+\contentsline {subsubsection}{\numberline {5.35}Safety Conscious}{15}{subsubsection.5.3.5}%
+\contentsline {subsection}{\numberline {5.4}Life Cycle Assessment}{15}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.41}Manufacutring}{15}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.42}Assembly}{15}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.43}Operation}{15}{subsubsection.5.4.3}%
+\contentsline {subsubsection}{\numberline {5.44}Longevity}{15}{subsubsection.5.4.4}%
+\contentsline {subsubsection}{\numberline {5.45}Recyclability}{16}{subsubsection.5.4.5}%
+\contentsline {subsubsection}{\numberline {5.46}Safety}{16}{subsubsection.5.4.6}%
+\contentsline {subsubsection}{\numberline {5.47}Pollutants}{16}{subsubsection.5.4.7}%
+\contentsline {section}{\numberline {6}Evaluation}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Functional Prototype}{16}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.11}Chassis}{16}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.12}Motor and Fins}{16}{subsubsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.13}Sensors}{16}{subsubsection.6.1.3}%
+\contentsline {subsubsection}{\numberline {6.14}Communication}{16}{subsubsection.6.1.4}%
+\contentsline {subsubsection}{\numberline {6.15}Wiring Diagram}{16}{subsubsection.6.1.5}%
+\contentsline {subsection}{\numberline {6.2}Testing}{16}{subsection.6.2}%
+\contentsline {section}{Appendix}{17}{appendix.Appendix.A}%
+\contentsline {subsection}{\numberline {A}Problem Formulation}{17}{subsection.Appendix.A.1}%
+\contentsline {subsubsection}{\numberline {A1}Personas}{17}{subsubsection.Appendix.A.1.1}%
+\contentsline {subsubsection}{\numberline {A2}Concepts Considered}{19}{subsubsection.Appendix.A.1.2}%
+\contentsline {subsubsection}{\numberline {A3}Concept Selection}{21}{subsubsection.Appendix.A.1.3}%
 \contentsline {subsection}{\numberline {B}Planning}{22}{subsection.Appendix.A.2}%
 \contentsline {subsubsection}{\numberline {B1}Gantt Chart}{22}{subsubsection.Appendix.A.2.1}%
 \contentsline {subsubsection}{\numberline {B2}Division of Labor}{22}{subsubsection.Appendix.A.2.2}%
@@ -59,3 +57,4 @@
 \contentsline {subsubsection}{\numberline {C9}Sealant test}{26}{subsubsection.Appendix.A.3.9}%
 \contentsline {subsubsection}{\numberline {C10}Screw and captive nut test}{27}{subsubsection.Appendix.A.3.10}%
 \contentsline {subsection}{\numberline {D}Review}{28}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}Review}{28}{subsubsection.Appendix.A.4.1}%

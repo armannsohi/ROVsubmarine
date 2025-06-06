@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.17)  5 JUN 2025 20:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.17)  5 JUN 2025 23:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -630,9 +630,6 @@ pe . org / sites / default / ^^Lles / resources / pdfs / Ethics / CodeofEthics
  [4]
 (../need-statement/../need-statement/need-statement.tex)
 (../goal-statement/../goal-statement/goal-statement.tex)
-(../personas/../personas/personas.tex [5
-
-] [6])
 (../decision-table/../decision-table/decision-table.tex)
 (../detail-of-design/../detail-of-design/detail_of_design.tex
 (../detail-of-design/../detail-of-design//light/light_software_detail_of_design
@@ -641,7 +638,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 26--27
 
  []
 
+[5
 
+]
 Underfull \hbox (badness 10000) in paragraph at lines 28--29
 
  []
@@ -656,7 +655,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 32--33
 
  []
 
-[7])
+)
 (../detail-of-design/../detail-of-design//light/light_electrical_detail_of_desi
 gn.tex
 Underfull \hbox (badness 10000) in paragraph at lines 5--6
@@ -674,7 +673,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 14--15
  []
 
 <../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED_Ima
-ge_1.jpg, id=345, 365.365pt x 365.365pt>
+ge_1.jpg, id=334, 365.365pt x 365.365pt>
 File: ../detail-of-design/../detail-of-design//light//light_part_images/Cree_LE
 D_Image_1.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED
@@ -683,7 +682,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light//light_
 part_images/Cree_LED_Image_1.jpg  used on input line 19.
 (pdftex.def)             Requested size: 129.00269pt x 129.00024pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_2.jpg, id=346, 75.28125pt x 75.28125pt>
+e_2.jpg, id=335, 75.28125pt x 75.28125pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_2.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -692,7 +691,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light/light_p
 art_images/Cree_LED_Image_2.jpg  used on input line 19.
 (pdftex.def)             Requested size: 129.00269pt x 129.02861pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_3.jpg, id=347, 75.28125pt x 75.28125pt>
+e_3.jpg, id=336, 75.28125pt x 75.28125pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_3.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -701,7 +700,7 @@ Package pdftex.def Info: ../detail-of-design/../detail-of-design//light/light_p
 art_images/Cree_LED_Image_3.jpg  used on input line 20.
 (pdftex.def)             Requested size: 129.00269pt x 129.02861pt.
 <../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_Imag
-e_4.jpg, id=348, 63.98906pt x 63.98906pt>
+e_4.jpg, id=337, 63.98906pt x 63.98906pt>
 File: ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED
 _Image_4.jpg Graphic file (type jpg)
 <use ../detail-of-design/../detail-of-design//light/light_part_images/Cree_LED_
@@ -717,7 +716,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 40--41
 
  []
 
-
+[6]
 Underfull \hbox (badness 10000) in paragraph at lines 42--43
 
  []
@@ -727,28 +726,23 @@ Underfull \hbox (badness 10000) in paragraph at lines 44--45
 
  []
 
-[8]
+[7 <../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED_
+Image_1.jpg> <../detail-of-design/../detail-of-design//light/light_part_images/
+Cree_LED_Image_2.jpg> <../detail-of-design/../detail-of-design//light/light_par
+t_images/Cree_LED_Image_3.jpg> <../detail-of-design/../detail-of-design//light/
+light_part_images/Cree_LED_Image_4.jpg>]
 Underfull \hbox (badness 10000) in paragraph at lines 51--52
 
  []
 
-[9 <../detail-of-design/../detail-of-design//light//light_part_images/Cree_LED_
-Image_1.jpg> <../detail-of-design/../detail-of-design//light/light_part_images/
-Cree_LED_Image_2.jpg> <../detail-of-design/../detail-of-design//light/light_par
-t_images/Cree_LED_Image_3.jpg> <../detail-of-design/../detail-of-design//light/
-light_part_images/Cree_LED_Image_4.jpg>])
-(../detail-of-design/../detail-of-design//motor/motordesign.tex
+) (../detail-of-design/../detail-of-design//motor/motordesign.tex [8]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 4
 5.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[10]
-<../detail-of-design/../detail-of-design//motor/motor3.jpeg, id=368, 722.7pt x 
+<../detail-of-design/../detail-of-design//motor/motor3.jpeg, id=360, 722.7pt x 
 722.7pt>
 File: ../detail-of-design/../detail-of-design//motor/motor3.jpeg Graphic file (
 type jpg)
@@ -756,8 +750,7 @@ type jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor3.
 jpeg  used on input line 66.
 (pdftex.def)             Requested size: 215.0023pt x 215.00316pt.
- [11 <../detail-of-design/../detail-of-design//motor/motor3.jpeg>]
-<../detail-of-design/../detail-of-design//motor/motor.jpeg, id=375, 501.875pt x
+<../detail-of-design/../detail-of-design//motor/motor.jpeg, id=361, 501.875pt x
  501.875pt>
 File: ../detail-of-design/../detail-of-design//motor/motor.jpeg Graphic file (t
 ype jpg)
@@ -765,7 +758,11 @@ ype jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor.j
 peg  used on input line 77.
 (pdftex.def)             Requested size: 215.0023pt x 215.0056pt.
-<../detail-of-design/../detail-of-design//motor/motor1.jpeg, id=376, 602.25pt x
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<../detail-of-design/../detail-of-design//motor/motor1.jpeg, id=362, 602.25pt x
  556.0775pt>
 File: ../detail-of-design/../detail-of-design//motor/motor1.jpeg Graphic file (
 type jpg)
@@ -773,64 +770,65 @@ type jpg)
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//motor/motor1.
 jpeg  used on input line 84.
 (pdftex.def)             Requested size: 215.0023pt x 198.51619pt.
-))
-(../technology/../technology/technology.tex [12 <../detail-of-design/../detail-
-of-design//motor/motor.jpeg>]) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex [13 <../detai
-l-of-design/../detail-of-design//motor/motor1.jpeg>]
-<../dfm-dfa/../dfm-dfa/assembly.PNG, id=391, 834.86906pt x 548.0475pt>
+)) (../technology/../technology/technology.tex
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 1.
+
+[9] [10 <../detail-of-design/../detail-of-design//motor/motor3.jpeg> <../detail
+-of-design/../detail-of-design//motor/motor.jpeg>] [11 <../detail-of-design/../
+detail-of-design//motor/motor1.jpeg>]) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex
+<../dfm-dfa/../dfm-dfa/assembly.PNG, id=380, 819.06pt x 517.935pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/assembly.PNG  used on input line
  39.
-(pdftex.def)             Requested size: 430.00462pt x 282.27689pt.
- [14 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
-<../dfm-dfa/../dfm-dfa/screw.PNG, id=398, 537.50812pt x 465.23813pt>
-File: ../dfm-dfa/../dfm-dfa/screw.PNG Graphic file (type png)
-<use ../dfm-dfa/../dfm-dfa/screw.PNG>
-Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/screw.PNG  used on input line 54
-.
-(pdftex.def)             Requested size: 430.00462pt x 372.191pt.
- [15 <../dfm-dfa/../dfm-dfa/screw.PNG>]
-<../dfm-dfa/../dfm-dfa/layout.PNG, id=405, 945.5325pt x 350.30875pt>
-File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
-<use ../dfm-dfa/../dfm-dfa/layout.PNG>
-Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 6
-5.
-(pdftex.def)             Requested size: 430.00462pt x 159.31589pt.
-<../dfm-dfa/../dfm-dfa/alignment.PNG, id=406, 477.28313pt x 327.47343pt>
+(pdftex.def)             Requested size: 430.00462pt x 271.91994pt.
+
+[12]
+<../dfm-dfa/../dfm-dfa/alignment.PNG, id=387, 752.8125pt x 525.46312pt>
 File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/alignment.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
-e 73.
-(pdftex.def)             Requested size: 430.00462pt x 295.03317pt.
- [16 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+e 48.
+(pdftex.def)             Requested size: 430.00462pt x 300.1505pt.
+ [13 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+<../dfm-dfa/../dfm-dfa/layout.PNG, id=394, 925.20656pt x 522.45187pt>
+File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
+<use ../dfm-dfa/../dfm-dfa/layout.PNG>
+Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 6
+2.
+(pdftex.def)             Requested size: 430.00462pt x 242.81802pt.
+ [14 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
 (../life-cycle-assessment/../life-cycle-assessment/life-cycle-assessment.tex
-[17 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
-(../evaluation/../evaluation/evaluation.tex) [18]
-<..//meeting-notes/0204meeting/mindmap.jpeg, id=424, 1376.0208pt x 1032.0156pt>
+[15 <../dfm-dfa/../dfm-dfa/layout.PNG>])
+(../evaluation/../evaluation/evaluation.tex) [16]
+(../personas/../personas/personas.tex [17
+
+])
+<..//meeting-notes/0204meeting/mindmap.jpeg, id=415, 1376.0208pt x 1032.0156pt>
 
 File: ..//meeting-notes/0204meeting/mindmap.jpeg Graphic file (type jpg)
 <use ..//meeting-notes/0204meeting/mindmap.jpeg>
 Package pdftex.def Info: ..//meeting-notes/0204meeting/mindmap.jpeg  used on in
-put line 170.
+put line 172.
 (pdftex.def)             Requested size: 430.00462pt x 322.50407pt.
-<..//mindmap/Mindmap1.png, id=425, 1515.6625pt x 2392.94pt>
+ [18]
+<..//mindmap/Mindmap1.png, id=421, 1515.6625pt x 2392.94pt>
 File: ..//mindmap/Mindmap1.png Graphic file (type png)
 <use ..//mindmap/Mindmap1.png>
-Package pdftex.def Info: ..//mindmap/Mindmap1.png  used on input line 176.
+Package pdftex.def Info: ..//mindmap/Mindmap1.png  used on input line 178.
 (pdftex.def)             Requested size: 344.005pt x 543.0985pt.
- [19
-
- <..//meeting-notes/0204meeting/mindmap.jpeg>]
+ [19 <..//meeting-notes/0204meeting/mindmap.jpeg>]
 Overfull \vbox (8.22197pt too high) has occurred while \output is active []
 
 
 [20 <..//mindmap/Mindmap1.png>]
 (../brainstorming/../brainstorming/Morphological_Chart.tex [21])
-<../gantt-chart/gantt-chart.png, id=445, 1673.25125pt x 915.42pt>
+<../gantt-chart/gantt-chart.png, id=441, 1673.25125pt x 915.42pt>
 File: ../gantt-chart/gantt-chart.png Graphic file (type png)
 <use ../gantt-chart/gantt-chart.png>
-Package pdftex.def Info: ../gantt-chart/gantt-chart.png  used on input line 189
+Package pdftex.def Info: ../gantt-chart/gantt-chart.png  used on input line 191
 .
 (pdftex.def)             Requested size: 322.50346pt x 176.4319pt.
  [22 <../gantt-chart/gantt-chart.png>] (../testing-plan/../testing-plan/test_pl
@@ -888,7 +886,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 15--16
 (../testing-plan/../test-results/../testing-plan/../test-results/sealant-test.t
 ex
 <../testing-plan/../test-results/../testing-plan/../test-results/sealant-test.P
-NG, id=466, 679.94025pt x 396.2805pt>
+NG, id=462, 679.94025pt x 396.2805pt>
 File: ../testing-plan/../test-results/../testing-plan/../test-results/sealant-t
 est.PNG Graphic file (type png)
 <use ../testing-plan/../test-results/../testing-plan/../test-results/sealant-te
@@ -899,7 +897,7 @@ t-results/sealant-test.PNG  used on input line 9.
  [26])
 (../testing-plan/../test-results/../testing-plan/../test-results/nut-test.tex
 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.PNG, 
-id=471, 550.4565pt x 280.04625pt>
+id=467, 550.4565pt x 280.04625pt>
 File: ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.
 PNG Graphic file (type png)
 <use ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
@@ -910,18 +908,18 @@ t-results/nut-test.PNG  used on input line 13.
 
 [27 <../testing-plan/../test-results/../testing-plan/../test-results/sealant-te
 st.PNG>])) (../review/../review/reflection.tex
-Underfull \hbox (badness 10000) in paragraph at lines 2--3
+Underfull \hbox (badness 10000) in paragraph at lines 3--4
 
  []
 
 [28 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
 NG>])
-Overfull \hbox (14.89998pt too wide) in paragraph at lines 15--204
+Overfull \hbox (14.89998pt too wide) in paragraph at lines 18--206
 \OT1/ptm/m/n/10 Our team was great with com-mu-ni-ca-tion, both when it came to
  schedul-ing meet-ings and shar-ing thoughts/ideas.
  []
 
-[29] (./design_doc.aux)
+[29] [30] (./design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -931,16 +929,16 @@ L3 programming layer <2024-02-20>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 9976967F2D879374515226436DB1BE87;9029.
+(rerunfilecheck)             Checksum: 6DD2712BCDADAF6B34324B21D7F2FB04;9103.
  ) 
 Here is how much of TeX's memory you used:
- 13406 strings out of 474116
- 230101 string characters out of 5743682
+ 13395 strings out of 474116
+ 229853 string characters out of 5743682
  2006187 words of memory out of 5000000
- 35362 multiletter control sequences out of 15000+600000
+ 35353 multiletter control sequences out of 15000+600000
  590639 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1929b,675s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1933b,675s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><
 /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></u
@@ -950,10 +948,10 @@ cal/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/loc
 al/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local
 /texlive/2024/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2
 024/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on design_doc.pdf (30 pages, 6297908 bytes).
+Output written on design_doc.pdf (31 pages, 7696237 bytes).
 PDF statistics:
- 554 PDF objects out of 1000 (max. 8388607)
- 471 compressed objects within 5 object streams
- 114 named destinations out of 1000 (max. 500000)
- 555 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 555 PDF objects out of 1000 (max. 8388607)
+ 473 compressed objects within 5 object streams
+ 113 named destinations out of 1000 (max. 500000)
+ 550 words of extra memory for PDF output out of 10000 (max. 10000000)
 
