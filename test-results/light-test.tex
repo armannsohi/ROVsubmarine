@@ -1,30 +1,18 @@
-\documentclass{article} 
+\subsubsection{Lighting System Test}
 
-% Useful packages 
-\usepackage{setspace}
-\usepackage{changepage,threeparttable} 
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{geometry}
-\usepackage{breakurl}
-\usepackage{booktabs, multirow}
-\usepackage{array}
-\usepackage{colortbl, xcolor}
-\usepackage{caption}
-\usepackage{soul}
+\paragraph*{Test justification}
+To verify the brightness, power consumption, and underwater visibility of the XHP-35 Cree XLamp LED lighting system in both dry and submerged conditions.
 
-\hypersetup{
-colorlinks=true,
-urlcolor=teal
-}
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Power the LED using a DC power supply set to 11.3V at 350mA in a lit room.
+	\item Compare brightness visually to modern smartphone flashlights.
+	\item Gradually reduce power input to identify a balance between brightness and efficiency.
+	\item Conduct underwater testing during daytime to assess performance with the ROV camera stream.
+\end{itemize}
 
-\begin{document}
+\paragraph*{Test results}
+The LED was extremely bright in both lit and dark rooms, comparable or superior to iPhone flashlights. At reduced settings (10V, 300mA), brightness remained visually similar with lower power usage. In pool tests, the light did not overexpose or interfere with the camera stream, both underwater and out of water.
 
-\subsubsection{Lighting System Test Results}
-Initial light testing began with the use of directly powering the XHP-35 Cree XLamp LED Star using a DC power supply set to its typical forwarding voltage of 11.3V at 350mA. In a fully lit room, the observed brightness of the light was comparable to that of modern iPhone flashlights on a maximum setting if not brighter. This brightness was even more strongly exaggerated when the room lights were turned off.
-
-To keep a similar brightness, but consume less power, lower settings were applied to the power supply such that a visually similar brightness still occured at 10V at 300mA. 
-
-When the fully assembled ROV was tested in a swimming pool, the camera stream was not impeded by the brightness of the light both out of water and underwater during the daytime. 
-
-\end{document}
+\paragraph*{Test insights}
+The lighting system performs well under a range of conditions. The ability to reduce power without sacrificing brightness is advantageous for energy management. No major changes are needed for the lighting system moving forward.

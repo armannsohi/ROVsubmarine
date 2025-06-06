@@ -1,8 +1,18 @@
-\subsubsection{BNO055 Test Results}
-The BNO-055's magnetometer is very accurate for our purpose. This test used an IPhone's compass feature as the control. From here, the BNO-055's heading function was used. There was some errors in the bit shifting as we were getting some erraneous values when nearing 360 degrees. Around this value we were getting values around 2400. \\
+\subsubsection{BNO055 Test}
 
-The BNO-055 provided important attitude data. The pitch readings had a similar problem to the heading readings. The positive direction provided accurate readings when tilting the sensor upward, but were giving us readings around -2400 in the down direction. The roll data was on point and was giving accurate readings. \\
+\paragraph*{Test justification}
+To verify the accuracy and behavior of the BNO-055 sensor’s heading, pitch, and roll outputs under typical ROV orientation conditions.
 
-The readings from the offset sensors were only distorted linearly. The when pitching downward, the sensor data seemed to just have 2400 added to it.
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Use an iPhone’s compass feature as a control reference for heading accuracy.
+	\item Record heading readings from the BNO-055 and compare them to the iPhone’s.
+	\item Tilt the sensor to assess pitch and roll readings.
+	\item Observe and note any anomalies or offsets in the output values, especially near 360°.
+\end{itemize}
+
+\paragraph*{Test results}
+The BNO-055’s heading output was generally accurate but showed erratic values near 360°, including a spike around 2400. Pitch readings had a similar issue, with correct values in the upward direction but offset values (~–2400) when pitching downward. Roll readings were consistent and accurate throughout. Distortions appeared to be linear, with offsets (approximately +2400) when pitching down.
+
 \paragraph*{Test insights}
- These tests provided insight into our sensor systems that gave us scenarios into future issues that could arise with our sensor subsystems. 
+These tests revealed that while the BNO-055 is reliable for roll data, its heading and pitch outputs are prone to error near critical transitions (e.g., 360°). This insight will guide us in implementing software corrections.
