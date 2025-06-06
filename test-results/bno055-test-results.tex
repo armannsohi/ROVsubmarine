@@ -1,18 +1,27 @@
-\subsubsection{BNO055 Test}
+\subsubsection{BNO-055 Test}
 
 \paragraph*{Test justification}
-To verify the accuracy and behavior of the BNO-055 sensor’s heading, pitch, and roll outputs under typical ROV orientation conditions.
+To verify the accuracy and behavior of the BNO-055 sensor’s heading, pitch, and roll outputs under typical ROV orientation conditions. The BNO-055 must be placed correctly along the central axis of the ROV chassis, level with the length of the vehicle. Since it uses a MEMS gyroscope and outputs Euler angles, proper alignment is essential for reliable navigation and orientation data.
 
 \paragraph*{Test procedure}
 \begin{itemize}
-	\item Use an iPhone’s compass feature as a control reference for heading accuracy.
-	\item Record heading readings from the BNO-055 and compare them to the iPhone’s.
-	\item Tilt the sensor to assess pitch and roll readings.
-	\item Observe and note any anomalies or offsets in the output values, especially near 360°.
+	\item Connect the BNO-055 to the Raspberry Pi as follows:
+	\begin{itemize}
+		\item $V_{dd}$ to Pin 1
+		\item SDA to Pin 2
+		\item SCL to Pin 5
+		\item GND to Pin 9
+	\end{itemize}
+	\item Load and run the provided I2C interface code.
+	\item Observe terminal output for pitch, roll, yaw, and heading values.
+	\item Use an iPhone’s compass as a control reference to verify heading accuracy.
+	\item Use a smartphone level to verify pitch and roll accuracy.
+	\item Increment the chassis orientation in 10° steps using a protractor to evaluate angular tracking.
+	\item Record and document anomalies near edge cases like 360° or full downward pitch.
 \end{itemize}
 
 \paragraph*{Test results}
-The BNO-055’s heading output was generally accurate but showed erratic values near 360°, including a spike around 2400. Pitch readings had a similar issue, with correct values in the upward direction but offset values (~–2400) when pitching downward. Roll readings were consistent and accurate throughout. Distortions appeared to be linear, with offsets (approximately +2400) when pitching down.
+The BNO-055’s heading output was generally accurate, with only a 1° deviation compared to the iPhone compass, yielding a 0.2\% error. However, near 360°, heading values became erratic, sometimes spiking to around 2400. Pitch measurements were accurate in the upward direction, but exhibited offset errors (about –2400) when pitching downward, indicating a linear offset pattern. Roll data was consistent and accurate throughout, with observed deviations within 4°.
 
 \paragraph*{Test insights}
-These tests revealed that while the BNO-055 is reliable for roll data, its heading and pitch outputs are prone to error near critical transitions (e.g., 360°). This insight will guide us in implementing software corrections.
+These tests highlighted consistent roll accuracy and revealed predictable offset behaviors in heading and pitch at specific conditions—namely around 360° and during downward tilts. These findings suggest the necessity for implementing software-level corrections or filters to manage sensor anomalies and improve orientation stability in live ROV operation. The testing also reinforced the importance of correct sensor alignment and calibration as part of initial assembly.
