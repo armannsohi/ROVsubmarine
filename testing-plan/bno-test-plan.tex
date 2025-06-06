@@ -1,22 +1,37 @@
-\subsubsection{BNO-055 Test Plan}
+\subsubsection{BNO-055 Tests}
 
-\paragraph*{Pitch, roll, and yaw test}
+\paragraph*{BNO-055 Sensor Orientation and Accuracy Test}
+
 \paragraph*{Test justification}
-The BOSCH BNO-055 must be placed inside the submarine in the correct spot. The board must level with the length of central axis submarine. Since the BNO-055 uses a MEMs gyroscope and produces the Euler Angles for us, setting it up with the axis is needed for navigation and orientation positions. 
+To verify the accuracy and behavior of the BNO-055 sensor’s heading, pitch, and roll outputs under typical ROV orientation conditions. The BNO-055 must be placed correctly along the central axis of the ROV chassis, level with the length of the vehicle. Since it uses a MEMS gyroscope and outputs Euler angles, proper alignment is essential for reliable navigation and orientation data.
 
-\paragraph*{Attitude Test Procedure}
-In order to test this subsystem, the user will load the BNO-055 I2C code provided in the kit. The Engineer will plug the BNO-055 $V_{dd}$ pin into pin 1 on the submarine's raspberry pi, the SDA pin of the BNO-055 will be plugged into Pin 2, the SCL pin will be plugged into pin 5, and lastly the GND pin will be plugged into Pin 9. \\
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the BNO-055 to the Raspberry Pi as follows:
+	\begin{itemize}
+		\item $V_{dd}$ to Pin 1
+		\item SDA to Pin 2
+		\item SCL to Pin 5
+		\item GND to Pin 9
+	\end{itemize}
+	\item Load and run the provided I2C interface code.
+	\item Observe terminal output for pitch, roll, yaw, and heading values.
+	\item Use an iPhone’s compass as a control reference to verify heading accuracy.
+	\item Use a smartphone level to verify pitch and roll accuracy.
+	\item Increment the chassis orientation in 10° steps using a protractor to evaluate angular tracking.
+	\item Record and document anomalies near edge cases like 360° or full downward pitch.
+\end{itemize}
 
-Once this is done, run the code and observe the terminal. The terminal will be displaying the pitch, roll, yaw, and heading.  In order to test the accuracy of the BNO-055, the engineer can pull up their phone. Once on their phone, the engineer can use their phone's builtin compass to make sure the heading information is correct. If the data is not correct, the engineer can edit the BNO-055 and adjust the heading to true north. Using a phone's level, the engineer can make sure that the pitch and roll is correct. Incrementing the submarine chassis bu 10 degree increments using a protractor level with the ground will show the accuracy of the BNO-055.
+\paragraph*{Test success}
+The heading should deviate no more than 2° from the iPhone compass. Pitch and roll values should remain consistent and accurate within ±4°. No extreme value spikes (e.g., values >1000) should occur under normal orientation ranges.
 
-\subsubsection{BNO055 Test Results}
-The BNO-055's magnetometer is very accurate for our purpose. This test used an IPhone's compass feature as the control. From here, the BNO-055's heading function was used. There was some errors in the bit shifting as we were getting some erroneous values when nearing 360 degrees. Around this value we were getting values around 2400. \\
+\paragraph*{Test failure}
+If the heading becomes erratic or spikes near 360°, or pitch outputs extreme negative values when tilting downward, the test is considered failed. Additionally, inconsistent roll values or major misalignment compared to reference devices will constitute failure.
 
-The BNO-055 provided important attitude data. The pitch readings had a similar problem to the heading readings. The positive direction provided accurate readings when tilting the sensor upward, but were giving us readings around -2400 in the down direction. The roll data was on point and was giving accurate readings. \\
-
-The readings from the offset sensors were only distorted linearly. The when pitching downward, the sensor data seemed to just have 2400 added to it.\\ 
-
-The readings from the roll calculations were 4\textdegree
-Since the heading was only 1 degree off it had a .2$\%$ error. The pitch had a slightly worse error rate, but only 1.1$\%$ .
 \paragraph*{Test insights}
- These tests provided insight into our sensor systems that gave us scenarios into future issues that could arise with our sensor subsystems.
+If the test passes, proceed with integration of the sensor in the final chassis using the same alignment and calibration procedure. If the test fails:
+\begin{itemize}
+	\item Check sensor alignment and re-mount if necessary.
+	\item Apply software filtering or axis remapping to compensate for predictable anomalies.
+	\item Consider recalibrating the sensor and rechecking the I2C connection for noise or instability.
+\end{itemize}
