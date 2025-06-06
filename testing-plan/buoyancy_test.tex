@@ -1,15 +1,24 @@
-\subsubsection{Buoyancy Test}
-\paragraph*{Test Justification}
-This test is used determine the weight needed out ballasts to be in order for the ROV to be neutrally buoyant. This will allow the ROV to maintain stability underwater without the need of exerting any additional force.
+\subsubsection{Buoyancy Control Subsystem}
 
-\paragraph*{Test Procedure}
-The needed weight of the ballest can be identified by simply fine tuning. Place the ROV into a large tub of water or whatever sufrace of water you plan on exploring. Continously add or remove weight from the ballast until the ROV neither floats or sinks. 
+\paragraph*{Fresh Water Buoyancy Test}
+\paragraph*{Test justification}
+This test determines whether the current manually adjustable ballast system—based on adding or removing weights—has enough capacity and fine control to achieve neutral buoyancy. A properly designed system should allow the user to balance the ROV without difficulty or excessive trial and error.
 
-Furthermore, we can identitfy the needed weight of the ROV by calculating buoyant force of the ROV which is denoted by Archimedes' principle:
-\begin{math}
-	Buoyant Force = Displaced Water Volume * Water Density * Gravitational Acceleration
-\end{math} 
-To achieve neutral buoyancy, the ROV's total weight should equal the buoyant force. If the ROV is too light, it will float, if too heavy it will sink.
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Place the fully assembled ROV in a large tub or test tank filled with water.
+	\item Begin with the default ballast configuration.
+	\item Observe whether the ROV floats, sinks, or hovers in place.
+	\item Manually add or remove small increments of ballast weight.
+	\item After each adjustment, allow the ROV to settle and assess its buoyancy.
+	\item Continue this process until the ROV neither rises nor sinks significantly.
+\end{itemize}
 
-\paragraph*{Results}
-The total weight of the ballast system is 20kilograms. 
+\paragraph*{Test success}
+The ROV can achieve and maintain neutral buoyancy through manual ballast adjustments using the current size and configuration of ballast mounts.
+
+\paragraph*{Test failure}
+The ROV remains too positively or negatively buoyant, or neutral buoyancy cannot be reliably achieved without using impractically small or large ballast increments.
+
+\paragraph*{Test insights}
+If the test is successful, the manual ballast system provides sufficient adjustability and no change is needed. If the test fails, consider increasing ballast capacity or redesigning the mounts to support finer weight adjustments (e.g., smaller incremental weight sizes or adjustable mounting positions).

@@ -1,32 +1,70 @@
-\documentclass[../submission-3.tex]{subfile} 
+\subsubsection{Communication Subsystem}
 
-% Useful packages 
-\usepackage{setspace}
-\usepackage{changepage,threeparttable} 
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{geometry}
-\usepackage{breakurl}
-\usepackage{booktabs, multirow}
-\usepackage{array}
-\usepackage{colortbl, xcolor}
-\usepackage{caption}
-\usepackage{soul}
-\usepackage{gensymb}
+\paragraph*{Cable Corrosion Resistance Test}
+\paragraph*{Test justification}
+To verify that the CAT5 tether cable can withstand prolonged exposure to saltwater without corroding or degrading, ensuring long-term durability and safe operation in marine environments.
 
-\hypersetup{
-colorlinks=true,
-urlcolor=teal
-}
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Submerge a segment of the CAT5 cable (representative of the tether) in a tub filled with saltwater.
+	\item Leave the cable submerged continuously for 24 hours.
+	\item After the 24-hour period, remove the cable and inspect the insulation and conductors for signs of corrosion, cracking, or discoloration.
+\end{itemize}
 
-\begin{document}
+\paragraph*{Test success}
+No visible corrosion, discoloration, or physical degradation is observed on the cable after the 24-hour exposure.
 
-\subsubsection{Communication System Testing}
+\paragraph*{Test failure}
+Cable insulation appears damaged, or conductors show signs of corrosion or weakening.
 
-The nominal prototype communication system will be done over a wired ethernet connection directly from the ROV in the water to the surface controller. The primary focus for the communication system is the quality of the image stream received by the controller over the tether along with verifying that the cat5 cable is not corroded by salt water over a prolonged time frame. \\
+\paragraph*{Test insights}
+If successful, the current CAT5 tether is acceptable for use. If failed, a corrosion-resistant alternative should be selected.
 
 
-To test the resolution of the stream, a sample(s) of frames from the image stream will be counted programmatically. The pixel count across the length and width of the frame can be referenced with the image sensor datasheet's resolution configurations. If the pixel counts differ, then there is an issue with the camera. \\
 
-To test the integrity of the cat5 cable, the covered part of the cable will be submerged in a tub of salt water. From there, the cable will be left inside the tub on a scale of hours. If the cable is corroded or damaged, then a non-corrosive solution is needed because it is expected that the cat5 cable will not break over a long time(\textgreater= ~1yr). 
-\end{document}
+\paragraph*{Signal Integrity Test}
+\paragraph*{Test justification}
+To ensure the video signal transmitted over the wired CAT5 tether remains clear and intact during operation, validating that the communication system meets performance expectations.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Run the ROV system and begin video transmission from known ground truth video (not camera stream).
+	\item Capture sample frames from the video stream programmatically at regular intervals.
+	\item Compare these frames to a known ground truth video.
+	\item Monitor for distortion, frame loss, noise artifacts, or resolution mismatches.
+\end{itemize}
+
+\paragraph*{Test success}
+Captured frames match the ground truth with no visual distortion, and resolution is consistent with the camera’s specification.
+
+\paragraph*{Test failure}
+Frames are distorted, corrupted, incomplete, or the resolution is lower than expected.
+
+\paragraph*{Test insights}
+If the test is successful, continue using current communication setup. If not, investigate issues with transmission schema, tether cable, or electrical interference; consider shielding and/or software changes.
+
+
+
+\paragraph*{Communication Range Test}
+\paragraph*{Test justification}
+This test determines the maximum operational distance between the buoy and the control laptop while maintaining a reliable video and control connection.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Go to a large, open outdoor area.
+	\item Set up the connection between buoy and control laptop.
+	\item Confirm video stream and control responsiveness.
+	\item Walk slowly away from the buoy with the laptop.
+	\item Monitor video feed for degradation or disconnection.
+	\item Record the distance where connection is lost.
+	\item Move closer to identify the last strong connection point.
+\end{itemize}
+
+\paragraph*{Test success}
+Clear, continuous video and control response at distances suitable for the intended application.
+
+\paragraph*{Test failure}
+Video feed cuts out or degrades significantly at too short a range (e.g., under 200 meters).
+
+\paragraph*{Test insights}
+If test passes, proceed with current hardware. If not, investigate antenna placement, signal boosting, or protocol changes.

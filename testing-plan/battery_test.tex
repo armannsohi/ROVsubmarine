@@ -1,12 +1,29 @@
-\subsubsection{Battery Life Test}
+\subsubsection{Battery Subsystem}
 
-\paragraph*{Test Justification} 
-This test is conducted to measure how long the ROV can operate under typical conditions before the battery is depleted. This will allow us to identify the operational time limit and inform users of how long the ROV can be reliably used during a single session.
+\paragraph*{Battery Life Test}
+\paragraph*{Test justification}
+This test is conducted to measure how long the ROV can operate under typical conditions before the battery is depleted. This determines the operational time limit and informs users of realistic session durations.
 
-\paragraph*{Test Procedure}
-To efficiently run this test, a script can be written and executed to automatically turn on the motors and move the fins in increments. This can simulate the amount of movement during a typical session. The script will run the motor for 15 seconds, stop for 5 seconds, and then repeat. It will also move the fins every 15 seconds. These increments can be adjusted to test different levels of battery usage. Once the script starts, it will set a timer and continuously check if video stream packets are being sent to the user's computer. When packets are no longer being sent, the timer will stop. This will provide the measured battery life of the ROV.
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Fully charge the ROV battery.
+	\item Place the ROV in a controlled water environment (e.g., small tub).
+	\item Connect the ROV and verify the video stream is active.
+	\item Run a custom script that:
+	\begin{itemize}
+		\item Runs motors for 15 seconds, rests for 5 seconds, and repeats.
+		\item Moves fins every 15 seconds to simulate typical motion.
+		\item Monitors for active video stream packets.
+	\end{itemize}
+	\item Stop the timer when video packets cease transmission.
+	\item Record the total runtime.
+\end{itemize}
 
-Before running the script, ensure that the ROV battery is fully charged. Then, set up the connection and place the ROV in a controlled water environment (a small tub of water is ideal). Next, run the script and record the findings.
+\paragraph*{Test success}
+Battery lasts longer than 2 hours under this simulated load.
 
-\paragraph*{Test Results} 
-Not yet tested.
+\paragraph*{Test failure}
+Battery depletes in under 2 hours, indicating inadequate capacity.
+
+\paragraph*{Test insights}
+If successful, no change is needed. If failed, consider adding a larger battery or using more efficient components.
