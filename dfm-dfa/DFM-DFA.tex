@@ -23,7 +23,7 @@ urlcolor=teal
 
 
 \subsection{Design for Manufacture}
-For our ROV, the intention is that the consumer can manufacture and assemble it entirely themselves by following our instruction manual. To meet this goal, the ROV must be:
+For the ROV, the intention is that the consumer can manufacture and assemble it entirely themselves by following the instruction manual. To meet this goal, the ROV is:
 
 \subsubsection{Easily printable}
 The ROV body and fins are 3D printable. This means that all of the custom body and control surfaces do not need special machines to be created apart from a 3D printer. If something breaks, it is easily repairable due to the ability to be printed at home by the consumer. Said ROV body is printed in multiple smaller sections as to be within the size constraints of most consumer level printers. Since the body is sealed after printing, the consumer can use any kind of plastic filament, making it more accessible, and cheaper. The kit also comes with pre-sliced models for the most common consumer printers, allowing for minimal work on the users side.
@@ -39,15 +39,20 @@ Using low cost components allows the customers to be able to replace and source 
 	\includegraphics[width=1\linewidth]{assembly.PNG}
 \end{figure}
 
-\subsection{Design for Assembly}
-\subsubsection{Low diversity in screws and nuts}
-For our design, we want to avoid a large number of different screws. To this end we are planning on having one type of screw used for the external assembly of the body and one type to fasten parts internally so only two screws types total. The number of types of nuts is also similar in that all of the external screws use one nut type and all internal screws use another nut type.
+\subsection{Design for Assembly and Disassembly}
+\subsubsection{Self aligning parts and asymmetrical designs}
+For the design, the different parts of the ROV are self aligning during assembly as to avoid a misaligned installation. To this end, the parts of the ROV are also asymmetrical as to have only one way they come together easily so the user knows that the parts in the correct orientation relative to each other. This avoids the consumer having to reassembled the ROV multiple times which would lead to confusion and frustration.
 
-\subsubsection{Beginner level soldering:}
-We want the solder work required to assemble the ROV to be accessible to the average electronics hobbyist. To this end we plan on having no fine solder work required for the electronics. All the solder that should be required by our design is between wires or to large pads on boards. Most people will not need a microscope or other visual enhancements to complete the soldering.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{alignment.PNG}
+\end{figure}
 
-\subsubsection{Easily accessible screw heads:}
-The ROV will also be designed with a normal sized screwdriver in mind. This means that screw heads will not have anything blocking direct access to them and will not be angled in such a way as to be hard to reach. Also, both types of screws will have the same type of head as to require only one type of screwdriver.
+\subsubsection{Non-permanent sealing system}
+The ROV has been designed to have O-rings between each of the body pieces as to make the ROV easily disassemblable without ruining the waterproofness of the ROV when reassembled. Said system also has captive O-rings as to hold in the O-rings so the design is also easier to assemble as one person. 
+
+\subsubsection{Eternal clamping latches}
+The outside of the ROV, between the three different parts, there are over center latches that allow for assembly and sealing within a couple of seconds instead of using screws which take multiple minutes to tighten down. Said latches also allow almost immediate access to the internals of the ROV at any given time.
 
 \begin{figure}[H]
 	\centering
@@ -65,13 +70,7 @@ For our design, we will have all boards and hardware already laid out and taken 
 	\includegraphics[width=1\linewidth]{layout.PNG}
 \end{figure}
 
-\subsubsection{Self aligning parts}
-To make assembly even easier, each body component will have features that fit with features on the other parts to ensure correct alignment. This also will ensure that each component is correctly assembled and can help avoid assembly mistakes on the part of the consumer.
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=1\linewidth]{alignment.PNG}
-\end{figure}
 
 \subsubsection{Safety Conscious}
 Our design will be made for the safety of the user and their family. The design is meant to not have sharp components and will not have the electronics accessible. The propeller is going to be dull, so if children get a hold of it, they will not be able to harm themselves on sharp objects. The design is made so the builder can put the screws on easily so that children will not be able to touch the electronics when unattended. We are going to use a low voltage to lower the risk of harm as well. 
