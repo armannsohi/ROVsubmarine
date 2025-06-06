@@ -1,7 +1,7 @@
 \subsubsection{Technology}
 
 \paragraph*{ Body Design}
-For maximum accessibility for our customers, the design is calling for a 3-d printable chassis for the submarine. This design calls for a precise 3-d printer that can provide enough precision to allow for a 20 meter dive. 
+For maximum accessibility for our customers, the design is calling for a 3D printable chassis for the submarine. This design calls for a precise 3-d printer that can provide enough precision to allow for a 20 meter dive. 
 
 \paragraph*{Sensors}
 For telemetry, the design calls for a plethora of sensors in order to get the information needed to navigate the underwater world. Using a accelerator, magnetometer, and gyroscope sensor, the submarine is able to get all the information needed for pitch, roll, yaw, and heading. This is crucial for safe operation of the submarine. Using a barometer, the submarine is able to calculate the depth of the using a flexible membrane with a compressible gas inside. Using multiple ultrasonic distance sensors, the submarine will be able to get information about its proximity to other objects. Sound travels more easily in water, so it will be easy to calibrate this sensor to the underwater environment. Using a salinity gauge the submarine will be able adjust the ballast as necessary to compensate for changes in water density. 
@@ -16,8 +16,8 @@ Using a small Raspberry Pi is optimal for this design. Since Raspberry Pis are s
 The operation code for this project was made using C and C++ for the submarine, buoy, and computer code. 
 
 \paragraph*{Code Libraries}
-In order to use the Raspberry Pi 4's pins, we need to use specific libraries. For our I2C libraries, we used the Wiring Pi library is a fast GPIO library. 
-% wiringPi - i2c , pigpio - servos and motor, opencv camera, sdl3 - controller mapping and connnecting reading, qt6 - ide and user application < - uses  sdl3 opencv and other libraries, (
+In order to use the Raspberry Pi 4's pins, we need to use specific libraries. For our I2C libraries, we used the Wiring Pi library is a fast GPIO library. This library allows the user to select which pins to use as the SDA and SCL to any pins. The pigpio allows the library user to use Pulse Width Modulation (PWM). The PWM produces a square wave that we can change the time the signal is high, and the frequency of the signal. The SDL3 allows us to interface with the game controller and keyboards. This allowed us to use an XBox controller as the sub X, Y, Z, and light control. The QT6 library utilizes other libraries to create a graphical user interface (GUI). This library allows the user to create 3D and 2D user interfaces. 
+ % wiringPi - i2c , pigpio - servos and motor, opencv camera, sdl3 - controller mapping and connnecting reading, qt6 - ide and user application < - uses  sdl3 opencv and other libraries, (
 
 \paragraph*{Control Surfaces}
 For our motor the design requires a waterproof brush-less motor. This motor needs to be able to run at 12 to 24 Volts of power while being somewhat power efficient for power longevity. For the fin controls, the design needs a waterproof, 180 degree, and pulse width modulated servo for controlability from the main submarine computer. 
