@@ -35,18 +35,19 @@
 \contentsline {subsection}{\numberline {A}Problem Formulation}{19}{subsection.Appendix.A.1}%
 \contentsline {subsubsection}{\numberline {A1}Concepts Considered}{19}{subsubsection.Appendix.A.1.1}%
 \contentsline {subsubsection}{\numberline {A2}Concept Selection}{21}{subsubsection.Appendix.A.1.2}%
-\contentsline {subsection}{\numberline {B}Gantt Chart}{22}{subsection.Appendix.A.2}%
-\contentsline {subsection}{\numberline {C}Prototype Work}{22}{subsection.Appendix.A.3}%
-\contentsline {subsection}{\numberline {D}Collaboration}{23}{subsection.Appendix.A.4}%
-\contentsline {subsection}{\numberline {E}Test Plan \& Results}{23}{subsection.Appendix.A.5}%
-\contentsline {subsubsection}{\numberline {E1}Salinity Testing}{23}{subsubsection.Appendix.A.5.1}%
-\contentsline {subsubsection}{\numberline {E2}Ultrasonic Sensor Testing}{23}{subsubsection.Appendix.A.5.2}%
-\contentsline {subsubsection}{\numberline {E3}Servos Water Proofing Test Plan}{23}{subsubsection.Appendix.A.5.3}%
-\contentsline {subsubsection}{\numberline {E4}Lighting System Testing}{24}{subsubsection.Appendix.A.5.4}%
-\contentsline {subsubsection}{\numberline {E5}Camera Testing}{24}{subsubsection.Appendix.A.5.5}%
-\contentsline {subsubsection}{\numberline {E6}Communication System Testing}{25}{subsubsection.Appendix.A.5.6}%
-\contentsline {subsubsection}{\numberline {E7}BNO-055 Test Plan}{25}{subsubsection.Appendix.A.5.7}%
-\contentsline {subsubsection}{\numberline {E8}BNO055 Test Results}{26}{subsubsection.Appendix.A.5.8}%
-\contentsline {subsubsection}{\numberline {E9}Sealant test}{26}{subsubsection.Appendix.A.5.9}%
-\contentsline {subsubsection}{\numberline {E10}Screw and captive nut test}{27}{subsubsection.Appendix.A.5.10}%
-\contentsline {subsubsection}{\numberline {E11}Review}{28}{subsubsection.Appendix.A.5.11}%
+\contentsline {subsection}{\numberline {B}Planning}{22}{subsection.Appendix.A.2}%
+\contentsline {subsubsection}{\numberline {B1}Gantt Chart}{22}{subsubsection.Appendix.A.2.1}%
+\contentsline {subsubsection}{\numberline {B2}Division of Labor}{22}{subsubsection.Appendix.A.2.2}%
+\contentsline {subsubsection}{\numberline {B3}Collaboration}{23}{subsubsection.Appendix.A.2.3}%
+\contentsline {subsection}{\numberline {C}Test Plan \& Results}{23}{subsection.Appendix.A.3}%
+\contentsline {subsubsection}{\numberline {C1}Salinity Testing}{23}{subsubsection.Appendix.A.3.1}%
+\contentsline {subsubsection}{\numberline {C2}Ultrasonic Sensor Testing}{23}{subsubsection.Appendix.A.3.2}%
+\contentsline {subsubsection}{\numberline {C3}Servos Water Proofing Test Plan}{23}{subsubsection.Appendix.A.3.3}%
+\contentsline {subsubsection}{\numberline {C4}Lighting System Testing}{24}{subsubsection.Appendix.A.3.4}%
+\contentsline {subsubsection}{\numberline {C5}Camera Testing}{24}{subsubsection.Appendix.A.3.5}%
+\contentsline {subsubsection}{\numberline {C6}Communication System Testing}{25}{subsubsection.Appendix.A.3.6}%
+\contentsline {subsubsection}{\numberline {C7}BNO-055 Test Plan}{25}{subsubsection.Appendix.A.3.7}%
+\contentsline {subsubsection}{\numberline {C8}BNO055 Test Results}{26}{subsubsection.Appendix.A.3.8}%
+\contentsline {subsubsection}{\numberline {C9}Sealant test}{26}{subsubsection.Appendix.A.3.9}%
+\contentsline {subsubsection}{\numberline {C10}Screw and captive nut test}{27}{subsubsection.Appendix.A.3.10}%
+\contentsline {subsection}{\numberline {D}Review}{28}{subsection.Appendix.A.4}%
