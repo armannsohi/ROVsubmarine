@@ -17,3 +17,24 @@ The LED was extremely bright in both lit and dark rooms, comparable or superior 
 
 \paragraph*{Test insights}
 The lighting system performs well under a range of conditions. The ability to reduce power without sacrificing brightness is advantageous for energy management. No major changes are needed for the lighting system moving forward.
+\\
+
+\paragraph*{Lighting and Camera Compatibility Test}
+\paragraph*{Test justification}
+The Cree XLamp XHP35 LED is mounted near the camera. Its brightness must not obscure the camera feed. Additionally, PWM flicker must be avoided within the visible frame to ensure a stable image.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the camera via CSI port and observe video using `libcamera`.
+	\item Power the LED via a breadboard at 11–12V.
+	\item Use a signal generator to apply a PWM square wave starting at 3kHz.
+	\item Observe for flickering; increase frequency in 500Hz increments if flickering persists.
+	\item Compare results in both lit and dark environments, above water and in a pool.
+\end{itemize}
+
+\paragraph*{Test results}
+The LED output at 11.3V/350mA and 12V/500mA exceeded modern phone flashlight brightness. No visible glare or flicker was observed in the camera stream at 3kHz PWM. The camera could view the entire room in a dark environment.
+
+\paragraph*{Test insights}
+The LED can operate alongside the camera without affecting video quality. The PWM frequency is sufficient to eliminate flicker. The camera's night vision capabilities are enhanced by the LED, especially with blue light underwater.
+\\

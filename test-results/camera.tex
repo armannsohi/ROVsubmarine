@@ -1,0 +1,21 @@
+
+\subsubsection{Camera tests}
+
+\paragraph*{Camera Communication Quality Test}
+\paragraph*{Test justification}
+The connection between the camera's video stream from the ROV to the buoy should be reliable—without missing frames, minimal delay, or out-of-order delivery. The ROV sends video via TCP over Ethernet, but the buoy-to-controller link uses UDP wirelessly, introducing potential for frame loss or jitter. This test ensures the resulting stream is tolerable for real-time user control.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Set camera to VGA resolution at 90 fps on the ROV Raspberry Pi.
+	\item Use a C++ program on the controller side to count and reset received frames per second.
+	\item Observe the received frame rate and video smoothness.
+	\item Note any glitching or frame anomalies, especially when manipulating the Ethernet connection.
+\end{itemize}
+
+\paragraph*{Test results}
+The video stream was very smooth at VGA 90 fps, with occasional screen glitches lasting a few seconds. Glitching was associated with movement of a damaged Ethernet port on the ROV’s Raspberry Pi. Real-time video control was confirmed to be functional.
+
+\paragraph*{Test insights}
+The video feed is generally reliable at lower resolutions like VGA. The Ethernet port's mechanical connection must be reinforced on both the ROV and the buoy to prevent future interruptions.
+\\

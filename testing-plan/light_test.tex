@@ -1,35 +1,21 @@
-\documentclass[../submission-3.tex]{subfile} 
-
-% Useful packages 
-\usepackage{setspace}
-\usepackage{changepage,threeparttable} 
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{geometry}
-\usepackage{breakurl}
-\usepackage{booktabs, multirow}
-\usepackage{array}
-\usepackage{colortbl, xcolor}
-\usepackage{caption}
-\usepackage{soul}
-\usepackage{gensymb}
-
-\hypersetup{
-colorlinks=true,
-urlcolor=teal
-}
-
-\begin{document}
-
 \subsubsection{Lighting System Testing}
 
-\paragraph*{Test Justification} 
-The Cree XLamp XHP35 LED Star is placed alongside the camera in the nosepiece of the ROV chassis. The brightness range of the LED ranges from 717 lumens to 1712 lumens at 25° C. When the light is on at the same time as the camera stream it is crucial that the light does not obscure the vision of the camera within this brightness range. Furthermore, the light is designed with a user controllable PWM duty cycle. This means that the frequency must not be low enough to cause perceivable brightness flickering in the observed camera stream. 
+\paragraph*{Lighting and Camera Compatibility Test}
+\paragraph*{Test justification}
+The Cree XLamp XHP35 LED is mounted near the camera. Its brightness must not obscure the camera feed. Additionally, PWM flicker must be avoided within the visible frame to ensure a stable image.
 
-\paragraph*{Test Procedure}
-Mount the camera onto the Raspberry Pi CSI input port. Then observe the camera stream using the Raspberry Pi OS built in libcamera tool. Solder jumper wires onto the power rail pads of a duplicate LEDs and place onto a breadboard. Apply DC power using a power supply to the breadboard setup between 11-12V and observe the camera stream. Then, apply a square wave via signal generator at a frequency far greater than the max frame rate of the camera stream at 60fps to mimic a PWM designated GPIO pin. A reasonable conservative starting value that would not visually affect the camera stream is 3kHz. If that is not enough to eliminate flickering, then increase in increments of 500Hz until flickering is no longer observed. 
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the camera via CSI port and observe video using `libcamera`.
+	\item Power the LED via a breadboard at 11–12V.
+	\item Use a signal generator to apply a PWM square wave starting at 3kHz.
+	\item Observe for flickering; increase frequency in 500Hz increments if flickering persists.
+	\item Compare results in both lit and dark environments, above water and in a pool.
+\end{itemize}
 
-\paragraph*{Test Results} 
-For a supply of 11.3V at 350mA and 12V at 500mA. In a fully lit room, the observed brightness of the light was higher than that of modern iPhone flashlights on a maximum setting if not brighter. The brightness was even more strongly exaggerated when the room lights were turned off. At the same time, the camera stream showed no signs of glare from the light nor where there any signs of perceivable flickering on the camera stream. At a 3kHz square wave input, the video stream visually appears to not have any flickering distortion or glare when the LED is shined next to the camera both above water and in a pool during the daytime. In a completely dark room, the camera stream was able to view as far as the entire room within the frame. These results imply that the flashlight can function alongside the camera for a fully assembled ROV kit without impeding the video stream and that the camera should be able to see in the dark underwater for at least the first few meters, especially so for a blue LED which would be attenuated less than white light underwater.
+\paragraph*{Test results}
+The LED output at 11.3V/350mA and 12V/500mA exceeded modern phone flashlight brightness. No visible glare or flicker was observed in the camera stream at 3kHz PWM. The camera could view the entire room in a dark environment.
 
-\end{document}
+\paragraph*{Test insights}
+The LED can operate alongside the camera without affecting video quality. The PWM frequency is sufficient to eliminate flicker. The camera's night vision capabilities are enhanced by the LED, especially with blue light underwater.
+\\
