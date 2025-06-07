@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  6 JUN 2025 23:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  6 JUN 2025 23:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -899,69 +899,82 @@ Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 6
 7.
 (pdftex.def)             Requested size: 430.00462pt x 242.81802pt.
  [29 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
-(../evaluation/../evaluation/evaluation.tex
-(../evaluation/../evaluation/communication_eval.tex
-<../evaluation/../rovdiagram.pdf, id=688, 1445.4pt x 813.0375pt>
-File: ../evaluation/../rovdiagram.pdf Graphic file (type pdf)
-<use ../evaluation/../rovdiagram.pdf>
-Package pdftex.def Info: ../evaluation/../rovdiagram.pdf  used on input line 3.
-
+(../evaluation/../evaluation/evaluation.tex [30 <../dfm-dfa/../dfm-dfa/layout.P
+NG>] (../evaluation/../evaluation/communication_eval.tex
+<../evaluation/../coms_topo.png, id=695, 1445.4pt x 813.0375pt>
+File: ../evaluation/../coms_topo.png Graphic file (type png)
+<use ../evaluation/../coms_topo.png>
+Package pdftex.def Info: ../evaluation/../coms_topo.png  used on input line 3.
 (pdftex.def)             Requested size: 301.00192pt x 169.30382pt.
-) [30 <../dfm-dfa/../dfm-dfa/layout.PNG>]) [31 <../evaluation/../rovdiagram.pdf
->]
-(../personas/../personas/personas.tex [32
+) [31 <../evaluation/../coms_topo.png (PNG copy)>]
+<../evaluation/../evaluation/gui_prototype.png, id=702, 1686.3pt x 905.3825pt>
+File: ../evaluation/../evaluation/gui_prototype.png Graphic file (type png)
+<use ../evaluation/../evaluation/gui_prototype.png>
+Package pdftex.def Info: ../evaluation/../evaluation/gui_prototype.png  used on
+ input line 28.
+(pdftex.def)             Requested size: 430.00462pt x 230.86258pt.
+<../evaluation/../evaluation/wiring_diagram.png, id=703, 966.61125pt x 677.5312
+5pt>
+File: ../evaluation/../evaluation/wiring_diagram.png Graphic file (type png)
+<use ../evaluation/../evaluation/wiring_diagram.png>
+Package pdftex.def Info: ../evaluation/../evaluation/wiring_diagram.png  used o
+n input line 43.
+(pdftex.def)             Requested size: 430.00462pt x 301.40224pt.
+ [32 <../evaluation/../evaluation/gui_prototype.png>]) [33 <../evaluation/../ev
+aluation/wiring_diagram.png>]
+(../personas/../personas/personas.tex [34
 
 ])
-<..//meeting-notes/0204meeting/mindmap.jpeg, id=731, 1376.0208pt x 1032.0156pt>
+<..//meeting-notes/0204meeting/mindmap.jpeg, id=722, 1376.0208pt x 1032.0156pt>
 
 File: ..//meeting-notes/0204meeting/mindmap.jpeg Graphic file (type jpg)
 <use ..//meeting-notes/0204meeting/mindmap.jpeg>
 Package pdftex.def Info: ..//meeting-notes/0204meeting/mindmap.jpeg  used on in
 put line 164.
 (pdftex.def)             Requested size: 430.00462pt x 322.50407pt.
- [33]
-<..//mindmap/Mindmap1.png, id=736, 1515.6625pt x 2392.94pt>
+ [35]
+<..//mindmap/Mindmap1.png, id=727, 1515.6625pt x 2392.94pt>
 File: ..//mindmap/Mindmap1.png Graphic file (type png)
 <use ..//mindmap/Mindmap1.png>
 Package pdftex.def Info: ..//mindmap/Mindmap1.png  used on input line 170.
 (pdftex.def)             Requested size: 344.005pt x 543.0985pt.
- [34 <..//meeting-notes/0204meeting/mindmap.jpeg>]
+ [36 <..//meeting-notes/0204meeting/mindmap.jpeg>]
 Overfull \vbox (8.22197pt too high) has occurred while \output is active []
 
 
-[35 <..//mindmap/Mindmap1.png>]
+[37 <..//mindmap/Mindmap1.png>]
 (../decision-table/../decision-table/decision-table.tex)
-(../brainstorming/../brainstorming/Morphological_Chart.tex [36])
-<../gantt-chart/gantt-chart.png, id=756, 1673.25125pt x 915.42pt>
+(../brainstorming/../brainstorming/Morphological_Chart.tex [38])
+<../gantt-chart/gantt-chart.png, id=747, 1673.25125pt x 915.42pt>
 File: ../gantt-chart/gantt-chart.png Graphic file (type png)
 <use ../gantt-chart/gantt-chart.png>
 Package pdftex.def Info: ../gantt-chart/gantt-chart.png  used on input line 185
 .
 (pdftex.def)             Requested size: 322.50346pt x 176.4319pt.
- [37]
+ [39]
 (../testing-plan/../testing-plan/test_plan_main.tex
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/battery_test.t
 ex)
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/bno-test-plan.
-tex [38 <../gantt-chart/gantt-chart.png>]
+tex [40 <../gantt-chart/gantt-chart.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 36--37
 
  []
 
 )
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/buoy_test.tex
-[39]
+[41]
 Underfull \hbox (badness 10000) in paragraph at lines 22--24
 
  []
 
 )
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/buoyancy_test.
-tex [40])
+tex [42])
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/camera_test.te
 x)
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/communication_
-system_test.tex [41]
+system_test.tex [43]
 Underfull \hbox (badness 10000) in paragraph at lines 22--24
 
  []
@@ -971,7 +984,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 44--46
 
  []
 
-[42]
+[44]
 Underfull \hbox (badness 10000) in paragraph at lines 68--70
 
  []
@@ -986,24 +999,24 @@ Underfull \hbox (badness 10000) in paragraph at lines 111--113
 
  []
 
-[43])
+[45])
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/gui_test.tex
-[44])
+[46])
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/light_test.tex
 )
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/servo_water_te
-st.tex [45]
+st.tex [47]
 Underfull \hbox (badness 10000) in paragraph at lines 23--25
 
  []
 
 )
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/UltrasonicTest
-.tex [46])
+.tex [48])
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/barometer_test
 .tex)
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/ROV_Tests.tex
-[47]
+[49]
 Underfull \hbox (badness 10000) in paragraph at lines 23--25
 
  []
@@ -1013,9 +1026,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 46--48
 
  []
 
-[48])
+[50])
 (../testing-plan/../test-results/../testing-plan/../test-results/bno055-test-re
-sults.tex [49])
+sults.tex [51])
 (../testing-plan/../test-results/../testing-plan/../test-results/camera.tex)
 (../testing-plan/../test-results/../testing-plan/../test-results/light-test.tex
 
@@ -1023,10 +1036,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--21
 
  []
 
-[50])
+[52])
 (../testing-plan/../test-results/../testing-plan/../test-results/nut-test.tex
 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.PNG, 
-id=819, 550.4565pt x 280.04625pt>
+id=810, 550.4565pt x 280.04625pt>
 File: ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.
 PNG Graphic file (type png)
 <use ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
@@ -1035,7 +1048,7 @@ Package pdftex.def Info: ../testing-plan/../test-results/../testing-plan/../tes
 t-results/nut-test.PNG  used on input line 11.
 (pdftex.def)             Requested size: 258.00539pt x 131.2628pt.
 
-[51 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
+[53 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
 NG>])
 (../testing-plan/../test-results/../testing-plan/../test-results/servo.tex)
 (../testing-plan/../test-results/../testing-plan/../test-results/comms.tex
@@ -1043,14 +1056,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 18--20
 
  []
 
-[52]
+[54]
 Underfull \hbox (badness 10000) in paragraph at lines 37--39
 
  []
 
 )
 (../testing-plan/../test-results/../testing-plan/../test-results/ROV_Tests.tex
-[53]
+[55]
 Underfull \hbox (badness 10000) in paragraph at lines 19--21
 
  []
@@ -1060,7 +1073,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 39--41
 
  []
 
-[54])) (../review/../review/reflection.tex
+[56])) (../review/../review/reflection.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--3
 
  []
@@ -1070,13 +1083,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 4--5
 
  []
 
-[55])
+[57])
 Overfull \hbox (14.89998pt too wide) in paragraph at lines 18--200
 \OT1/ptm/m/n/10 Our team was great with com-mu-ni-ca-tion, both when it came to
  schedul-ing meet-ings and shar-ing thoughts/ideas.
  []
 
-[56] [57] (design_doc.aux)
+[58] [59] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -1085,14 +1098,20 @@ L3 programming layer <2024-01-04>
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: B84AAC4E05BA7077C50DCFAC741C24B7;15105.
+
+Package rerunfilecheck Warning: File `design_doc.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `design_doc.out':
+(rerunfilecheck)             Before: AD33FCC86B5D975EEF0CCFB0A8C9A9B8;15203
+(rerunfilecheck)             After:  B91663A7ED581C04A32A30D88733A765;15381.
  ) 
 Here is how much of TeX's memory you used:
- 13793 strings out of 474486
- 246305 string characters out of 5743283
+ 13816 strings out of 474486
+ 247054 string characters out of 5743283
  2001542 words of memory out of 5000000
- 35482 multiletter control sequences out of 15000+600000
+ 35496 multiletter control sequences out of 15000+600000
  590639 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,9n,79p,1939b,687s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1104,9 +1123,9 @@ nts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Programs/M
 iKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Armann/AppData/Local/P
 rograms/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Armann/AppData/Local/
 Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on design_doc.pdf (58 pages, 13094922 bytes).
+Output written on design_doc.pdf (60 pages, 14722036 bytes).
 PDF statistics:
- 925 PDF objects out of 1000 (max. 8388607)
- 191 named destinations out of 1000 (max. 500000)
- 915 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 917 PDF objects out of 1000 (max. 8388607)
+ 198 named destinations out of 1000 (max. 500000)
+ 925 words of extra memory for PDF output out of 10000 (max. 10000000)
 

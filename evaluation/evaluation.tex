@@ -36,13 +36,12 @@ The Cree XLamp XHP35 High Density LED Star was used as the ROV flashlight. Its t
 	\includegraphics[width=1\textwidth]{../evaluation/gui_prototype.png}
 	\caption{ROV Wiring Diagram}
 \end{figure}
-The prototype’s graphical user interface (GUI) was developed using Qt6, a powerful and flexible framework for building cross-platform applications with rich visuals. The primary objective of the GUI was to provide real-time visual feedback to the user, both through a live camera feed from the ROV and a dynamic display of critical sensor data.
+The prototype’s graphical user interface (GUI) was developed using Qt6. The primary objective of the GUI was to provide real-time visual feedback to the user, both through a live camera feed from the ROV and a dynamic display of critical sensor data.
 
-The live video stream was embedded directly into the interface, allowing users to view underwater footage in real time. This enabled effective remote operation and situational awareness when navigating the ROV in underwater environments.
+The live video stream was embedded directly into the interface, allowing users to view underwater footage in real time. This enabled effective remote operation when navigating the ROV in underwater environments.
 
-In addition to the video feed, the GUI also included a real-time sensor dashboard. For the purposes of this prototype, the sensor display focused on two key pieces of telemetry: temperature and heading. The temperature reading was captured from an onboard sensor and displayed to give the operator insight into the environmental conditions of the water. Heading information, derived from magnetometer data, provided the directional orientation of the ROV relative to magnetic north. This allowed the user to maintain navigational awareness and adjust the ROV's course as needed.
+In addition to the video feed, the GUI also included a real-time sensor dashboard. For the purposes of this prototype, the sensor display focused on two key pieces of telemetry: temperature and heading. The temperature reading was captured from an onboard sensor and displayed to give the operator insight into the environmental conditions of the water. Heading information, derived from BNO055 sensor data, provided the directional orientation of the ROV relative to magnetic north. This allowed the user to maintain navigational awareness and adjust the ROV's course as needed.
 
-Although the GUI was built with modularity in mind to support additional data visualization (e.g., depth, roll, pitch, salinity), the prototype implementation remained intentionally lightweight to focus on core functionality and performance during testing.
 
 \subsubsection{Wiring Diagram}
 The figure below is the wiring diagram of the ROV prototype. It is essentailly the same as the final design aside from the lack of barameter and multiple ultrasonic sensors. 
