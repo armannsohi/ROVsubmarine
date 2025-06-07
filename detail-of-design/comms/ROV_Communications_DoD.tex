@@ -1,0 +1,10 @@
+\subsection{ROV Communications}
+The ROV runs two different applications one fully for the camera and one for the sensors and input management. After the ROV connects to the buoy via the ethernet connection it is able to receive the forwarded controller inputs and send the sensor data that is being captured along the same connection. Once the ROV sees the inputs it parses out the different button presses and sends the signals accordingly to the servo fins, motor, light, and anything else that is mapped. The ROV also converts the values allowing the correct pulses to be sent to the servo fins and the motor allowing the user to have better control and more exact inputs. For the parsing of the controller input a buffer will be read and searched through to map the values to corresponding variables to send proper signals. Finally if the ROV is not receiving any signals or is receiving a user disconnected signal after a set amount of time will return itself to the start point it was let out from. This signal can be canceled when the User is able to reconnect to the buoy or if the ROV is able to receive inputs again from the buoy.\\
+\indent Now the camera on the ROV will be connecting to the dedicated camera server on the buoy. Once this connection has been established the ROV converts the camera stream it is seeing into individual frames that are compressed to be easily sent over the TCP connection and later the UDP sending. For a better more in depth understanding of the camera read the corresponding section for camera detail. 
+
+\subsubsection{ROV State Machine}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{ROV.PNG}
+	\caption{ROV Communications}
+\end{figure}

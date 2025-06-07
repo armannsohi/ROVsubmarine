@@ -3,8 +3,9 @@ Now following the path of our communications systems the buoy is our middle man 
 \indent To have an easier stream of data a second TCP server is set up fully dedicated to forwarding camera packets to the user from the ROV to the user. It should be noted that this server will be running on the same PI as the other server and also running at the same time on startup.  This data is received and immediately forwarded after confirming the packets are formatted correctly for sending over UDP. This will include correcting the sizes to fit UDP max buffer size and conserving the general format of the frame data. 
 \indent To properly allow the ROV to travel further into waters the buoy stores controller inputs and barometer data to help the winch determine how much Ethernet wire is unwound. The same will be true to rewind the winch when elevation is increasing rather than decreasing.
 
-\subsubsection{Buoy state machine}
+\subsubsection{Buoy State Machine}
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{buoy.PNG}
+	\caption{Buoy Communications}
 \end{figure}

@@ -1,9 +1,10 @@
 \subsection{User Communications}
 For the user to be able to properly send inputs and also be able to receive data such as the sensors and the camera stream the communications system is made to properly manage different activities at the same time as others. However before this we must make sure that the user's device is connected to the WiFi that is being hosted by the buoy to make sure that they are on the same network (explained more in Buoy Communications). The user's application is firstly making sure that it has a controller connected so that it can actually have information to start sending inputs as fast as possible. Now two things occur after this a UDP server will be started on a separate thread which will receive camera frame packets and recreate the frames and display them. Secondly we will establish a connection to the buoy TCP server, once the connection is established the user will send its ID to the buoy (explained further in Buoy communications)is able to directly send the buoy its inputs which will be forwarded to the ROV. Along this same TCP connection the user will receive the forwarded TCP packets of the sensor data that is being collected by the ROV such as the orientation, temperature, ultrasonic sensors, and many more. With this data collected the values are used to display them properly upon the GUI to help the user have a better visualization of what is happening rather than a stream of random numbers. 
 
-\subsubsection{Controller state machine}
+\subsubsection{User State Machine}
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{controller.PNG}
+	\caption{User App Communications}
 \end{figure}
 
