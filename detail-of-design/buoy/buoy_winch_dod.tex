@@ -13,7 +13,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.5\textwidth]{../detail-of-design/buoy/buoy_720.png}
+		\includegraphics[width=0.2\textwidth]{../detail-of-design/buoy/buoy_720.png}
 		\caption{Buoy Winch CAD Model}
 	\end{figure}
 	
@@ -32,5 +32,11 @@
 	\end{figure}
 	
 	This motor is connected to an L298N Motor Driver Module (see Figure \_), which enables bi-directional control of the motor. Based on barometer sensor data received from the ROV, the Raspberry Pi processes the current depth and sends a corresponding PWM signal to the motor driver. The driver then activates the winch motor to either wind or unwind the tether as needed. A rotary encoder is attached to the winch shaft to track the current spool length in real time, ensuring that the correct amount of cable is deployed. For a detailed overview of electrical connections and component placement, see the wiring diagram in Figure \_.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{../design_doc/buoy_wiring_diagram.png}
+		\caption{Buoy Wiring Wiring Diagram}
+	\end{figure}
 	
 \end{document}
