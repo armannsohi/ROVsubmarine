@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{float}
+
+\begin{document}
+	
+	\subsection{Buoy Obtained Data Storage}
+	Because the streamed footage from the ROV to the user's computer can suffer from lower quality and potential frame drops due to the use of UDP over the Wi-Fi connection, all high-resolution video is simultaneously recorded locally on the buoy. This ensures that users have access to high-quality footage for post-mission review, regardless of any degradation in the live video stream. Furthermore, any sensor data gathered from the ROV is stored on the buoy as well. Once the buoy is retrieved after a session, the user has access to high-quality video and uninterrupted data logging, regardless of wireless transmission constraints.
+	
+	\subsubsection{Data Storage Used}
+	The buoy stores all data using a microSD card (128GB capacity is more than sufficient) inserted into a USB card reader adapter, which is then connected to one of the Raspberry Pi's USB ports (see Figure~\_ for the wiring diagram).
+	
+	\subsubsection*{Data Capture and Logging}
+	Video data is streamed from the ROV to the buoy via Ethernet and logged in real time using a lightweight video capture script running on the Raspberry Pi. Simultaneously, sensor data and motor commands are timestamped and stored in structured CSV or JSON files. Each session generates a uniquely named folder to organize the corresponding data and video recordings for later analysis.
+	
+\end{document}
+
