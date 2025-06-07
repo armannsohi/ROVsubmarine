@@ -36,17 +36,17 @@
 \contentsline {subsection}{\numberline {2.12}Buoy Winch System}{20}{subsection.2.12}%
 \contentsline {subsubsection}{\numberline {2.121}Mechanical Design}{20}{subsubsection.2.12.1}%
 \contentsline {subsubsection}{\numberline {2.122}Motor and Control}{20}{subsubsection.2.12.2}%
-\contentsline {subsection}{\numberline {2.13}Chassis design}{21}{subsection.2.13}%
+\contentsline {subsection}{\numberline {2.13}Chassis Design}{21}{subsection.2.13}%
 \contentsline {subsubsection}{\numberline {2.131}Nosecone}{22}{subsubsection.2.13.1}%
 \contentsline {subsubsection}{\numberline {2.132}Main Body}{23}{subsubsection.2.13.2}%
 \contentsline {subsubsection}{\numberline {2.133}Tailpiece}{24}{subsubsection.2.13.3}%
-\contentsline {subsubsection}{\numberline {2.134}Board trays}{24}{subsubsection.2.13.4}%
-\contentsline {subsubsection}{\numberline {2.135}3D printing considerations}{25}{subsubsection.2.13.5}%
+\contentsline {subsubsection}{\numberline {2.134}Board Trays}{24}{subsubsection.2.13.4}%
+\contentsline {subsubsection}{\numberline {2.135}3D Printing Considerations}{24}{subsubsection.2.13.5}%
 \contentsline {subsubsection}{\numberline {2.136}Ballast}{25}{subsubsection.2.13.6}%
-\contentsline {subsubsection}{\numberline {2.137}Technology}{26}{subsubsection.2.13.7}%
-\contentsline {section}{\numberline {3}Manufactured Design}{27}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Design for Manufacture, Assembly, and Maintenance}{27}{subsection.3.1}%
-\contentsline {subsubsection}{\numberline {3.11}Easily printable}{27}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {2.137}Technology}{25}{subsubsection.2.13.7}%
+\contentsline {section}{\numberline {3}Manufactured Design}{26}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Design for Manufacture, Assembly, and Maintenance}{26}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.11}Easily printable}{26}{subsubsection.3.1.1}%
 \contentsline {subsubsection}{\numberline {3.12}Minimal part count}{27}{subsubsection.3.1.2}%
 \contentsline {subsubsection}{\numberline {3.13}Tolerance allowances}{27}{subsubsection.3.1.3}%
 \contentsline {subsection}{\numberline {3.2}Low-cost components and tools}{27}{subsection.3.2}%

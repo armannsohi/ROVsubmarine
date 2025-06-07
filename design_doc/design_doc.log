@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.1)  6 JUN 2025 23:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.1)  6 JUN 2025 23:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -769,7 +769,7 @@ ype png)
 <use ../detail-of-design/../detail-of-design/buoy/buoy_720.png>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design/buoy/buoy_720.
 png  used on input line 16.
-(pdftex.def)             Requested size: 85.9996pt x 170.1102pt.
+(pdftex.def)             Requested size: 129.00269pt x 255.16531pt.
 <../detail-of-design/../detail-of-design/buoy/L298N.jpg, id=618, 752.8125pt x 5
 01.875pt>
 File: ../detail-of-design/../detail-of-design/buoy/L298N.jpg Graphic file (type
@@ -777,7 +777,7 @@ File: ../detail-of-design/../detail-of-design/buoy/L298N.jpg Graphic file (type
 <use ../detail-of-design/../detail-of-design/buoy/L298N.jpg>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design/buoy/L298N.jpg
   used on input line 30.
-(pdftex.def)             Requested size: 215.0023pt x 143.33452pt.
+(pdftex.def)             Requested size: 129.00269pt x 85.99918pt.
  [20 <../detail-of-design/../detail-of-design/buoy/buoy_720.png>]
 <../detail-of-design/../design_doc/buoy_wiring_diagram.png, id=625, 740.7675pt 
 x 650.43pt>
@@ -786,39 +786,38 @@ ype png)
 <use ../detail-of-design/../design_doc/buoy_wiring_diagram.png>
 Package pdftex.def Info: ../detail-of-design/../design_doc/buoy_wiring_diagram.
 png  used on input line 38.
-(pdftex.def)             Requested size: 215.0023pt x 188.77866pt.
+(pdftex.def)             Requested size: 301.00192pt x 264.29608pt.
 )
-(../detail-of-design/../detail-of-design//chassis/chassis.tex
-Underfull \hbox (badness 10000) in paragraph at lines 2--3
+(../detail-of-design/../detail-of-design//chassis/chassis.tex [21 <../detail-of
+-design/../detail-of-design/buoy/L298N.jpg> <../detail-of-design/../design_doc/
+buoy_wiring_diagram.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 6--7
 
  []
 
-[21 <../detail-of-design/../detail-of-design/buoy/L298N.jpg> <../detail-of-desi
-gn/../design_doc/buoy_wiring_diagram.png>]
 <../detail-of-design/../detail-of-design//chassis/ortho.PNG, id=633, 619.56468p
 t x 496.85625pt>
 File: ../detail-of-design/../detail-of-design//chassis/ortho.PNG Graphic file (
 type png)
 <use ../detail-of-design/../detail-of-design//chassis/ortho.PNG>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/ortho
-.PNG  used on input line 6.
+.PNG  used on input line 10.
 (pdftex.def)             Requested size: 215.0023pt x 172.41634pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 11--13
+Underfull \hbox (badness 10000) in paragraph at lines 19--20
 
  []
 
-[22 <../detail-of-design/../detail-of-design//chassis/ortho.PNG>]
-<../detail-of-design/../detail-of-design//chassis/Nosecone.PNG, id=640, 731.733
+<../detail-of-design/../detail-of-design//chassis/Nosecone.PNG, id=634, 731.733
 75pt x 578.16pt>
 File: ../detail-of-design/../detail-of-design//chassis/Nosecone.PNG Graphic fil
 e (type png)
 <use ../detail-of-design/../detail-of-design//chassis/Nosecone.PNG>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/Nosec
-one.PNG  used on input line 16.
+one.PNG  used on input line 23.
 (pdftex.def)             Requested size: 215.0023pt x 169.87642pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 21--22
+[22 <../detail-of-design/../detail-of-design//chassis/ortho.PNG>]
+Underfull \hbox (badness 10000) in paragraph at lines 30--31
 
  []
 
@@ -828,44 +827,43 @@ File: ../detail-of-design/../detail-of-design//chassis/Boardholder.PNG Graphic
 file (type png)
 <use ../detail-of-design/../detail-of-design//chassis/Boardholder.PNG>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/Board
-holder.PNG  used on input line 25.
+holder.PNG  used on input line 34.
 (pdftex.def)             Requested size: 215.0023pt x 169.97983pt.
 [23 <../detail-of-design/../detail-of-design//chassis/Nosecone.PNG>]
-Underfull \hbox (badness 10000) in paragraph at lines 29--30
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 32--33
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 35--36
-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 38--39
 
  []
 
-[24 <../detail-of-design/../detail-of-design//chassis/Boardholder.PNG>]
-<../detail-of-design/../detail-of-design//chassis/motormount.PNG, id=655, 837.8
-8031pt x 549.55313pt>
-File: ../detail-of-design/../detail-of-design//chassis/motormount.PNG Graphic f
-ile (type png)
-<use ../detail-of-design/../detail-of-design//chassis/motormount.PNG>
-Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/motor
-mount.PNG  used on input line 42.
-(pdftex.def)             Requested size: 215.0023pt x 141.01047pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+
+ []
+
 
 Underfull \hbox (badness 10000) in paragraph at lines 46--47
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--49
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+
+ []
+
+<../detail-of-design/../detail-of-design//chassis/motormount.PNG, id=648, 837.8
+8031pt x 549.55313pt>
+File: ../detail-of-design/../detail-of-design//chassis/motormount.PNG Graphic f
+ile (type png)
+<use ../detail-of-design/../detail-of-design//chassis/motormount.PNG>
+Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/motor
+mount.PNG  used on input line 55.
+(pdftex.def)             Requested size: 215.0023pt x 141.01047pt.
+[24 <../detail-of-design/../detail-of-design//chassis/Boardholder.PNG>]
+Underfull \hbox (badness 10000) in paragraph at lines 59--60
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 64--65
 
  []
 
@@ -875,11 +873,11 @@ File: ../detail-of-design/../detail-of-design//chassis/ballast.PNG Graphic file
  (type png)
 <use ../detail-of-design/../detail-of-design//chassis/ballast.PNG>
 Package pdftex.def Info: ../detail-of-design/../detail-of-design//chassis/balla
-st.PNG  used on input line 52.
+st.PNG  used on input line 68.
 (pdftex.def)             Requested size: 215.0023pt x 141.30235pt.
-[25 <../detail-of-design/../detail-of-design//chassis/motormount.PNG>]))
-(../technology/../technology/technology.tex [26 <../detail-of-design/../detail-
-of-design//chassis/ballast.PNG>]) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex
+)) (../technology/../technology/technology.tex [25 <../detail-of-design/../deta
+il-of-design//chassis/motormount.PNG> <../detail-of-design/../detail-of-design/
+/chassis/ballast.PNG>]) (../dfm-dfa/../dfm-dfa/DFM-DFA.tex [26]
 <../dfm-dfa/../dfm-dfa/assembly.PNG, id=669, 819.06pt x 517.935pt>
 File: ../dfm-dfa/../dfm-dfa/assembly.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/assembly.PNG>
@@ -893,17 +891,16 @@ File: ../dfm-dfa/../dfm-dfa/alignment.PNG Graphic file (type png)
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/alignment.PNG  used on input lin
 e 50.
 (pdftex.def)             Requested size: 430.00462pt x 300.1505pt.
-
-[28 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
+ [28 <../dfm-dfa/../dfm-dfa/assembly.PNG>]
 <../dfm-dfa/../dfm-dfa/layout.PNG, id=681, 925.20656pt x 522.45187pt>
 File: ../dfm-dfa/../dfm-dfa/layout.PNG Graphic file (type png)
 <use ../dfm-dfa/../dfm-dfa/layout.PNG>
 Package pdftex.def Info: ../dfm-dfa/../dfm-dfa/layout.PNG  used on input line 6
 7.
 (pdftex.def)             Requested size: 430.00462pt x 242.81802pt.
- [29 <../dfm-dfa/../dfm-dfa/alignment.PNG>]) (../evaluation/../evaluation/evalu
-ation.tex [30 <../dfm-dfa/../dfm-dfa/layout.PNG>]) [31] (../personas/../persona
-s/personas.tex [32
+ [29 <../dfm-dfa/../dfm-dfa/alignment.PNG>])
+(../evaluation/../evaluation/evaluation.tex [30 <../dfm-dfa/../dfm-dfa/layout.P
+NG>]) [31] (../personas/../personas/personas.tex [32
 
 ])
 <..//meeting-notes/0204meeting/mindmap.jpeg, id=703, 1376.0208pt x 1032.0156pt>
@@ -1079,8 +1076,14 @@ L3 programming layer <2024-01-04>
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `design_doc.out' has not changed.
-(rerunfilecheck)             Checksum: 99FE71A59599327C259F5D1CD92E803E;15105.
+
+Package rerunfilecheck Warning: File `design_doc.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `design_doc.out':
+(rerunfilecheck)             Before: 99FE71A59599327C259F5D1CD92E803E;15105
+(rerunfilecheck)             After:  B84AAC4E05BA7077C50DCFAC741C24B7;15105.
  ) 
 Here is how much of TeX's memory you used:
  13778 strings out of 474485
@@ -1098,7 +1101,7 @@ X/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Matthew/AppData/Local/Progr
 ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Matthew/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Matthew/AppData
 /Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on design_doc.pdf (58 pages, 12664193 bytes).
+Output written on design_doc.pdf (58 pages, 12662997 bytes).
 PDF statistics:
  897 PDF objects out of 1000 (max. 8388607)
  190 named destinations out of 1000 (max. 500000)
