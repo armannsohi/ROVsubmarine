@@ -6,7 +6,15 @@ For the prototype, we wanted to ensure the following:
 	\item Our designed communication topology correctly sends information between the user and ROV.
 \end{itemize}
 While our final manufactured product will have the buoy, we mainly focused on the ROV functionality. That being said, we had fully written the software and configured the Raspberry Pi 4 that will be in the buoy that acts as the middleman between  user and ROV. 
+
 \subsubsection{Chassis}
+\indent The prototype chassis had many iterations and redesigns but overall was quite close to the final design. All edges where the nosecone, main body, and tailpiece connect are printed at 100\% infill to prevent water ingress through the part walls. Each part of the chassis was sprayed with acrylic sealant to create watertight parts. The prototype uses flanges with screw holes on the edges of the parts, allowing the three sections to be joined together with screws. O-rings are compressed between each section and provide effective sealing at the joints. To waterproof component interfaces, hot glue is used all over. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{../evaluation/glue.jpeg}
+	\caption{Glue used for sealing}
+\end{figure}
+\indent The camera and LED are both secured and sealed in place with hot glue, and the waterproof ethernet cable is glued at the insertion point. The cable is also looped into a strain relief and glued to the external surface to prevent mechanical stress. Each servo is glued around its perimeter where it interfaces with the chassis to ensure a watertight seal, and the motor cables are similarly glued at the point of entry. The prototype includes a single ultrasonic sensor mounted on the front of the nosecone. It is held in place with screws and sealed using the integrated rubber gaskets around the sensor elements, which compress against the printed plastic to prevent leaks. Removable board trays were designed into the main body of the prototype but they had holes that are too small for the mounting hardware, and the internal space is too limited to accommodate them comfortably within the final assembly so they were not used.
 
 \subsubsection{Motor and Fins}
 
