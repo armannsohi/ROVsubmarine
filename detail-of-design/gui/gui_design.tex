@@ -1,12 +1,12 @@
-\documentclass{article}
-\usepackage{booktabs}
-\usepackage{graphicx} % Required for inserting images
-\usepackage{float}
-
-\begin{document}
+\subsection{Controller Client Application GUI}
 The controller GUI primarily serves as the display for viewing live sensor readings and video stream to control the ROV for navigation or for research data collection. The GUI portion of the controller app also serves as an alert/notification center for various scenarios. Such scenarios include when either the connection to the buoy or controller device is lost, when an object collision is close to iminent, when a subsystem goes offline, low battery, or when the internal temperature exceeds a safe threshold internal temperature. The notifications for these scenarios provides hints and options the user can act upon to resolve the cause for each respective alert. Additionally, the controller application can function as an additional controller input source by reading keyboard input to call the same functions as the controller device buttons to act as an additional input source in case the controller device is not used. The most severe alert triggering events would be when connection to the buoy is lost for a long enough amount of time or when the battery is low. The alert in this case would notify the user that connection to the buoy(and thereby the ROV) has been lost and that the application itself is forcefully calling the normally user controllable recall to buoy function. This mandatory action itself is only stopped when connection is regained during the ROV recall.  
 
-The GUI application is implemented using the Qt 6 Framework's Widgets Module in C++. Specifically, each sensor and the camera all correspond to their own custom QWidget classes. The camera's widget displays the video stream received by the camera subsystem's UDP packet receiver program, and the custom widget's for each respective sensor displays the sensor outputs respectiverly from the communication systems' TCP receiver. The sensor widgets include: two thermometers for the internal and external temperature sensors, a depth gauge, a minimap for the buoy GPS position, and a mini rendering of the ROV in a compass to show its orientation. Further detail is observed in the figure below.
+The GUI application is implemented using the Qt 6 Framework's Widgets Module in C++. Specifically, each sensor and the camera all correspond to their own custom QWidget classes. The camera's widget displays the video stream received by the camera subsystem's UDP packet receiver program, and the custom widget's for each respective sensor displays the sensor outputs respectiverly from the communication systems' TCP receiver. The sensor widgets include: two thermometers for the internal and external temperature sensors, a depth gauge, a minimap for the buoy GPS position, and a mini rendering of the ROV in a compass to show its orientation. There will also be a notification widget for displaying alerts and listing the currently active controller inputs. Further detail is observed in the figure below. 
 
-Include images here from poster....
-\end{document}
+\subsubsection{GUI Window Display}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{mock_gui.png}
+	\caption{Controller client application GUI with internal/external temperature widgets, depth gauge widget, orientation sensor widget, and sonar map widget}
+\end{figure}
+
