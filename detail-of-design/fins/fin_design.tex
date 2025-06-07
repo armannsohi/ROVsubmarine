@@ -1,0 +1,14 @@
+\subsection{Servo-Actuated Fins}
+The ROV uses a four-fin configuration for directional control. Two fins are mounted on the vertical plane (top and bottom) to control pitch, and two on the horizontal plane (left and right) to control yaw. This symmetrical arrangement allows for stable and responsive underwater movement.
+
+\subsubsection*{Motor Selection}
+Each fin is controlled by a 180-degree waterproof servo motor, held in place within slots in the ROV chassis. The design of the fin allows it to be simply screwed onto the servo arm (see Figure 4). The servos provide precise angular movement with a maximum range of 90 degrees in either direction. This allows for accurate fin positioning, enabling responsive maneuvering and stabilization of the ROV during underwater operation.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.5\textwidth]{../detail-of-design/fins/fin_720.png}
+	\caption{Fin to Servo CAD Model}
+\end{figure}
+
+\subsubsection*{Fin Control}
+Each servo motor receives both power and control signals from the ROV's Raspberry Pi. PWM signals are generated using the Raspberry Pi's GPIO pins to control the angular position of each fin. Once input is received from the user’s controller, the Raspberry Pi interprets the command and sends the appropriate PWM signal to the corresponding servo. Specific GPIO pins have been selected to streamline assembly and minimize wiring complexity (see ROV wiring diagram), though the configuration is flexible and can be adjusted if necessary.
