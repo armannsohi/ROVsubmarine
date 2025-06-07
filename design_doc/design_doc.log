@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  6 JUN 2025 21:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.14)  6 JUN 2025 21:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -933,12 +933,12 @@ tex)
 x [33])
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/communication_
 system_test.tex
-Underfull \hbox (badness 10000) in paragraph at lines 21--23
+Underfull \hbox (badness 10000) in paragraph at lines 22--24
 
  []
 
 [34]
-Underfull \hbox (badness 10000) in paragraph at lines 43--45
+Underfull \hbox (badness 10000) in paragraph at lines 44--46
 
  []
 
@@ -972,18 +972,32 @@ Underfull \hbox (badness 10000) in paragraph at lines 23--25
 .tex)
 (../testing-plan/../testing-plan/../testing-plan/../testing-plan/barometer_test
 .tex [39])
+(../testing-plan/../testing-plan/../testing-plan/../testing-plan/ROV_Tests.tex
+[40]
+Underfull \hbox (badness 10000) in paragraph at lines 23--25
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--48
+
+ []
+
+[41])
 (../testing-plan/../test-results/../testing-plan/../test-results/bno055-test-re
-sults.tex [40])
-(../testing-plan/../test-results/../testing-plan/../test-results/camera.tex)
+sults.tex)
+(../testing-plan/../test-results/../testing-plan/../test-results/camera.tex
+[42])
 (../testing-plan/../test-results/../testing-plan/../test-results/light-test.tex
-[41]
+
 Underfull \hbox (badness 10000) in paragraph at lines 19--21
 
  []
 
-) (../testing-plan/../test-results/../testing-plan/../test-results/nut-test.tex
+[43])
+(../testing-plan/../test-results/../testing-plan/../test-results/nut-test.tex
 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.PNG, 
-id=668, 550.4565pt x 280.04625pt>
+id=677, 550.4565pt x 280.04625pt>
 File: ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.
 PNG Graphic file (type png)
 <use ../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
@@ -991,11 +1005,11 @@ NG>
 Package pdftex.def Info: ../testing-plan/../test-results/../testing-plan/../tes
 t-results/nut-test.PNG  used on input line 11.
 (pdftex.def)             Requested size: 258.00539pt x 131.2628pt.
-[42])
-(../testing-plan/../test-results/../testing-plan/../test-results/servo.tex)
+)
+(../testing-plan/../test-results/../testing-plan/../test-results/servo.tex
+[44 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
+NG>])
 (../testing-plan/../test-results/../testing-plan/../test-results/comms.tex
-[43 <../testing-plan/../test-results/../testing-plan/../test-results/nut-test.P
-NG>]
 Underfull \hbox (badness 10000) in paragraph at lines 18--20
 
  []
@@ -1005,13 +1019,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 37--39
 
  []
 
-[44])
+[45])
 (../testing-plan/../test-results/../testing-plan/../test-results/ROV_Tests.tex
 Underfull \hbox (badness 10000) in paragraph at lines 18--20
 
  []
 
-[45]
+[46]
 Underfull \hbox (badness 10000) in paragraph at lines 38--40
 
  []
@@ -1021,18 +1035,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 3--4
 
  []
 
-
+[47]
 Underfull \hbox (badness 10000) in paragraph at lines 5--6
 
  []
 
-[46] [47])
+[48])
 Overfull \hbox (14.89998pt too wide) in paragraph at lines 19--206
 \OT1/ptm/m/n/10 Our team was great with com-mu-ni-ca-tion, both when it came to
  schedul-ing meet-ings and shar-ing thoughts/ideas.
  []
 
-[48] (design_doc.aux)
+[49] (design_doc.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -1041,40 +1055,30 @@ L3 programming layer <2024-01-04>
 
 LaTeX Warning: There were multiply-defined labels.
 
-
-Package rerunfilecheck Warning: File `design_doc.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `design_doc.out':
-(rerunfilecheck)             Before: A82B4FF9AAECD39CE4B11DD4505178A7;13317
-(rerunfilecheck)             After:  F7E35A4A830CBF85B02D20391D3BD11C;13183.
+Package rerunfilecheck Info: File `design_doc.out' has not changed.
+(rerunfilecheck)             Checksum: B2B250E32DE2C947A2BF4DA9255A06D2;13318.
  ) 
 Here is how much of TeX's memory you used:
- 13677 strings out of 474486
- 243157 string characters out of 5743283
+ 13683 strings out of 474486
+ 243462 string characters out of 5743283
  2005542 words of memory out of 5000000
- 35424 multiletter control sequences out of 15000+600000
+ 35427 multiletter control sequences out of 15000+600000
  590639 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1935b,767s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{subsubsection.Appendix.A.4.7} has been referenced b
-ut does not exist, replaced by a fixed one
-
-<C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
-mmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
-fonts/cm/cmmi5.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/p
-ublic/amsfonts/cm/cmmi7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/font
-s/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Arman
-n/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Arma
-nn/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on design_doc.pdf (49 pages, 8983502 bytes).
+ 75i,13n,79p,1935b,761s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmmi10.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmmi5.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmmi7.pfb><C:/Users/Armann/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Armann/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Armann/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Armann/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Arm
+ann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Ar
+mann/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
+Output written on design_doc.pdf (50 pages, 8987699 bytes).
 PDF statistics:
- 777 PDF objects out of 1000 (max. 8388607)
- 161 named destinations out of 1000 (max. 500000)
+ 781 PDF objects out of 1000 (max. 8388607)
+ 162 named destinations out of 1000 (max. 500000)
  778 words of extra memory for PDF output out of 10000 (max. 10000000)
 

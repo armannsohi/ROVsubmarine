@@ -73,12 +73,13 @@
 \contentsline {subsubsection}{\numberline {C9}Servos Tests}{38}{subsubsection.Appendix.A.3.9}%
 \contentsline {subsubsection}{\numberline {C10}Ultrasonic Sensor Testing}{39}{subsubsection.Appendix.A.3.10}%
 \contentsline {subsubsection}{\numberline {C11}Barometer Test}{40}{subsubsection.Appendix.A.3.11}%
-\contentsline {subsection}{\numberline {D}Test Results}{40}{subsection.Appendix.A.4}%
-\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{40}{subsubsection.Appendix.A.4.1}%
-\contentsline {subsubsection}{\numberline {D2}Camera tests}{41}{subsubsection.Appendix.A.4.2}%
-\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{41}{subsubsection.Appendix.A.4.3}%
-\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{42}{subsubsection.Appendix.A.4.4}%
-\contentsline {subsubsection}{\numberline {D5}Servos testing}{43}{subsubsection.Appendix.A.4.5}%
-\contentsline {subsubsection}{\numberline {D6}Communication tests}{43}{subsubsection.Appendix.A.4.6}%
-\contentsline {subsection}{\numberline {E}Review}{46}{subsection.Appendix.A.5}%
-\contentsline {subsubsection}{\numberline {E1}Review}{46}{subsubsection.Appendix.A.5.1}%
+\contentsline {subsubsection}{\numberline {C12}ROV Tests}{40}{subsubsection.Appendix.A.3.12}%
+\contentsline {subsection}{\numberline {D}Test Results}{42}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{42}{subsubsection.Appendix.A.4.1}%
+\contentsline {subsubsection}{\numberline {D2}Camera tests}{42}{subsubsection.Appendix.A.4.2}%
+\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{43}{subsubsection.Appendix.A.4.3}%
+\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{44}{subsubsection.Appendix.A.4.4}%
+\contentsline {subsubsection}{\numberline {D5}Servos testing}{44}{subsubsection.Appendix.A.4.5}%
+\contentsline {subsubsection}{\numberline {D6}Communication tests}{45}{subsubsection.Appendix.A.4.6}%
+\contentsline {subsection}{\numberline {E}Review}{48}{subsection.Appendix.A.5}%
+\contentsline {subsubsection}{\numberline {E1}Review}{48}{subsubsection.Appendix.A.5.1}%
