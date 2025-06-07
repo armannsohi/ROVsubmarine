@@ -1,0 +1,32 @@
+\subsubsection{Controller Client Application}
+
+% Only have this subsubsection if you are making a new file for a new subsystem
+
+\paragraph*{GUI Widgets Test}
+\paragraph*{Test justification}
+The purpose of each GUI widget is to visually convey data from controller input, sensor readings, and camera stream. The mapping from this data to visual animation change in each widget must be consistent and correct for the user to view for proper navigation and data interpretation uderwater.
+
+\paragraph*{Test procedure}
+The test procedure involves visually observing each widget's animation while providing known stimuli to sensors or controllers.
+\begin{itemize}
+        \item Depth Gauge Widget: Set the ROV to float on top of water, then have it descend for 2 meters gradually. Stop all movement once the descent is complete. Observe that the depth gauge arrow on the widget also slowly moves from 0m to 2m. 
+        \item Temperature Sensor Widgets: Ensure that the ROV has been off for long enough to ensure that the internal electronics are at room temperature. Turn on both the ROV and controller client application. The internal temperature widget should start with a value in the neighborhood of 25° C and slowly increment over a period of 10 minutes. If the internal temperature sensor is displayed correctly, then the external temperature widget should also be correctly animated.
+
+	\item Orientation Widget: Set the ROV in a known fixed starting orientation, such as upright at a 0° heading. Then observe that the widget's compass and mini ROV display are both identical to the starting orientation. Then, begin to pick up the ROV and rotate it slowly while simultaneously observing a matching orientation for the mini display ROV inside the widget. 
+
+	\item Sonar Widget: Turn on the ROV and client application. Set the ROV down on the floor of a mostly object clear room and observe the current state of the sonar minimap. Make sure the orientation of the ROV is known. Place small handheld objects around the ROV at a close range and observe the minimap widget. Check if the placed objects match the orientation of their respective minimap dots. Repeat while incrementally increasing the radius of the aforementioned objects from the ROV.  
+
+	\item Notification Widget: Turn on the ROV and client application. After the client is connected to the ROV, turn off the WiFi of the controller laptop. Observe that an alert styled notification appears on screen. The alert notification can be further tested with alerts for different causes. Now, press buttons slowly and ensure that the pressed buttons match the list displayed by the active controls styled notification widget. 
+
+
+\end{itemize}
+
+\paragraph*{Test success}
+Every widget correctly maps widget input/stimuli to the correct animation or transistion.
+
+\paragraph*{Test failure}
+At least one widget incorrectly maps widget input/stimuli to the correct animation or transistion.
+\paragraph*{Test insights}
+On a successful test, no further changes are needed. If any subtest fails, the respective widget's mapping function (i.e orientation sensor heading mapped to the rotation angle of the compass widget) needs to be revised. If the animation is too imprecise, using a different visualization should be considered.
+
+% Be sure to include this new line character after each test
