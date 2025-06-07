@@ -20,6 +20,7 @@ The BNO-055 inertial measurement unit (IMU) provided accurate and stable orienta
 The prototype camera was implemented using a 5MP v1 Raspberry Pi Camera Module containing the OV5647 image sensor. The OpenCV library for C++ was used to read the camera's video stream, provide a data structure for frames(cv::Mat), and handle frame compression and decompression. The OpenCV HighGUI API was used to test the camera's video stream at the ROV, the buoy, and the controller by displaying the stream in a window. The Boost.Asio library was used to implement the TCP sender program on the ROV, the TCP receiver and UDP sender program on the buoy Raspberry Pi, and the UDP receiver in the controller application client. Multiple threads sharing frame queue buffers are used in the propagation of the video stream frames to ensure smoothness and minimal delay.
 
 \subsubsection{Light}
+The Cree XLamp XHP35 High Density LED Star was used as the ROV flashlight. Its typical forwarding voltage is 11.3V at 350mA. The output brightness at this power is 717 lumens. The LED is powered by the 12V battery with an N-Channel MOSFET between the battery and LED to function as an on/off switch. The pigpio C library is used to interface with the Raspberry Pi GPIO pin wired to the gate of the MOSFET. The software waits for a controller button press to trigger the pin to function as the on/off switch. When the switch is on, the light is powered by 12V DC.
 
 \subsubsection{GUI}
 
