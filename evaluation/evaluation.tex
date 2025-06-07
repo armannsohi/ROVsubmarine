@@ -7,17 +7,27 @@ For the prototype, we wanted to ensure the following:
 \end{itemize}
 While our final manufactured product will have the buoy, we mainly focused on the ROV functionality. That being said, we had fully written the software and configured the Raspberry Pi 4 that will be in the buoy that acts as the middleman between  user and ROV. 
 \subsubsection{Chassis}
+
 \subsubsection{Motor and Fins}
+
 \subsubsection{Sensors}
 The BNO-055 inertial measurement unit (IMU) provided accurate and stable orientation data to the ROV during operation. Specifically, the sensor enabled the ROV to output real-time heading and pitch information while submerged. During prototype testing in a controlled pool environment, the heading and pitch values were observed to update continuously and responsively, demonstrating the sensor’s effectiveness in tracking the ROV’s orientation underwater. The integration of the BNO-055 contributed significantly to maintaining situational awareness and directional control throughout the test.
+
 \subsubsection{Communication}
 \subfile{communication_eval.tex}
+
 \subsubsection{Camera}
 The prototype camera was implemented using a 5MP v1 Raspberry Pi Camera Module containing the OV5647 image sensor. The OpenCV library for C++ was used to read the camera's video stream, provide a data structure for frames(cv::Mat), and handle frame compression and decompression. The OpenCV HighGUI API was used to test the camera's video stream at the ROV, the buoy, and the controller by displaying the stream in a window. The Boost.Asio library was used to implement the TCP sender program on the ROV, the TCP receiver and UDP sender program on the buoy Raspberry Pi, and the UDP receiver in the controller application client. Multiple threads sharing frame queue buffers are used in the propagation of the video stream frames to ensure smoothness and minimal delay.
+
 \subsubsection{Light}
 
 \subsubsection{GUI}
 
 \subsubsection{Wiring Diagram}
-*insert prototype wiring diagram
+The figure below is the wiring diagram of the ROV prototype. It is essentailly the same as the final design aside from the lack of barameter and multiple ultrasonic sensors. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{../evalutation/wiring_diagram.png}
+	\caption{ROV Wiring Diagram}
+\end{figure}
 \subsection{Testing}
