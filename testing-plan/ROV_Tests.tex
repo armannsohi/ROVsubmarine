@@ -1,0 +1,67 @@
+\subsubsection{ROV Tests}
+
+\paragraph*{ROV Controller Input Parsing Verification}
+\paragraph*{Test justification}
+To ensure the ROV correctly receives and parses controller input data forwarded from the buoy over Ethernet. Accurate interpretation of control inputs is critical for reliable vehicle maneuvering and responsiveness.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the ROV to the already-configured buoy using an Ethernet cable.
+	\item Power on both systems and confirm a stable Ethernet connection.
+	\item Begin transmitting a predefined sequence of valid controller input packets from the buoy to the ROV.
+	\item Monitor the ROV’s debug logs or movement behavior to verify correct parsing and application of inputs (e.g., joystick movement, button presses).
+	\item Optionally include malformed or edge-case packets to evaluate the ROV’s error handling.
+\end{itemize}
+
+\paragraph*{Test success}
+The ROV accurately extracts and responds to each valid controller input (e.g., moves forward when forward command is received). Malformed packets are safely ignored or flagged without affecting normal operation.
+
+\paragraph*{Test failure}
+The ROV misinterprets control commands, performs incorrect or unintended actions, or becomes unresponsive when receiving malformed input data.
+
+\paragraph*{Test insights}
+If successful, the ROV’s control pipeline is functional and ready for mission use. If failed, review the controller input data format, network reception code, and parsing logic for inconsistencies or implementation errors.
+\\
+\paragraph*{ROV Underwater Integrated Functionality Verification}
+\paragraph*{Test justification}
+To verify that the ROV can successfully operate underwater by sending a live camera stream to the control station, responding to movement commands, and toggling its light. This ensures that the ROV's key output and control systems function properly in realistic conditions.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Submerge the ROV in a test tank or controlled underwater environment.
+	\item Connect the ROV to the already-configured buoy using an Ethernet cable and power on both systems.
+	\item Confirm that the ROV is transmitting a real time video feed from its onboard camera to the control station.
+	\item Send movement commands (e.g., forward, backward, turn) from the control station and observe the ROV’s underwater behavior.
+	\item Send a command to turn the ROV’s light on and verify illumination through the video feed or external observation.
+	\item Send a command to turn the light off and confirm that it deactivates.
+\end{itemize}
+
+\paragraph*{Test success}
+The control station receives a clear, real-time video stream from the ROV while submerged. The ROV accurately responds to all movement commands. The light toggles on and off reliably via control commands.
+
+\paragraph*{Test failure}
+The video stream is not received, is heavily delayed, or is corrupted. The ROV fails to move, moves erratically, or does not respond to commands. The light does not respond to on/off commands.
+
+\paragraph*{Test insights}
+A successful test confirms that the ROV's video transmission, mobility, and lighting systems function correctly under water. If issues occur, investigate potential problems such as water ingress, signal interference, bandwidth limitations, or control software faults.
+\\
+\paragraph*{ROV Actuator Response Verification}
+\paragraph*{Test justification}
+To ensure the ROV accurately converts received controller inputs into appropriate signals sent to motors, servos, and lighting systems. This is critical to confirm that control commands result in the correct physical actions.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect the ROV to the already-configured buoy and power both systems.
+	\item Transmit a predefined series of controller input commands (e.g., throttle, steering, servo angles, light on/off).
+	\item Observe and record the physical response of the ROV’s motors (thrust and direction), servos (positioning), and light (on/off state).
+	\item Optionally, use diagnostic tools or telemetry feedback to verify signal outputs directly from the ROV’s control hardware.
+\end{itemize}
+
+\paragraph*{Test success}
+The ROV’s motors, servos, and light respond accurately and promptly to each corresponding controller input command. Physical movements and lighting changes match expected behavior.
+
+\paragraph*{Test failure}
+Discrepancies occur between controller inputs and actuator responses, such as motors not running, servos not moving correctly, or light failing to toggle. Delays, erratic movements, or no response also indicate failure.
+
+\paragraph*{Test insights}
+A successful test confirms the integrity of the control signal path from input reception to actuator command execution. Failure indicates the need to debug the signal processing, hardware interfaces, or wiring for the affected components.
