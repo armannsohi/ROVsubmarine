@@ -22,7 +22,7 @@ The prototype motor uses the PISQUEEN UG500 Mini brushless thruster/motor, the s
 9-gram SG90 180-degree servo motors were used for fin control. However, because these servos do not come waterproofed by default, additional sealing methods were required to protect them from water exposure during testing and operation. All servos were dismantled and rebuilt under mineral oil, which prevents water from seeping into the servo, as mineral oil does not mix with water. Furthermore, this setup protects the servos from pressure when operating at greater depths. After the servos have been closed, a layer of epoxy covers any of the outer cracks. Lastly, a small O-ring was fitted onto the ROV’s drive shaft as a final sealing measure.
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.5\textwidth]{../evaluation/pigpio.png}
+	\includegraphics[width=0.5\textwidth]{../evaluation/pigpio.jpeg}
 	\caption{Pi Gpio Pins}
 \end{figure}
 Both motors and servos are controlled by the ROV Raspberry Pi via PWM signals.
@@ -61,7 +61,7 @@ In addition to the video feed, the GUI also included a real-time sensor dashboar
 The figure below is the wiring diagram of the ROV prototype. It is essentailly the same as the final design aside from the lack of barameter and multiple ultrasonic sensors. 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=1\textwidth]{../evaluation/wiring_diagram.png}
+	\includegraphics[width=0.75\textwidth]{../evaluation/wiring_diagram.png}
 	\caption{ROV Wiring Diagram}
 \end{figure}
 
@@ -71,7 +71,7 @@ The ROV development involved several structured testing phases to validate both 
 We began by testing the user controller interface. This involved verifying that input signals from the controller were accurately received and interpreted by the application. Initial tests included printing and logging input values to ensure proper functionality.
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=1\textwidth]{../evaluation/more_guts.png}
+	\includegraphics[width=0.75\textwidth]{../evaluation/guts.jpeg}
 	\caption{ROV Wiring Diagram}
 \end{figure}
 Next, we focused on the buoy system. The goal was to configure the buoy as a wireless access point capable of bridging data between the surface controller and the ROV. We successfully tested data transmission via both Ethernet and Wi-Fi, confirming stable connectivity.
