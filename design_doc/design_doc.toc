@@ -6,20 +6,21 @@
 \contentsline {section}{\numberline {2}Concept Selection}{5}{section.2}%
 \contentsline {section}{\numberline {3}Detail of Design}{6}{section.3}%
 \contentsline {section}{\numberline {4}Detailed Design of Light (Software)}{6}{section.4}%
-\contentsline {subsection}{\numberline {4.1}User Communications}{10}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.11}User State Machine}{12}{subsubsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.2}Buoy Communications}{12}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.21}Buoy State Machine}{13}{subsubsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.3}ROV Communications}{14}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.31}ROV State Machine}{15}{subsubsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.4}Buoy Communications}{15}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.41}Buoy State Machine}{17}{subsubsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.5}User Communications}{17}{subsection.4.5}%
-\contentsline {subsubsection}{\numberline {4.51}User State Machine}{18}{subsubsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.6}Controller Client Application GUI}{18}{subsection.4.6}%
-\contentsline {subsubsection}{\numberline {4.61}GUI Window Display}{20}{subsubsection.4.6.1}%
-\contentsline {subsubsection}{\numberline {4.62}Technology}{20}{subsubsection.4.6.2}%
-\contentsline {paragraph}{\numberline {4.62a}Computers}{21}{paragraph.4.6.2.1}%
+\contentsline {subsection}{\numberline {4.1}Raspberry Pis}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}User Communications}{11}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.21}User State Machine}{12}{subsubsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.3}Buoy Communications}{12}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.31}Buoy State Machine}{14}{subsubsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.4}ROV Communications}{14}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.41}ROV State Machine}{15}{subsubsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.5}Buoy Communications}{16}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.51}Buoy State Machine}{17}{subsubsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.6}User Communications}{17}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.61}User State Machine}{18}{subsubsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.7}Controller Client Application GUI}{18}{subsection.4.7}%
+\contentsline {subsubsection}{\numberline {4.71}GUI Window Display}{20}{subsubsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.72}Technology}{20}{subsubsection.4.7.2}%
+\contentsline {paragraph}{\numberline {4.72a}Computers}{21}{paragraph.4.7.2.1}%
 \contentsline {section}{\numberline {5}Economic Analysis}{21}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Design for Manufacture, Assembly, and Maintenance}{21}{subsection.5.1}%
 \contentsline {subsubsection}{\numberline {5.11}Easily printable}{21}{subsubsection.5.1.1}%
@@ -69,11 +70,12 @@
 \contentsline {subsubsection}{\numberline {C8}Lighting tests}{37}{subsubsection.Appendix.A.3.8}%
 \contentsline {subsubsection}{\numberline {C9}Servos Tests}{38}{subsubsection.Appendix.A.3.9}%
 \contentsline {subsubsection}{\numberline {C10}Ultrasonic Sensor Testing}{39}{subsubsection.Appendix.A.3.10}%
-\contentsline {subsection}{\numberline {D}Test Results}{39}{subsection.Appendix.A.4}%
-\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{39}{subsubsection.Appendix.A.4.1}%
-\contentsline {subsubsection}{\numberline {D2}Camera tests}{40}{subsubsection.Appendix.A.4.2}%
-\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{40}{subsubsection.Appendix.A.4.3}%
-\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{41}{subsubsection.Appendix.A.4.4}%
-\contentsline {subsubsection}{\numberline {D5}Servos testing}{42}{subsubsection.Appendix.A.4.5}%
+\contentsline {subsubsection}{\numberline {C11}Barometer Test}{39}{subsubsection.Appendix.A.3.11}%
+\contentsline {subsection}{\numberline {D}Test Results}{40}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{40}{subsubsection.Appendix.A.4.1}%
+\contentsline {subsubsection}{\numberline {D2}Camera tests}{41}{subsubsection.Appendix.A.4.2}%
+\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{41}{subsubsection.Appendix.A.4.3}%
+\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{42}{subsubsection.Appendix.A.4.4}%
+\contentsline {subsubsection}{\numberline {D5}Servos testing}{43}{subsubsection.Appendix.A.4.5}%
 \contentsline {subsection}{\numberline {E}Review}{43}{subsection.Appendix.A.5}%
 \contentsline {subsubsection}{\numberline {E1}Review}{43}{subsubsection.Appendix.A.5.1}%

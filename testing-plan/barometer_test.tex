@@ -1,8 +1,5 @@
-\subsubsection{SUBSECTION NAME}
+\subsubsection{Barometer Test}
 
-$Only have this subsubsection if you are making a new file for a new subsystem
-
-\paragraph*{Barometer Test}
 \paragraph*{Test justification}
 Testing the barometer is a crucial subsystem of this submarine. In order to calculate the depth of the submarine, we must take into account the pressure of the air. As the ROV descends into the far reaches of the ocean, the water pressure will increase linearly. We need to test the barometer to make sure the barometer readings are increasing proportionally with the depth, and will ensure that our depth gauge is reporting accurately.
 
@@ -18,16 +15,19 @@ The barometer's test will include calibration with gair pressure, data collectio
 \end{itemize}
 
 \paragraph*{Calibration}
-Calibration of the barometric sensor will allow us to get useful data. This 
+Calibration of the barometric sensor will allow us to get useful data. This calibration can be done using a second order linear regression. This second order regression will give us a characteristic polynomial where x = measured value, y = pressure, and a, b, are the weight constants in the form:
+
+\[ y  = a x + b  \]
+
+The equation will be fitted to the curve, and give accurate results due to the nature of the fact that pressure increases linearly with depth. 
 
 \paragraph*{Test success}
-Give a way for the tester to be able to determine if the test succeeded 
+The success of this test is contingent on the similarity between the calibrated pressure curve vs the measured pressure from the handheld barometer control. Calculating the variance from these tests will show the deviation from our expected values. 
 
 \paragraph*{Test failure}
-Give a way for the tester to be able to determine if the test succeeded 
+If we are getting lots of erroneous, non uniform, large variance, and non linear values, that means the regression has been wrongly characterized and need to find a different solution to the calibration problem. 
 
 \paragraph*{Test insights}
-Give a way for the tester to be able to determine what to do based on how the test went
-Like if the test succeeded then continue as normal, if not then change this thing
+Once the tests, calibration, and testing quality have been determined, the user will be able to confidently say that the barometer has been correctly or incorrectly characterized. 
 
-$Be sure to include this new line character after each test$
+
