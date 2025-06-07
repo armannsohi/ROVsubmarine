@@ -1,26 +1,31 @@
 \subsubsection{Technology}
 
-\paragraph*{ Body Design}
-For maximum accessibility for our customers, the design is calling for a 3D printable chassis for the submarine. This design calls for a precise 3-d printer that can provide enough precision to allow for a 20 meter dive. 
+\paragraph*{Body Design}
+To maximize accessibility for our users, the ROV features a fully 3D-printable chassis. The design requires a high-precision 3D printer capable of producing parts with tight tolerances to ensure structural integrity during dives of up to 20 meters.
 
 \paragraph*{Sensors}
-For telemetry, the design calls for a plethora of sensors in order to get the information needed to navigate the underwater world. Using a accelerator, magnetometer, and gyroscope sensor, the submarine is able to get all the information needed for pitch, roll, yaw, and heading. This is crucial for safe operation of the submarine. Using a barometer, the submarine is able to calculate the depth of the using a flexible membrane with a compressible gas inside. Using multiple ultrasonic distance sensors, the submarine will be able to get information about its proximity to other objects. Sound travels more easily in water, so it will be easy to calibrate this sensor to the underwater environment. Using a salinity gauge the submarine will be able adjust the ballast as necessary to compensate for changes in water density. 
+For effective telemetry and underwater navigation, the ROV is equipped with a wide range of sensors. An accelerometer, magnetometer, and gyroscope work together to provide accurate data on pitch, roll, yaw, and heading—essential for stable and safe operation. A barometer is used to calculate depth by measuring pressure changes using a flexible membrane with compressible gas. Multiple ultrasonic distance sensors are deployed to measure proximity to underwater obstacles. Since sound travels well in water, these sensors are highly effective and easy to calibrate for underwater use. A salinity sensor enables the ROV to adjust its ballast automatically, compensating for changes in water density.
 
 \paragraph*{Power Supply}
-A lithium ion battery is optimal for our design. The submarine uses this type of battery because of ease of purchase, power density, price, and versatility. This battery is perfect for the job due to their size and power options. Using this battery will keep the cost of the submarine down while conserving space and weight inside.
+The ROV is powered by a lithium-ion battery, selected for its high energy density, wide availability, cost-effectiveness, and compact size. This type of battery offers an excellent balance of performance and weight, helping to maintain a lightweight and efficient internal design while keeping overall costs low.
 
-\paragraph{Computers}
-Using a small Raspberry Pi is optimal for this design. Since Raspberry Pis are small, powerful, affordable, and easily sourced, they are the optimal platform for the submarine and buoy use cases. The raspberry pi was chosen due to its ability to process images, multi-thread, use wife, be programmed by most people, energy efficient, and compact design. 
+\paragraph*{Computers}
+A Raspberry Pi is used as the central processing unit for both the ROV and the buoy systems. Chosen for its small form factor, affordability, power efficiency, and ease of programming, the Raspberry Pi is well-suited for image processing, multithreading, wireless communication, and general control logic. Its wide community support and broad compatibility make it ideal for this application.
 
 \paragraph*{Code Base}
-The operation code for this project was made using C and C++ for the submarine, buoy, and computer code. 
+The operational software for the ROV, buoy, and the surface control system is written in C and C++, providing low-level control, high performance, and portability.
 
 \paragraph*{Code Libraries}
-In order to use the Raspberry Pi 4's pins, we need to use specific libraries. For our I2C libraries, we used the Wiring Pi library is a fast GPIO library. This library allows the user to select which pins to use as the SDA and SCL to any pins. The pigpio allows the library user to use Pulse Width Modulation (PWM). The PWM produces a square wave that we can change the time the signal is high, and the frequency of the signal. The SDL3 allows us to interface with the game controller and keyboards. This allowed us to use an XBox controller as the sub X, Y, Z, and light control. The QT6 library utilizes other libraries to create a graphical user interface (GUI). This library allows the user to create 3D and 2D user interfaces. 
- % wiringPi - i2c , pigpio - servos and motor, opencv camera, sdl3 - controller mapping and connnecting reading, qt6 - ide and user application < - uses  sdl3 opencv and other libraries, (
+To interface with the Raspberry Pi 4’s GPIO and peripherals, several key libraries are used:
+\begin{itemize}
+	\item \textbf{WiringPi}: A fast GPIO library that supports I2C communication, allowing flexible pin assignment for SDA and SCL lines.
+	\item \textbf{pigpio}: Used for generating Pulse Width Modulation (PWM) signals to control motors and servos. It allows precise control over signal timing and frequency.
+	\item \textbf{SDL3}: Enables input from game controllers and keyboards, allowing intuitive control over movement in the X, Y, and Z axes, as well as lighting.
+	\item \textbf{Qt6}: Used to build the graphical user interface (GUI). Qt6 supports both 2D and 3D interface development and integrates seamlessly with other libraries to provide a rich user experience.
+\end{itemize}
 
 \paragraph*{Control Surfaces}
-For our motor the design requires a waterproof brush-less motor. This motor needs to be able to run at 12 to 24 Volts of power while being somewhat power efficient for power longevity. For the fin controls, the design needs a waterproof, 180 degree, and pulse width modulated servo for controlability from the main submarine computer. 
+The propulsion system uses waterproof brushless motors rated for 12 to 24 volts, offering both power and efficiency for extended missions. For directional control, waterproof 180-degree PWM servos are used to actuate fins, all managed by the onboard Raspberry Pi for responsive maneuverability.
 
 \paragraph*{Lighting System}
-*THIS NEEDS SHIT
+For illumination, the ROV is equipped with Cree XLamp XHP35 High Density LED stars. These high-efficiency LEDs provide strong, focused lighting, essential for visibility in deep or murky underwater environments.
