@@ -1,5 +1,72 @@
 \subsubsection{Communication Subsystem}
+\paragraph*{Controller Connection}
+\paragraph*{Test justification}
+This test is to determine whether some form of a controller can be connected to the users device and can the inputs on said device be recorded correctly.
 
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect controller to user device
+	\item Check if application is able to see the controller is connected
+	\item Press buttons and move joysticks on device
+	\item Print out values for each different button and action and see if they are updated correctly
+\end{itemize}
+
+\paragraph*{Test success}
+If the user device is able to recognize the controller in its application and record the inputs accurately to what the user is actively doing to the controller.
+
+\paragraph*{Test failure}
+If the controller is not connecting properly and the inputs are incorrectly read.
+
+\paragraph*{Test insights}
+If the test has passed you may move on to other tests. If the test has failed make sure to see if the controller is connected to the device via Bluetooth or wired if the application is still not properly detecting the device look into the dependencies you are using such SDL3 or the Windows Xbox built in as one is universal and the other is not. 
+\\
+\paragraph*{Buoy Access Point}
+\paragraph*{Test justification}
+The buoy will need to act as its own WiFi access point so that data can be streamed in environments that have no internet connection or access to some sort of WiFi.
+
+\paragraph*{Test procedure}
+
+\begin{itemize}
+	\item Modify buoy to act as its own access point
+	\item Access point should be visible by all nearby devices
+	\item Connect to device with means to view IP
+	\item Connect to device via Ethernet
+\end{itemize}
+
+\paragraph*{Test success}
+The test has passed if different IP addresses are seen on the connected device same with if the Ethernet connection has its own unique IP address. Also if the access point starts up on launch.
+
+\paragraph*{Test failure}
+The test has failed if the connected devices do not have unique IP addresses or are not able to connect to the access point. The test has also failed if only one method of connection works as both means must produce unique IP addresses. 
+
+\paragraph*{Test insights}
+If the success criteria is met that means you may continue on with other buoy communication tests. If the test fails make sure to look into how the access point as set up and potentially look into online options if others have done this before.
+\\
+\paragraph*{Buoy Relay Test}
+\paragraph*{Test justification}
+This test is to confirm that the buoy is properly receiving the necessary information correctly and then forwarding that information such as the inputs and sensor data to the correct locations. 
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Start buoy server
+	\item Connect to the buoy on user device
+	\item Connect controller device to user device
+	\item Connect to buoy server on user device
+	\item Connect to buoy server on ROV 
+	\item Send inputs to buoy
+	\item Print inputs on user device, buoy, and ROV
+	\item Compare outputs on each device
+\end{itemize}
+
+\paragraph*{Test success}
+If the devices are properly able to connect to the buoy and the printed values for the inputs on all sides are identical to what was originally sent by the ROV or the user device this test has passed.
+
+\paragraph*{Test failure}
+If printed values are not matching original input values. 
+
+\paragraph*{Test insights}
+If this test has succeeded that means the buoy relay system is fully set up and functioning and can be moved further along with. If this test has failed investigate how the different values are being sent and stored and then sent again and received to make sure proper receiving is being done. 
+\\
 \paragraph*{Cable Corrosion Resistance Test}
 \paragraph*{Test justification}
 To verify that the CAT5 tether cable can withstand prolonged exposure to saltwater without corroding or degrading, ensuring long-term durability and safe operation in marine environments.

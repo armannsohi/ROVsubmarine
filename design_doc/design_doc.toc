@@ -6,76 +6,79 @@
 \contentsline {section}{\numberline {2}Concept Selection}{5}{section.2}%
 \contentsline {section}{\numberline {3}Detail of Design}{6}{section.3}%
 \contentsline {section}{\numberline {4}Detailed Design of Light (Software)}{6}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Raspberry Pis}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}User Communications}{11}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.21}User State Machine}{12}{subsubsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.3}Buoy Communications}{12}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.31}Buoy State Machine}{14}{subsubsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.4}ROV Communications}{14}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.41}ROV State Machine}{15}{subsubsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.5}Buoy Communications}{16}{subsection.4.5}%
-\contentsline {subsubsection}{\numberline {4.51}Buoy State Machine}{17}{subsubsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.6}User Communications}{17}{subsection.4.6}%
-\contentsline {subsubsection}{\numberline {4.61}User State Machine}{18}{subsubsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.7}Controller Client Application GUI}{18}{subsection.4.7}%
-\contentsline {subsubsection}{\numberline {4.71}GUI Window Display}{20}{subsubsection.4.7.1}%
-\contentsline {subsubsection}{\numberline {4.72}Technology}{20}{subsubsection.4.7.2}%
-\contentsline {paragraph}{\numberline {4.72a}Computers}{21}{paragraph.4.7.2.1}%
-\contentsline {section}{\numberline {5}Economic Analysis}{21}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Design for Manufacture, Assembly, and Maintenance}{21}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.11}Easily printable}{21}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.12}Minimal part count}{21}{subsubsection.5.1.2}%
-\contentsline {subsubsection}{\numberline {5.13}Tolerance allowances}{21}{subsubsection.5.1.3}%
-\contentsline {subsection}{\numberline {5.2}Low-cost components and tools}{22}{subsection.5.2}%
-\contentsline {subsubsection}{\numberline {5.21}Self-aligning parts and asymmetrical designs}{22}{subsubsection.5.2.1}%
-\contentsline {subsubsection}{\numberline {5.22}Step-by-step assembly guide}{23}{subsubsection.5.2.2}%
-\contentsline {subsubsection}{\numberline {5.23}Non-permanent sealing system}{23}{subsubsection.5.2.3}%
-\contentsline {subsubsection}{\numberline {5.24}External latches}{23}{subsubsection.5.2.4}%
-\contentsline {subsubsection}{\numberline {5.25}Preset and removable board layout}{23}{subsubsection.5.2.5}%
-\contentsline {subsubsection}{\numberline {5.26}Clear labeling}{24}{subsubsection.5.2.6}%
-\contentsline {subsubsection}{\numberline {5.27}Safety Conscious}{24}{subsubsection.5.2.7}%
-\contentsline {subsection}{\numberline {5.3}Life Cycle Assessment}{24}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.31}Manufacutring}{24}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.32}Assembly}{24}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.33}Operation}{25}{subsubsection.5.3.3}%
-\contentsline {subsubsection}{\numberline {5.34}Longevity}{25}{subsubsection.5.3.4}%
-\contentsline {subsubsection}{\numberline {5.35}Recyclability}{25}{subsubsection.5.3.5}%
-\contentsline {subsubsection}{\numberline {5.36}Safety}{25}{subsubsection.5.3.6}%
-\contentsline {subsubsection}{\numberline {5.37}Pollutants}{25}{subsubsection.5.3.7}%
-\contentsline {section}{\numberline {6}Evaluation}{25}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Functional Prototype}{25}{subsection.6.1}%
-\contentsline {subsubsection}{\numberline {6.11}Chassis}{25}{subsubsection.6.1.1}%
-\contentsline {subsubsection}{\numberline {6.12}Motor and Fins}{25}{subsubsection.6.1.2}%
-\contentsline {subsubsection}{\numberline {6.13}Sensors}{25}{subsubsection.6.1.3}%
-\contentsline {subsubsection}{\numberline {6.14}Communication}{25}{subsubsection.6.1.4}%
-\contentsline {subsubsection}{\numberline {6.15}Wiring Diagram}{25}{subsubsection.6.1.5}%
-\contentsline {subsection}{\numberline {6.2}Testing}{25}{subsection.6.2}%
-\contentsline {section}{Appendix}{26}{appendix.Appendix.A}%
-\contentsline {subsection}{\numberline {A}Problem Formulation}{26}{subsection.Appendix.A.1}%
-\contentsline {subsubsection}{\numberline {A1}Personas}{26}{subsubsection.Appendix.A.1.1}%
-\contentsline {subsubsection}{\numberline {A2}Concepts Considered}{28}{subsubsection.Appendix.A.1.2}%
-\contentsline {subsubsection}{\numberline {A3}Concept Selection}{30}{subsubsection.Appendix.A.1.3}%
-\contentsline {subsection}{\numberline {B}Planning}{31}{subsection.Appendix.A.2}%
-\contentsline {subsubsection}{\numberline {B1}Gantt Chart}{31}{subsubsection.Appendix.A.2.1}%
-\contentsline {subsubsection}{\numberline {B2}Division of Labor}{31}{subsubsection.Appendix.A.2.2}%
-\contentsline {subsubsection}{\numberline {B3}Collaboration}{32}{subsubsection.Appendix.A.2.3}%
-\contentsline {subsection}{\numberline {C}Test Plan}{32}{subsection.Appendix.A.3}%
-\contentsline {subsubsection}{\numberline {C1}Battery Subsystem}{32}{subsubsection.Appendix.A.3.1}%
-\contentsline {subsubsection}{\numberline {C2}BNO-055 Tests}{32}{subsubsection.Appendix.A.3.2}%
-\contentsline {subsubsection}{\numberline {C3}Buoy Tests}{33}{subsubsection.Appendix.A.3.3}%
-\contentsline {subsubsection}{\numberline {C4}Buoyancy Control Subsystem}{34}{subsubsection.Appendix.A.3.4}%
-\contentsline {subsubsection}{\numberline {C5}Camera Tests}{35}{subsubsection.Appendix.A.3.5}%
-\contentsline {subsubsection}{\numberline {C6}Communication Subsystem}{35}{subsubsection.Appendix.A.3.6}%
-\contentsline {subsubsection}{\numberline {C7}Controller Client Application}{36}{subsubsection.Appendix.A.3.7}%
-\contentsline {subsubsection}{\numberline {C8}Lighting tests}{37}{subsubsection.Appendix.A.3.8}%
-\contentsline {subsubsection}{\numberline {C9}Servos Tests}{38}{subsubsection.Appendix.A.3.9}%
-\contentsline {subsubsection}{\numberline {C10}Ultrasonic Sensor Testing}{39}{subsubsection.Appendix.A.3.10}%
-\contentsline {subsubsection}{\numberline {C11}Barometer Test}{39}{subsubsection.Appendix.A.3.11}%
-\contentsline {subsection}{\numberline {D}Test Results}{40}{subsection.Appendix.A.4}%
-\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{40}{subsubsection.Appendix.A.4.1}%
-\contentsline {subsubsection}{\numberline {D2}Camera tests}{41}{subsubsection.Appendix.A.4.2}%
-\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{41}{subsubsection.Appendix.A.4.3}%
-\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{42}{subsubsection.Appendix.A.4.4}%
-\contentsline {subsubsection}{\numberline {D5}Servos testing}{43}{subsubsection.Appendix.A.4.5}%
-\contentsline {subsection}{\numberline {E}Review}{43}{subsection.Appendix.A.5}%
-\contentsline {subsubsection}{\numberline {E1}Review}{43}{subsubsection.Appendix.A.5.1}%
+\contentsline {subsection}{\numberline {4.1}Detailed Design of Motor (Mechanical)}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Servo-Actuated Fins}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Raspberry Pis}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}User Communications}{12}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.41}User State Machine}{13}{subsubsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.5}Buoy Communications}{13}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.51}Buoy State Machine}{15}{subsubsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.6}ROV Communications}{15}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.61}ROV State Machine}{16}{subsubsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.7}Buoy Communications}{17}{subsection.4.7}%
+\contentsline {subsubsection}{\numberline {4.71}Buoy State Machine}{18}{subsubsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.8}User Communications}{18}{subsection.4.8}%
+\contentsline {subsubsection}{\numberline {4.81}User State Machine}{19}{subsubsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.9}Controller Client Application GUI}{19}{subsection.4.9}%
+\contentsline {subsubsection}{\numberline {4.91}GUI Window Display}{21}{subsubsection.4.9.1}%
+\contentsline {subsubsection}{\numberline {4.92}Technology}{21}{subsubsection.4.9.2}%
+\contentsline {paragraph}{\numberline {4.92a}Computers}{22}{paragraph.4.9.2.1}%
+\contentsline {section}{\numberline {5}Economic Analysis}{22}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Design for Manufacture, Assembly, and Maintenance}{22}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.11}Easily printable}{22}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.12}Minimal part count}{22}{subsubsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.13}Tolerance allowances}{22}{subsubsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.2}Low-cost components and tools}{23}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.21}Self-aligning parts and asymmetrical designs}{23}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.22}Step-by-step assembly guide}{24}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.23}Non-permanent sealing system}{24}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.24}External latches}{24}{subsubsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.25}Preset and removable board layout}{24}{subsubsection.5.2.5}%
+\contentsline {subsubsection}{\numberline {5.26}Clear labeling}{25}{subsubsection.5.2.6}%
+\contentsline {subsubsection}{\numberline {5.27}Safety Conscious}{25}{subsubsection.5.2.7}%
+\contentsline {subsection}{\numberline {5.3}Life Cycle Assessment}{25}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.31}Manufacutring}{25}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.32}Assembly}{25}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.33}Operation}{26}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.34}Longevity}{26}{subsubsection.5.3.4}%
+\contentsline {subsubsection}{\numberline {5.35}Recyclability}{26}{subsubsection.5.3.5}%
+\contentsline {subsubsection}{\numberline {5.36}Safety}{26}{subsubsection.5.3.6}%
+\contentsline {subsubsection}{\numberline {5.37}Pollutants}{26}{subsubsection.5.3.7}%
+\contentsline {section}{\numberline {6}Evaluation}{26}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Functional Prototype}{26}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.11}Chassis}{26}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.12}Motor and Fins}{26}{subsubsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.13}Sensors}{26}{subsubsection.6.1.3}%
+\contentsline {subsubsection}{\numberline {6.14}Communication}{26}{subsubsection.6.1.4}%
+\contentsline {subsubsection}{\numberline {6.15}Wiring Diagram}{26}{subsubsection.6.1.5}%
+\contentsline {subsection}{\numberline {6.2}Testing}{26}{subsection.6.2}%
+\contentsline {section}{Appendix}{27}{appendix.Appendix.A}%
+\contentsline {subsection}{\numberline {A}Problem Formulation}{27}{subsection.Appendix.A.1}%
+\contentsline {subsubsection}{\numberline {A1}Personas}{27}{subsubsection.Appendix.A.1.1}%
+\contentsline {subsubsection}{\numberline {A2}Concepts Considered}{29}{subsubsection.Appendix.A.1.2}%
+\contentsline {subsubsection}{\numberline {A3}Concept Selection}{31}{subsubsection.Appendix.A.1.3}%
+\contentsline {subsection}{\numberline {B}Planning}{32}{subsection.Appendix.A.2}%
+\contentsline {subsubsection}{\numberline {B1}Gantt Chart}{32}{subsubsection.Appendix.A.2.1}%
+\contentsline {subsubsection}{\numberline {B2}Division of Labor}{32}{subsubsection.Appendix.A.2.2}%
+\contentsline {subsubsection}{\numberline {B3}Collaboration}{33}{subsubsection.Appendix.A.2.3}%
+\contentsline {subsection}{\numberline {C}Test Plan}{33}{subsection.Appendix.A.3}%
+\contentsline {subsubsection}{\numberline {C1}Battery Subsystem}{33}{subsubsection.Appendix.A.3.1}%
+\contentsline {subsubsection}{\numberline {C2}BNO-055 Tests}{33}{subsubsection.Appendix.A.3.2}%
+\contentsline {subsubsection}{\numberline {C3}Buoy Tests}{34}{subsubsection.Appendix.A.3.3}%
+\contentsline {subsubsection}{\numberline {C4}Buoyancy Control Subsystem}{35}{subsubsection.Appendix.A.3.4}%
+\contentsline {subsubsection}{\numberline {C5}Camera Tests}{36}{subsubsection.Appendix.A.3.5}%
+\contentsline {subsubsection}{\numberline {C6}Communication Subsystem}{36}{subsubsection.Appendix.A.3.6}%
+\contentsline {subsubsection}{\numberline {C7}Controller Client Application}{39}{subsubsection.Appendix.A.3.7}%
+\contentsline {subsubsection}{\numberline {C8}Lighting tests}{40}{subsubsection.Appendix.A.3.8}%
+\contentsline {subsubsection}{\numberline {C9}Servos Tests}{40}{subsubsection.Appendix.A.3.9}%
+\contentsline {subsubsection}{\numberline {C10}Ultrasonic Sensor Testing}{41}{subsubsection.Appendix.A.3.10}%
+\contentsline {subsubsection}{\numberline {C11}Barometer Test}{42}{subsubsection.Appendix.A.3.11}%
+\contentsline {subsection}{\numberline {D}Test Results}{42}{subsection.Appendix.A.4}%
+\contentsline {subsubsection}{\numberline {D1}BNO-055 Tests}{42}{subsubsection.Appendix.A.4.1}%
+\contentsline {subsubsection}{\numberline {D2}Camera tests}{43}{subsubsection.Appendix.A.4.2}%
+\contentsline {subsubsection}{\numberline {D3}Lighting System Test}{43}{subsubsection.Appendix.A.4.3}%
+\contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{44}{subsubsection.Appendix.A.4.4}%
+\contentsline {subsubsection}{\numberline {D5}Servos testing}{45}{subsubsection.Appendix.A.4.5}%
+\contentsline {subsection}{\numberline {E}Communication tests}{45}{subsection.Appendix.A.5}%
+\contentsline {subsection}{\numberline {F}Review}{47}{subsection.Appendix.A.6}%
+\contentsline {subsubsection}{\numberline {F1}Review}{47}{subsubsection.Appendix.A.6.1}%

@@ -1,0 +1,60 @@
+\subsubsection{Communication tests}
+\paragraph*{Controller Connection}
+\paragraph*{Test justification}
+This test is to determine whether some form of a controller can be connected to the users device and can the inputs on said device be recorded correctly.
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Connect controller to user device
+	\item Check if application is able to see the controller is connected
+	\item Press buttons and move joysticks on device
+	\item Print out values for each different button and action and see if they are updated correctly
+\end{itemize}
+
+\paragraph*{Test results}
+The controller was able to connect to the user device application and properly read the inputs correctly and display said inputs onto the screen.
+
+\paragraph*{Test insights}
+This test had been done a few times as originally it was hard coded for just the Xbox windows version but we then decided to switch it to SDL3 so that we are able to properly get any controller input and map them correctly. 
+\\
+\paragraph*{Buoy Access Point}
+\paragraph*{Test justification}
+The buoy will need to act as its own WiFi access point so that data can be streamed in environments that have no internet connection or access to some sort of WiFi.
+
+\paragraph*{Test procedure}
+
+\begin{itemize}
+	\item Modify buoy to act as its own access point
+	\item Access point should be visible by all nearby devices
+	\item Connect to device with means to view IP
+	\item Connect to device via Ethernet
+\end{itemize}
+
+\paragraph*{Test results}
+After testing the buoy is acting as a access point and is able to start up immediately after starting up and the user is able to connect to it via WiFi and get a unique IP same when the ethernet connection is made.
+
+\paragraph*{Test insights}
+This test as very complicated as it took time to figure out that modern pi OS do not have much online about making an access point so we had to revert to using Bullseye instead of Bookworm for the OS. Along with this we used an online public source that was able to provide a script that made everything we needed to work.
+\\
+\paragraph*{Buoy Relay Test}
+\paragraph*{Test justification}
+This test is to confirm that the buoy is properly receiving the necessary information correctly and then forwarding that information such as the inputs and sensor data to the correct locations. 
+
+\paragraph*{Test procedure}
+\begin{itemize}
+	\item Start buoy server
+	\item Connect to the buoy on user device
+	\item Connect controller device to user device
+	\item Connect to buoy server on user device
+	\item Connect to buoy server on ROV 
+	\item Send inputs to buoy
+	\item Print inputs on user device, buoy, and ROV
+	\item Compare outputs on each device
+\end{itemize}
+
+\paragraph*{Test results}
+The relay system works flawlessly it is able to receive all the packets we require and properly forward them however this version of the test does not account for camera as that will be tested using different methods.
+
+\paragraph*{Test insights}
+Not much insight on this one as all we had to do was receive the packets from one tcp connection and then send them down the other.
+\\
