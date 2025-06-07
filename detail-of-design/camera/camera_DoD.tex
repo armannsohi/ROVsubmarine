@@ -1,0 +1,27 @@
+/subsection{Camera}
+The ROV camera subsystem is responsible for capturing video stream data underwater while sending it from the ROV underwater to the buoy, and then from the buoy to the shore. The camera subsystem begins at the ROV, where it is mounted on the chassis nosepiece and waterproofed. The software component of the subsystem is divided into four subcomponents: The TCP sender on the ROV, the TCP receiver on the buoy, the UDP sender on the buoy, and the UDP receiver on the controller applicaton client. The connection between ROV and buoy uses TCP to send the frames since the connection is wired via Ethernet cable, making TCP data transmission faster than without the cable and reliable for sending every single frame to the buoy in the correct order. The communication between buoy and controller is wireless. The buoy sends the frames over UDP to keeping data transmission speed high such that the video stream is usable for real-time navigation. 
+
+\subsubsection{ROV to Buoy - TCP Sender}
+Within the context of the camera subsystem, the ROV Raspberry Pi is used to solely send video stream frames from the ROV to the buoy via TCP connection. The program on the Raspberry Pi that performs this action utilizes two threads. The main thread opens the camera and starts the video stream. After the video stream is setup, the main thread reads individual frames from the video stream and pushes them into a queue buffer such that the oldest frame is dropped. Afterwards, the loop repeats such that the next frame is read. \\
+
+A separate thread handles the compression and sending of the video stream frames. When the queue buffer is not empty, individual frames are popped from the queue and are to be JPEG compressed and prepended with size header data for their initial bytes. After compression and prepending header information, the frame is sent to the buoy's TCP receiver. The separation of tasks via second thread prevents the tasks of reading of frames and the sending of compressed frames from slowing each other down. Also the use of a limited size buffer for dropping old frames allows for a continuous datastream.
+
+
+\subsubsection{Buoy to Controller}   
+The buoy contains both a TCP receiver and a UDP sender. The logic the buoy here is sped up by separating the receiver and sender into their own threads that share the same frame buffer to decrease sources of delay by reducing the rate of blocking function calls. The main thread is used to cleanup those two threads and hold a shared queue buffer.
+
+\paragraph*{TCP Receiver}
+The receiver thread accepts the ROV socket and reads in the packets sent by the ROV into header and compressed frame bytes. The compressed frame bytes are then decompressed and pushed into a queue buffer to be processed by the UDP Sender.
+
+\paragraph*{UDP Sender}
+The sender thread constantly attempts to pop the queue buffer. Each successfully popped frame from the queue is JPEG compressed again before it is divided into multiple packets of pertaining to chunks. Each packet is prepended with header bytes pertaining to the number of packets per frame and the index of the chunk. These chunks are then sent, to be received by the controller application client's UDP receiver. Then, the next frame is ready to be sent using the same process. 
+
+
+\subsubsection{Controller Application Client}
+The controller application client contains a UDP receiver for listening for packets that contain a chunk of compressed jpeg frames bytes prepended with header bytes pertaining to packet count and index of the chunk. Since the receiving of frames is computationally intensive, the UDP receiver is placed in its own thread in the controller application client program. The logic in the thread takes chunks and stores them by index into a map data structure with the size of the packet count. Eventually, the map fills until the compressed frame bytes are be fully reconstructed. The reconstructed compressed frame bytes are decompressed such that the frame is ready to be shown in a GUI widget displaying the video stream.  
+
+
+
+
+
+
