@@ -81,5 +81,6 @@
 \contentsline {subsubsection}{\numberline {D4}Design for manufacture tests}{44}{subsubsection.Appendix.A.4.4}%
 \contentsline {subsubsection}{\numberline {D5}Servos testing}{44}{subsubsection.Appendix.A.4.5}%
 \contentsline {subsubsection}{\numberline {D6}Communication tests}{45}{subsubsection.Appendix.A.4.6}%
+\contentsline {subsubsection}{\numberline {D7}ROV Tests}{46}{subsubsection.Appendix.A.4.7}%
 \contentsline {subsection}{\numberline {E}Review}{48}{subsection.Appendix.A.5}%
 \contentsline {subsubsection}{\numberline {E1}Review}{48}{subsubsection.Appendix.A.5.1}%
