@@ -11,7 +11,7 @@ While our final manufactured product will have the buoy, we mainly focused on th
 \indent The prototype chassis had many iterations and redesigns but overall was quite close to the final design. All edges where the nosecone, main body, and tailpiece connect are printed at 100\% infill to prevent water ingress through the part walls. Each part of the chassis was sprayed with acrylic sealant to create watertight parts. The prototype uses flanges with screw holes on the edges of the parts, allowing the three sections to be joined together with screws. O-rings are compressed between each section and provide effective sealing at the joints. To waterproof component interfaces, hot glue is used all over. 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=1\textwidth]{../evaluation/glue.jpeg}
+	\includegraphics[width=0.5\textwidth]{../evaluation/glue.jpeg}
 	\caption{Glue used for sealing}
 \end{figure}
 \indent The camera and LED are both secured and sealed in place with hot glue, and the waterproof ethernet cable is glued at the insertion point. The cable is also looped into a strain relief and glued to the external surface to prevent mechanical stress. Each servo is glued around its perimeter where it interfaces with the chassis to ensure a watertight seal, and the motor cables are similarly glued at the point of entry. The prototype includes a single ultrasonic sensor mounted on the front of the nosecone. It is held in place with screws and sealed using the integrated rubber gaskets around the sensor elements, which compress against the printed plastic to prevent leaks. Removable board trays were designed into the main body of the prototype but they had holes that are too small for the mounting hardware, and the internal space is too limited to accommodate them comfortably within the final assembly so they were not used.
@@ -60,4 +60,16 @@ The figure below is the wiring diagram of the ROV prototype. It is essentailly t
 	\includegraphics[width=1\textwidth]{../evaluation/wiring_diagram.png}
 	\caption{ROV Wiring Diagram}
 \end{figure}
+
 \subsection{Testing}
+The ROV development involved several structured testing phases to validate both the hardware and software components.
+
+We began by testing the user controller interface. This involved verifying that input signals from the controller were accurately received and interpreted by the application. Initial tests included printing and logging input values to ensure proper functionality.
+
+Next, we focused on the buoy system. The goal was to configure the buoy as a wireless access point capable of bridging data between the surface controller and the ROV. We successfully tested data transmission via both Ethernet and Wi-Fi, confirming stable connectivity.
+
+Following the communication setup, we developed and tested the ROV software application. This included streaming the camera feed and transmitting sensor data, as well as receiving and parsing control commands from the surface user. To validate the full communication topology, we connected all components—controller, buoy, and ROV—and tested bidirectional data transfer in real time.
+
+Chassis testing began with evaluating different sealing techniques to ensure waterproofing. We also verified the integrity and usability of 3D-printed threaded inserts for hardware mounting. Once the chassis components were assembled and sealed, we performed submersion tests in a water-filled container to check for leaks. Only after confirming the enclosure was fully watertight did we proceed to full-scale functional testing.
+
+Final testing took place in a swimming pool environment, where we assessed the ROV’s mobility and stability underwater. During this phase, we observed that the ROV required additional ballast to achieve neutral buoyancy and submerge effectively. With proper weighting, the ROV was able to operate as expected, validating the integrated performance of its propulsion, control, and communication systems.
