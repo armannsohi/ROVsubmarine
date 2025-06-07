@@ -1,4 +1,4 @@
-/subsection{Camera}
+\subsection{Camera}
 The ROV camera subsystem is responsible for capturing video stream data underwater while sending it from the ROV underwater to the buoy, and then from the buoy to the shore. The camera subsystem begins at the ROV, where it is mounted on the chassis nosepiece and waterproofed. The software component of the subsystem is divided into four subcomponents: The TCP sender on the ROV, the TCP receiver on the buoy, the UDP sender on the buoy, and the UDP receiver on the controller applicaton client. The connection between ROV and buoy uses TCP to send the frames since the connection is wired via Ethernet cable, making TCP data transmission faster than without the cable and reliable for sending every single frame to the buoy in the correct order. The communication between buoy and controller is wireless. The buoy sends the frames over UDP to keeping data transmission speed high such that the video stream is usable for real-time navigation. 
 
 \subsubsection{ROV to Buoy - TCP Sender}
