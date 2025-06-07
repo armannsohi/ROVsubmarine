@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{float}
+
+\begin{document}
+	\subsection{Buoy Winch System}
+	The winch system is designed to manage the Ethernet cable acting as both as communication and tether between it and ROV. The winch provides controlled winding and unwinding of the cable to ensure it is always semi-taught. This mechanism will minimize drag, prevent tangling, and allow for greater ROV maneuverability. This winch system is housed directly on the buot that floats on the surface on the water.
+	
+	\subsubsection{Mechanical Design}
+	The winch consists of a mounted spool which is on a horizontal shaft supported by two bearing blocks. The spool holds up to a maximum of 30 meters (operating depth is only 20 meters) of standard Cat6 Ethernet cable. The motor is attached directly to the shaft, providing the raveling and unraveling. Due to the type of motor used, the winch will remain locked in place when no power is being supplied. This is achieved through the type of motor chosen.
+	
+	
+	\subsubsection{Motor and Control}
+	A 12V worm gear motor was selected due to the following:
+	\begin{itemize}
+		\item High torque capabilities that can withstand the tension of pulling the cable back.
+		\item Simple control only needing a motor driver connected to the Raspberry Pi.
+		\item Self-locking design prevents the spool from unraveling while the motor is not recieving power.
+	\end{itemize}
+	
+\end{document}
+\subsubsection*{System Purpose}
+The buoy-mounted winch system is designed to manage the tether connected to the underwater ROV. It provides controlled release and retrieval of the cable to reduce drag, prevent tangling, and improve ROV maneuverability. The winch is housed inside a waterproof buoy that floats on the surface while the ROV operates below.
+
+\subsubsection*{Mechanical Design}
+The winch consists of a spool mounted on a horizontal shaft supported by two bearing blocks. The spool is designed to hold up to 30 meters of standard Cat6 Ethernet cable, which is used as both the data link and tether. A worm gear motor is directly coupled to the shaft, providing high torque and resistance to back-driving, which allows the cable to remain in place even when the motor is idle. A slip ring mechanism is integrated into the spool to maintain uninterrupted electrical connectivity as the spool rotates.
+
+\subsubsection*{Motor and Drive Control}
+A 12V worm gear motor was selected for its self-locking properties and compact size. The motor is controlled via an H-bridge motor driver connected to a microcontroller within the buoy. The microcontroller receives input from either an onboard depth sensor or the ROV operator via wireless communication. Based on this input, it commands the motor to either spool in or out the cable as the ROV changes depth.
+
+\subsubsection*{Buoy Housing and Waterproofing}
+The winch and electronics are enclosed within a rigid, sealed buoy housing constructed from marine-grade plastic. Cable ingress and egress points are sealed using waterproof grommets and glands. The buoy is positively buoyant and features a ballast compartment to maintain upright orientation during operation. The top surface is fitted with a solar panel to optionally trickle-charge the onboard battery system.
+
+\subsubsection*{Power and Communication}
+The buoy contains a rechargeable battery pack that powers both the winch motor and the control electronics. Communication with the ROV is handled through the Ethernet tether, while uplink communication to the operator (e.g., status updates or depth feedback) can be relayed via a LoRa or Wi-Fi module, depending on range and application needs.
+
+\subsubsection*{Safety and Fail-Safes}
+To prevent cable over-tension or over-retraction, limit switches and a tension sensor are integrated into the system. These provide feedback to the microcontroller to halt the motor in unsafe conditions. Manual override controls are also provided to allow direct user control in the event of system failure.
